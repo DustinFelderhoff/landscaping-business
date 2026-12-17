@@ -1,0 +1,8 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Project configuration for OpenCode.
+  // - Model/provider routing and project permissions belong here.
+  // - Per-agent model and write scope belong in .opencode/agents/<id>.md frontmatter.
+  // - Never hardcode secrets. Use {env:VAR_NAME}.
+}
