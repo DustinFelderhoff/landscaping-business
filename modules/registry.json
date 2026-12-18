@@ -1,0 +1,104 @@
+{
+  "$comment": "Module registry: the single list of capabilities. Adding a module = one entry here + agent + skill + command + gate. The showcase generator reads this file.",
+  "schema": 1,
+  "business": {
+    "name": "Greenline Landscaping (fictional demo)",
+    "segment": "Residential install and planting",
+    "note": "All names, prices, and clients in this project are synthetic and illustrative."
+  },
+  "layers": [
+    { "id": "data", "name": "Business data", "path": "data/catalog/", "holds": "Services, labor rates, materials, plants, suppliers, markup rules, templates", "owner": "Business owner (single source of truth)" },
+    { "id": "jobs", "name": "Job files", "path": "work/jobs/<job-id>/", "holds": "One folder per job: intake, takeoff, sourcing, quote, plan, log", "owner": "Agents, each gated" },
+    { "id": "engine", "name": "Engine", "path": ".opencode/ + scripts/", "holds": "Agents, skills, commands, gate checks, pricing math", "owner": "Owner + builder, versioned in git" }
+  ],
+  "principles": [
+    { "title": "Agents write words; scripts do math", "body": "Agents list quantities against catalog IDs. A deterministic script computes every price. Quotes are reproducible and never invented." },
+    { "title": "Every stage leaves a file", "body": "Each step writes an artifact to the job folder. What exists on disk is done; what is missing is the work." },
+    { "title": "Gates before handoffs", "body": "A checker verifies each artifact before the next stage starts. Unknowns become [CONFIRM: ...] instead of guesses." },
+    { "title": "Owner approves anything client-facing", "body": "Nothing leaves the business without a recorded owner approval." },
+    { "title": "Right-sized models", "body": "Fast models for intake and lookups, stronger models for judgment, a different model for review." },
+    { "title": "Expand by plugging in", "body": "New capabilities are new modules registered here, not rewrites of existing ones." }
+  ],
+  "modules": [
+    {
+      "id": "intake",
+      "name": "Intake",
+      "status": "core",
+      "agent": "intake",
+      "model_class": "fast",
+      "command": "/new-job",
+      "reads": ["Call notes, email, or web form"],
+      "writes": ["work/jobs/<id>/job.json", "work/jobs/<id>/01-intake.md"],
+      "gate": "Client, site address, and requested services are present or flagged [CONFIRM]",
+      "summary": "Turns a phone call or email into a structured job record."
+    },
+    {
+      "id": "design",
+      "name": "Design",
+      "status": "separate-track",
+      "agent": "designer",
+      "model_class": "heavy",
+      "command": "/design",
+      "reads": ["01-intake.md", "Site photos", "data/catalog/plants.csv"],
+      "writes": ["03-design/plant-schedule.csv", "03-design/hardscape-schedule.csv"],
+      "gate": "Every plant and material exists in the catalog and suits the site",
+      "summary": "Being developed as its own focused track. Its output is the schedules Quoting reads."
+    },
+    {
+      "id": "quoting",
+      "name": "Quoting",
+      "status": "focus",
+      "agent": "estimator",
+      "model_class": "medium",
+      "command": "/quote",
+      "reads": ["Design schedules or intake scope", "data/catalog/services.csv", "data/catalog/materials.csv", "data/catalog/labor-rates.csv", "data/catalog/markup.json"],
+      "writes": ["04-takeoff.csv", "06-quote.md"],
+      "gate": "Every line traces to a catalog ID; totals equal the price-quote script output",
+      "summary": "Builds the takeoff, runs the pricing script, and writes a client-ready quote with good / better / best options."
+    },
+    {
+      "id": "sourcing",
+      "name": "Sourcing",
+      "status": "focus",
+      "agent": "sourcer",
+      "model_class": "fast",
+      "command": "/source",
+      "reads": ["04-takeoff.csv", "data/catalog/suppliers.csv", "Supplier price sheets"],
+      "writes": ["05-sourcing.md"],
+      "gate": "Every item has a supplier, price, and lead time, or is flagged; price changes re-trigger the quote",
+      "summary": "Finds where each material comes from, what it costs today, how long it takes, and what can substitute."
+    },
+    {
+      "id": "project-management",
+      "name": "Project Management",
+      "status": "focus",
+      "agent": "project-manager",
+      "model_class": "medium",
+      "command": "/plan-job",
+      "reads": ["06-quote.md (approved)", "05-sourcing.md"],
+      "writes": ["08-project-plan.md", "09-log/<date>.md", "10-closeout.md"],
+      "gate": "Owner approval recorded; no task is scheduled before its materials arrive",
+      "summary": "Turns an approved quote into phases, crew-days, delivery dates, a daily log, and a closeout."
+    },
+    {
+      "id": "review",
+      "name": "Review",
+      "status": "core",
+      "agent": "reviewer",
+      "model_class": "different model from the writer",
+      "command": "/review",
+      "reads": ["Any stage artifact"],
+      "writes": ["<stage>.review.md"],
+      "gate": "Pass / fail with reasons; never edits the artifact it reviews",
+      "summary": "An independent checker that scores each artifact against its gate before it moves on."
+    }
+  ],
+  "roadmap": [
+    { "name": "Maintenance contracts", "body": "Recurring visit plans and seasonal pricing." },
+    { "name": "Invoicing & deposits", "body": "Deposit schedules and progress billing from the approved quote." },
+    { "name": "Crew scheduling", "body": "Balance crews across every active job." },
+    { "name": "Irrigation design", "body": "Zones, heads, and parts lists that feed the takeoff." },
+    { "name": "Marketing", "body": "Before/after write-ups and review requests from closed jobs." },
+    { "name": "Seasonal planning", "body": "Capacity and material forecasts by season." }
+  ]
+}

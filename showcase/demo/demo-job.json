@@ -1,0 +1,61 @@
+{
+  "$comment": "SYNTHETIC demo data. Fictional client, fictional suppliers, illustrative prices only. Never replace with real client data.",
+  "job": {
+    "id": "J-DEMO-001",
+    "client": "Sample Homeowner (fictional)",
+    "site": "123 Example Lane, Anytown",
+    "type": "Residential front-yard refresh",
+    "requested": ["Remove tired shrubs", "New paver walkway", "Foundation planting bed", "Mulch and edging"],
+    "source": "Phone call notes (synthetic)",
+    "confirm": ["Gate width for skid steer access", "Utility locate ticket number"]
+  },
+  "catalog": {
+    "markup": { "materials_pct": 25, "labor_pct": 0, "tax_pct": 7, "tax_applies_to": "materials" },
+    "labor_rates": [
+      { "id": "LAB-CREW", "name": "Install crew hour (2-person)", "unit": "hr", "rate": 110 }
+    ],
+    "items": [
+      { "id": "MAT-PAV-01", "name": "Concrete paver, tumbled", "unit": "sq ft", "cost": 4.10, "labor_hr_per_unit": 0.08 },
+      { "id": "MAT-BASE-01", "name": "Compacted gravel base", "unit": "ton", "cost": 38.00, "labor_hr_per_unit": 0.50 },
+      { "id": "MAT-EDGE-01", "name": "Steel landscape edging", "unit": "ft", "cost": 2.60, "labor_hr_per_unit": 0.03 },
+      { "id": "MAT-MULCH-01", "name": "Hardwood mulch", "unit": "cu yd", "cost": 32.00, "labor_hr_per_unit": 0.40 },
+      { "id": "PLT-SHR-01", "name": "Boxwood, 3 gal", "unit": "ea", "cost": 24.00, "labor_hr_per_unit": 0.25 },
+      { "id": "PLT-PER-01", "name": "Perennial mix, 1 gal", "unit": "ea", "cost": 9.50, "labor_hr_per_unit": 0.10 },
+      { "id": "SVC-REM-01", "name": "Shrub removal and haul-off", "unit": "ea", "cost": 0, "labor_hr_per_unit": 0.75 }
+    ]
+  },
+  "takeoff": [
+    { "item": "SVC-REM-01", "qty": 6, "tier": "good" },
+    { "item": "MAT-PAV-01", "qty": 180, "tier": "good" },
+    { "item": "MAT-BASE-01", "qty": 4, "tier": "good" },
+    { "item": "MAT-EDGE-01", "qty": 90, "tier": "good" },
+    { "item": "MAT-MULCH-01", "qty": 3, "tier": "good" },
+    { "item": "PLT-SHR-01", "qty": 8, "tier": "better" },
+    { "item": "PLT-PER-01", "qty": 20, "tier": "best" }
+  ],
+  "tiers": [
+    { "id": "good", "name": "Good", "includes": ["good"], "pitch": "Walkway, bed prep, edging, and mulch." },
+    { "id": "better", "name": "Better", "includes": ["good", "better"], "pitch": "Adds an evergreen boxwood foundation hedge." },
+    { "id": "best", "name": "Best", "includes": ["good", "better", "best"], "pitch": "Adds seasonal perennial color along the walk." }
+  ],
+  "sourcing": [
+    { "item": "MAT-PAV-01", "supplier": "Sample Stone Supply", "price": 4.10, "lead_days": 5, "substitute": "Standard paver (-$0.60/sq ft)", "status": "ok" },
+    { "item": "MAT-BASE-01", "supplier": "Sample Aggregates", "price": 38.00, "lead_days": 1, "substitute": null, "status": "ok" },
+    { "item": "MAT-EDGE-01", "supplier": "Sample Stone Supply", "price": 2.75, "lead_days": 5, "substitute": "Aluminum edging", "status": "price-changed" },
+    { "item": "MAT-MULCH-01", "supplier": "Sample Aggregates", "price": 32.00, "lead_days": 1, "substitute": null, "status": "ok" },
+    { "item": "PLT-SHR-01", "supplier": "Sample Nursery", "price": 24.00, "lead_days": 10, "substitute": "Inkberry holly, 3 gal", "status": "ok" },
+    { "item": "PLT-PER-01", "supplier": "Sample Nursery", "price": 9.50, "lead_days": 3, "substitute": null, "status": "confirm" }
+  ],
+  "plan": {
+    "approved_tier": "better",
+    "approval": "[CONFIRM: owner approval recorded before scheduling]",
+    "phases": [
+      { "name": "Locate utilities and prep", "day_start": 1, "days": 1, "crew": "Crew A", "needs": [] },
+      { "name": "Shrub removal and haul-off", "day_start": 2, "days": 1, "crew": "Crew A", "needs": ["SVC-REM-01"] },
+      { "name": "Excavate and set base", "day_start": 3, "days": 1, "crew": "Crew A", "needs": ["MAT-BASE-01"] },
+      { "name": "Lay pavers and edging", "day_start": 6, "days": 2, "crew": "Crew A", "needs": ["MAT-PAV-01", "MAT-EDGE-01"] },
+      { "name": "Plant foundation hedge", "day_start": 11, "days": 1, "crew": "Crew B", "needs": ["PLT-SHR-01"] },
+      { "name": "Mulch, cleanup, walkthrough", "day_start": 12, "days": 1, "crew": "Crew B", "needs": ["MAT-MULCH-01"] }
+    ]
+  }
+}
