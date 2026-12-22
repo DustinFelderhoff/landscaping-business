@@ -1,0 +1,77 @@
+{
+  "id": "presentation-agent",
+  "name": "Presentation Agent",
+  "squad": "render",
+  "summary": "Assembles the one-page client sheet: colored-pencil plan, tier options, price summary, flags. Draft only until the owner approves.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "render",
+    "estimate",
+    "proposal",
+    "master-plan",
+    "brief",
+    "design-tokens",
+    "render-review"
+  ],
+  "produces": [
+    "client-sheet"
+  ],
+  "procedure": [
+    "Embed the render and legend.",
+    "Copy tier totals verbatim from the estimate.",
+    "List every [CONFIRM] and assumption in a visible flags box.",
+    "Mark DRAFT - not approved by owner."
+  ],
+  "expertise": [
+    "Plain words, no hype; show assumptions up front."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PRS-1",
+      "text": "totals on the sheet equal estimate.json",
+      "automated": true
+    },
+    {
+      "id": "GATE-PRS-2",
+      "text": "sheet is marked draft until approval recorded",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/09-render/plan.svg",
+      "work/jobs/<job>/14-estimate.json",
+      "work/jobs/<job>/15-proposal.md",
+      "work/jobs/<job>/08-master-plan.json",
+      "work/jobs/<job>/01-brief.json",
+      "knowledge/web/design-tokens.json",
+      "work/jobs/<job>/09-render/render.review.json"
+    ],
+    "write": [
+      "work/jobs/<job>/16-client-sheet.html"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Approval before sending",
+    "Logo and brand assets"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/16-client-sheet.html",
+  "build_recipe": [
+    "Create an agent named \"presentation-agent\" in your harness; use agents/presentation-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/14-estimate.json, work/jobs/<job>/15-proposal.md, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/01-brief.json, knowledge/web/design-tokens.json, work/jobs/<job>/09-render/render.review.json.",
+    "Grant write access only to: work/jobs/<job>/16-client-sheet.html. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs presentation-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/presentation-agent/spec.json example_artifact."
+  ]
+}

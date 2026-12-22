@@ -1,0 +1,65 @@
+{
+  "id": "takeoff-agent",
+  "name": "Takeoff Agent",
+  "squad": "estimate",
+  "summary": "Turns the master plan into net quantities per catalog id, including base-prep materials, by running the takeoff script. The model never counts.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "master-plan",
+    "materials",
+    "plants",
+    "waste-factors",
+    "labor-production",
+    "base-prep"
+  ],
+  "produces": [
+    "takeoff"
+  ],
+  "procedure": [
+    "Run scripts/lib/price-plan.mjs takeoff on the master plan.",
+    "Check every line is a catalog id with positive qty and a tier.",
+    "Write 11-takeoff.csv; list any object without a catalog id as [CONFIRM]."
+  ],
+  "gate": [
+    {
+      "id": "GATE-TKO-1",
+      "text": "every line is a catalog id with qty > 0 and tier",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/08-master-plan.json",
+      "knowledge/materials.csv",
+      "knowledge/plants.csv",
+      "knowledge/waste-factors.json",
+      "knowledge/labor-production.json",
+      "knowledge/base-prep.json"
+    ],
+    "write": [
+      "work/jobs/<job>/11-takeoff.csv"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Takeoff conventions"
+  ],
+  "principles": [
+    2,
+    7
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/11-takeoff.csv",
+  "build_recipe": [
+    "Create an agent named \"takeoff-agent\" in your harness; use agents/takeoff-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/08-master-plan.json, knowledge/materials.csv, knowledge/plants.csv, knowledge/waste-factors.json, knowledge/labor-production.json, knowledge/base-prep.json.",
+    "Grant write access only to: work/jobs/<job>/11-takeoff.csv. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs takeoff-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/takeoff-agent/spec.json example_artifact."
+  ]
+}

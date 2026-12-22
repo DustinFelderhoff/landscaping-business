@@ -1,0 +1,69 @@
+{
+  "id": "materials-palette-agent",
+  "name": "Materials Palette Agent",
+  "squad": "design",
+  "summary": "Chooses one cohesive set of hard and soft materials and colors, only from the catalog.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "concept",
+    "materials",
+    "availability",
+    "style",
+    "capabilities"
+  ],
+  "produces": [
+    "palette"
+  ],
+  "procedure": [
+    "Pick one dominant hardscape material and at most one accent.",
+    "Pick mulch/rock colors that harmonize with stone and house.",
+    "List chosen catalog ids and any supply risk from availability."
+  ],
+  "expertise": [
+    "One dominant material per area plus one accent keeps it calm.",
+    "Match stone undertones (warm tan flagstone with warm mulch).",
+    "Flags materials with unknown availability."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PAL-1",
+      "text": "every palette id exists in materials.csv",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "knowledge/materials.csv",
+      "knowledge/availability.json",
+      "knowledge/style/colored-pencil-style.json",
+      "knowledge/capabilities.json"
+    ],
+    "write": [
+      "work/jobs/<job>/07-palette.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred materials",
+    "Supplier preferences"
+  ],
+  "principles": [
+    1,
+    4
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-palette.json",
+  "build_recipe": [
+    "Create an agent named \"materials-palette-agent\" in your harness; use agents/materials-palette-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, knowledge/materials.csv, knowledge/availability.json, knowledge/style/colored-pencil-style.json, knowledge/capabilities.json.",
+    "Grant write access only to: work/jobs/<job>/07-palette.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs materials-palette-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/materials-palette-agent/spec.json example_artifact."
+  ]
+}

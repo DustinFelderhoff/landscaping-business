@@ -1,0 +1,60 @@
+{
+  "id": "plant-catalog-agent",
+  "name": "Plant Catalog Agent",
+  "squad": "knowledge",
+  "summary": "Builds the Casper-suited plant palette with zone, size, sun, water, and a pencil symbol per plant.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-gov-data",
+    "ext-supplier-pages",
+    "owner-decisions"
+  ],
+  "produces": [
+    "plants"
+  ],
+  "procedure": [
+    "Select plants hardy to zone 4-5 with wind/drought tolerance.",
+    "Record mature size, sun, water, bloom, pencil symbol and color.",
+    "Flag cultivar details to verify."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PLT-1",
+      "text": "every plant has zone_min <= 5 and mature size",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "public government/extension data",
+      "public supplier and retailer web pages",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/plants.csv"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Plants you favor/avoid",
+    "Nursery partners"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "knowledge/plants.csv",
+  "build_recipe": [
+    "Create an agent named \"plant-catalog-agent\" in your harness; use agents/plant-catalog-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: public government/extension data, public supplier and retailer web pages, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/plants.csv. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs plant-catalog-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/plant-catalog-agent/spec.json example_artifact."
+  ]
+}

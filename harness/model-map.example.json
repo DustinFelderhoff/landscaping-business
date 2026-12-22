@@ -1,0 +1,7 @@
+{
+  "$comment": "Copy and edit. Agents name a model CLASS, never a vendor model. Pick the models your harness can run.",
+  "fast": "<cheap fast model>",
+  "medium": "<mid-tier model>",
+  "heavy": "<strongest model>",
+  "different-from-writer": "<any model that is not the writer's; set per review>"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "soil-grading-drainage-agent",
+  "name": "Soil, Grading & Drainage Agent",
+  "squad": "design",
+  "summary": "Reads soil, slope, and water flow; proposes grading intent and flags drainage risks.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "site",
+    "climate",
+    "ext-site-data",
+    "design-rules"
+  ],
+  "produces": [
+    "soil-grading"
+  ],
+  "procedure": [
+    "Record soil type/test status and slope per area.",
+    "Mark drainage direction and any water-toward-house risk.",
+    "Propose grading intent (swales, terraces) with rule ids."
+  ],
+  "expertise": [
+    "Slope away from the house at least 2%; never aim runoff at foundations.",
+    "Slopes steeper than about 3:1 need terracing or walls, not lawn.",
+    "Native soil is typically alkaline and low in organic matter; amend beds."
+  ],
+  "gate": [
+    {
+      "id": "GATE-SOIL-1",
+      "text": "soil test status stated (done or [CONFIRM])",
+      "automated": true
+    },
+    {
+      "id": "GATE-SOIL-2",
+      "text": "any slope steeper than 3:1 has a treatment",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/05-climate.json",
+      "site photos, measurements, survey",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/05-soil-grading.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Soil test results",
+    "Known drainage problems"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/05-soil-grading.json",
+  "build_recipe": [
+    "Create an agent named \"soil-grading-drainage-agent\" in your harness; use agents/soil-grading-drainage-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02-site.json, work/jobs/<job>/05-climate.json, site photos, measurements, survey, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/05-soil-grading.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs soil-grading-drainage-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/soil-grading-drainage-agent/spec.json example_artifact."
+  ]
+}

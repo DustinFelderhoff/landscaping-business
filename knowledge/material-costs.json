@@ -1,0 +1,609 @@
+{
+  "$comment": "Normalized from knowledge/online-prices.csv by material-cost-agent. REFERENCE prices found online, not SilverScapes costs. Owner-supplied invoices (owner-decisions.jsonl) override rows.",
+  "schema": 1,
+  "produced_by": "material-cost-agent",
+  "retrieved": "2026-12-22",
+  "status": "proposed",
+  "items": {
+    "MAT-FLG-001": {
+      "unit": "ton",
+      "unit_cost": 420,
+      "basis": "cost-guide-average",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-EARTHSTONE",
+      "source_url": "https://earthstonerock.com/Arizona-Buff-Flagstone-Prices-p/fgst106.htm",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-PAV-001": {
+      "unit": "sqft",
+      "unit_cost": 5.72,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://homedepot.com/p/Oldcastle-8-in-L-x-4-in-W-x-2-25-in-H-60-mm-Charcoal-Antiqued-Concrete-Holland-Pavers-Pallet-540-Piece-120-sq-ft-Pallet-10101328/314130671",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-BLD-001": {
+      "unit": "ton",
+      "unit_cost": 350,
+      "basis": "cost-guide-midpoint",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://www.homeadvisor.com/cost/landscape/river-rock-stone-prices",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-RWB-001": {
+      "unit": "each",
+      "unit_cost": 2.05,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/Pavestone-RockWall-Small-4-in-x-11-75-in-x-6-75-in-Yukon-Concrete-Retaining-Wall-Block-87550/204643744",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-BASE-001": {
+      "unit": "ton",
+      "unit_cost": 35,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://m.homeyou.com/wy/pea-gravel-casper-costs",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-SND-001": {
+      "unit": "ton",
+      "unit_cost": 40,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://m.homeyou.com/wy/pea-gravel-casper-costs",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-GRV-001": {
+      "unit": "cuyd",
+      "unit_cost": 32.5,
+      "basis": "estimator-range",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://m.homeyou.com/wy/pea-gravel-casper-costs",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-RCK-001": {
+      "unit": "ton",
+      "unit_cost": 90,
+      "basis": "cost-guide-midpoint",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://www.homeadvisor.com/tloc/Mills-WY/Landscape-Soil-Sand-and-Rock-Delivery",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-DG-001": {
+      "unit": "ton",
+      "unit_cost": 60,
+      "basis": "cost-guide-midpoint",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://www.homeadvisor.com/tloc/Mills-WY/Landscape-Soil-Sand-and-Rock-Delivery",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-FAB-001": {
+      "unit": "sqft",
+      "unit_cost": 0.1,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-EDG-001": {
+      "unit": "lf",
+      "unit_cost": 3.25,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/b/Outdoors-Garden-Center-Landscaping-Supplies-Landscape-Edging-Metal-Edging/Black/Edging/N-5yc1vZciasZ1z0vm5iZ1z0w0l1",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-EDG-002": {
+      "unit": "lf",
+      "unit_cost": 1.7,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-LOWES",
+      "source_url": "https://www.lowes.com/pl/landscaping/edging/landscape-edging/easyflex/4294612583-1993523422",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-MLC-001": {
+      "unit": "cuyd",
+      "unit_cost": 35,
+      "basis": "estimator-range",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://www.homeyou.com/wy/mulch-casper-costs",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-SOL-001": {
+      "unit": "cuyd",
+      "unit_cost": 54,
+      "basis": "estimator-range",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://m.homeyou.com/wy/topsoil-sand-and-fill-dirt-delivery-casper-costs",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-CMP-001": {
+      "unit": "ton",
+      "unit_cost": 16,
+      "basis": "estimator-range",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-AGGSUP",
+      "source_url": "https://hellogravel.com/locations/wyoming/cheyenne-82001/topsoil/",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-SOD-001": {
+      "unit": "sqft",
+      "unit_cost": 0.65,
+      "basis": "cost-guide-range",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-SOD",
+      "source_url": "https://www.lawnstarter.com/blog/cost/sod-price",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-001": {
+      "unit": "each",
+      "unit_cost": 12.44,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/Rain-Bird-5000-Series-4-in-Pop-Up-Gear-Drive-Rotor-Sprinklers-with-Nozzle-Trees-12-Pack-Pro-Pack-5004-12-pack/303677982",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-002": {
+      "unit": "lf",
+      "unit_cost": 1.35,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/JM-EAGLE-1-in-x-10-ft-PVC-Schedule-40-Plain-End-Pipe-531194/202280936",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-003": {
+      "unit": "lf",
+      "unit_cost": 0.118,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-RAINBIRD",
+      "source_url": "https://store.rainbird.com/valves.html?cat=16&p=2",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-004": {
+      "unit": "each",
+      "unit_cost": 41.57,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/Rain-Bird-1-in-FPT-Inline-Irrigation-Valve",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-005": {
+      "unit": "each",
+      "unit_cost": 120,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-006": {
+      "unit": "each",
+      "unit_cost": 2.5,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-007": {
+      "unit": "each",
+      "unit_cost": 95,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-IRR-008": {
+      "unit": "each",
+      "unit_cost": 18,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-LGT-001": {
+      "unit": "each",
+      "unit_cost": 31.5,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://homedepot.com/p/Hampton-Bay-Jemison-85-Lumen-Low-Voltage-Black-Integrated-LED-Outdoor-Landscape-Path-Lights-6-pack-JAO1501L-2-6PK/309685279",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-LGT-002": {
+      "unit": "each",
+      "unit_cost": 31.67,
+      "basis": "retail-shelf",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/Adrinfly-12-Pack-Aluminum-LED-Landscape-Spotlights-with-300-Watt-Transformer-Waterproof-3000K-for-House-Yard-Garden-27HSA05295/335637548",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-LGT-003": {
+      "unit": "each",
+      "unit_cost": 99.99,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/SenQWFa-300-Watt-Low-Voltage-Landscape-Transformer-with-2-Independent-Control-Output-Landscape-Lighting-Transformer-with-Timer-03728FPH007/335590881",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-LGT-004": {
+      "unit": "lf",
+      "unit_cost": 0.55,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-LGT-005": {
+      "unit": "each",
+      "unit_cost": 1.5,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-FIR-001": {
+      "unit": "each",
+      "unit_cost": 90.28,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://www.homedepot.com/p/VEVOR-Fire-Pit-Ring-36-in-Outer-or-30-in-Inner-Diameter-Fire-Pit-Insert-1-5-mm-Thickness-Fire-Ring-TGFXHKHC30X5DQCH1V0/330407699",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-PRG-001": {
+      "unit": "each",
+      "unit_cost": 3995,
+      "basis": "retail-shelf",
+      "confidence": "medium",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "https://homedepot.com/p/307781507",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-CON-001": {
+      "unit": "each",
+      "unit_cost": 6.25,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-KIT-001": {
+      "unit": "each",
+      "unit_cost": null,
+      "basis": "needs-quote",
+      "confidence": "none",
+      "status": "needs-quote",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-WTR-001": {
+      "unit": "each",
+      "unit_cost": null,
+      "basis": "needs-quote",
+      "confidence": "none",
+      "status": "needs-quote",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "MAT-SPT-001": {
+      "unit": "sqft",
+      "unit_cost": null,
+      "basis": "needs-quote",
+      "confidence": "none",
+      "status": "needs-quote",
+      "supplier": "SUP-HD-CSP",
+      "source_url": "",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-TRE-001": {
+      "unit": "each",
+      "unit_cost": 180,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-TRE-002": {
+      "unit": "each",
+      "unit_cost": 165,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-TRE-003": {
+      "unit": "each",
+      "unit_cost": 175,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-TRE-004": {
+      "unit": "each",
+      "unit_cost": 150,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-001": {
+      "unit": "each",
+      "unit_cost": 42,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-002": {
+      "unit": "each",
+      "unit_cost": 58,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-003": {
+      "unit": "each",
+      "unit_cost": 45,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-004": {
+      "unit": "each",
+      "unit_cost": 62,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-005": {
+      "unit": "each",
+      "unit_cost": 48,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-006": {
+      "unit": "each",
+      "unit_cost": 55,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-SHR-007": {
+      "unit": "each",
+      "unit_cost": 40,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-001": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-002": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-003": {
+      "unit": "each",
+      "unit_cost": 15,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-004": {
+      "unit": "each",
+      "unit_cost": 24,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-005": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-006": {
+      "unit": "each",
+      "unit_cost": 15,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-007": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-008": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-009": {
+      "unit": "each",
+      "unit_cost": 13,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-PER-010": {
+      "unit": "each",
+      "unit_cost": 14,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-GRS-001": {
+      "unit": "each",
+      "unit_cost": 16,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-GRS-002": {
+      "unit": "each",
+      "unit_cost": 22,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-GRS-003": {
+      "unit": "each",
+      "unit_cost": 16,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    },
+    "PLT-GRS-004": {
+      "unit": "each",
+      "unit_cost": 16,
+      "basis": "assumed",
+      "confidence": "low",
+      "status": "proposed",
+      "supplier": "SUP-WYPLANT",
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "retrieved": "2026-12-22"
+    }
+  }
+}

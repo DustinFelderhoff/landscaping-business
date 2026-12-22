@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "produced_by": "eval-agent",
+  "generated": "2026-12-22T16:00:00.000Z",
+  "job": "demo-casper-001",
+  "totals": {
+    "agents": 64,
+    "gates_total": 88,
+    "pass": 87,
+    "fail": 0,
+    "judged": 1,
+    "not_run": 0
+  },
+  "by_squad": {
+    "web": {
+      "pass": 8,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "knowledge": {
+      "pass": 19,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "design": {
+      "pass": 32,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "intake": {
+      "pass": 7,
+      "fail": 0,
+      "judged": 1,
+      "not_run": 0
+    },
+    "estimate": {
+      "pass": 9,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "platform": {
+      "pass": 4,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "render": {
+      "pass": 8,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    }
+  },
+  "by_model_class": {
+    "fast": {
+      "pass": 24,
+      "fail": 0,
+      "judged": 1,
+      "not_run": 0
+    },
+    "medium": {
+      "pass": 47,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "different-from-writer": {
+      "pass": 7,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "heavy": {
+      "pass": 9,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    }
+  },
+  "reviews": [
+    {
+      "artifact": "design-review",
+      "verdict": "pass",
+      "checks": 19,
+      "failed": 0
+    },
+    {
+      "artifact": "render-review",
+      "verdict": "pass",
+      "checks": 6,
+      "failed": 0
+    },
+    {
+      "artifact": "estimate-review",
+      "verdict": "pass",
+      "checks": 10,
+      "failed": 0
+    }
+  ],
+  "framework_checks": [
+    {
+      "check": "A",
+      "desc": "every roster id has agents/<id>/spec.json and instructions.md; no extras",
+      "pass": true
+    },
+    {
+      "check": "B",
+      "desc": "every spec validates against framework/agent-spec.schema.json",
+      "pass": true
+    },
+    {
+      "check": "C",
+      "desc": "every consumed/produced artifact exists in artifacts.json",
+      "pass": true
+    },
+    {
+      "check": "D",
+      "desc": "every artifact has exactly one producer or is external",
+      "pass": true
+    },
+    {
+      "check": "E",
+      "desc": "every consumed artifact has a producer or is external",
+      "pass": true
+    },
+    {
+      "check": "F",
+      "desc": "artifact dependency graph has no cycles",
+      "pass": true
+    },
+    {
+      "check": "G",
+      "desc": "write scope covers only own artifacts and no other agent's; read scope covers consumed artifacts",
+      "pass": true
+    },
+    {
+      "check": "H",
+      "desc": "every example_artifact exists on disk",
+      "pass": true
+    },
+    {
+      "check": "I",
+      "desc": "squad counts match squads.json and roster-ids.json",
+      "pass": true
+    },
+    {
+      "check": "J",
+      "desc": "artifacts.json producer/consumers equal the specs",
+      "pass": true
+    },
+    {
+      "check": "K",
+      "desc": "every automated gate id is implemented in scripts/lib/gates.mjs",
+      "pass": true
+    },
+    {
+      "check": "L",
+      "desc": "all 7 principles covered; reviewers use a different model class and write only review files",
+      "pass": true
+    }
+  ],
+  "cost": {
+    "llm_cost_usd": 0,
+    "note": "The demo job is produced by deterministic scripts (scripts/run-demo.mjs). No model calls were made, so there is no model cost to report. A live run would log cost per stage in logs/costs.jsonl."
+  },
+  "ab_trials": [
+    {
+      "id": "AB-1",
+      "hypothesis": "The full design squad beats a lead-designer-only run on design-review pass rate without more than 2x cost.",
+      "variable": "granularity",
+      "arms": [
+        "lead-designer only",
+        "lead-designer + aspect agents"
+      ],
+      "metric": [
+        "design-review pass rate",
+        "takeoff variance vs expert",
+        "cost per job"
+      ],
+      "frozen_suite": "demo-casper-001 plus 4 more synthetic lots (to be written)",
+      "cost_cap_usd": 25,
+      "status": "planned"
+    },
+    {
+      "id": "AB-2",
+      "hypothesis": "A heavy model for planting-designer improves bloom coverage over a medium model.",
+      "variable": "model routing",
+      "arms": [
+        "medium",
+        "heavy"
+      ],
+      "metric": [
+        "GATE-PER-2 coverage",
+        "design-review pass rate",
+        "cost"
+      ],
+      "frozen_suite": "same as AB-1",
+      "cost_cap_usd": 15,
+      "status": "planned"
+    },
+    {
+      "id": "AB-3",
+      "hypothesis": "The owner prefers the procedural pencil style with grain over a flat style.",
+      "variable": "render style",
+      "arms": [
+        "pencil + grain",
+        "flat color"
+      ],
+      "metric": [
+        "blind owner preference"
+      ],
+      "frozen_suite": "same plan rendered both ways",
+      "cost_cap_usd": 0,
+      "status": "planned"
+    }
+  ],
+  "limitations": [
+    "Job artifacts are seeded by scripts, not produced by live model calls.",
+    "Material prices are online reference prices; labor, markup, tax, and production rates are labeled assumptions.",
+    "Judged gates have no automated check; they need a reviewer or the owner.",
+    "No A/B trial has been run yet; none is claimed."
+  ]
+}

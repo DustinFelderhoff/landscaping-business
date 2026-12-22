@@ -1,0 +1,76 @@
+{
+  "id": "tree-shrub-specialist",
+  "name": "Tree & Shrub Specialist",
+  "squad": "design",
+  "summary": "Places trees and shrubs by catalog id with spacing, size, and wind/zone checks.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "planting",
+    "plants",
+    "climate",
+    "sun",
+    "design-rules",
+    "constraints"
+  ],
+  "produces": [
+    "trees-shrubs"
+  ],
+  "procedure": [
+    "Choose plants whose zone_min <= site zone and sun class matches.",
+    "Place by mature spread; keep clearances from house and utilities.",
+    "Output id, x, y, container, and rule ids."
+  ],
+  "expertise": [
+    "Center spacing about 1-1.25 x mature spread for shrubs.",
+    "Large trees at least 15 ft from the house.",
+    "Evergreens on the windward side form a windbreak."
+  ],
+  "gate": [
+    {
+      "id": "GATE-TRE-1",
+      "text": "every plant id is in plants.csv and zone_min <= 5",
+      "automated": true
+    },
+    {
+      "id": "GATE-TRE-2",
+      "text": "no plant footprint overlaps hardscape",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/07-planting.json",
+      "knowledge/plants.csv",
+      "work/jobs/<job>/05-climate.json",
+      "work/jobs/<job>/05-sun.json",
+      "knowledge/design-rules.md",
+      "work/jobs/<job>/03-constraints.json"
+    ],
+    "write": [
+      "work/jobs/<job>/07-trees-shrubs.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred species",
+    "Nursery sources"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-trees-shrubs.json",
+  "build_recipe": [
+    "Create an agent named \"tree-shrub-specialist\" in your harness; use agents/tree-shrub-specialist/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/07-planting.json, knowledge/plants.csv, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json.",
+    "Grant write access only to: work/jobs/<job>/07-trees-shrubs.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs tree-shrub-specialist --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/tree-shrub-specialist/spec.json example_artifact."
+  ]
+}

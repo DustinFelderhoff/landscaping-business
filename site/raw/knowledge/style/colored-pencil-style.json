@@ -1,0 +1,92 @@
+{
+  "$comment": "style-reference-agent output derived from the owner collage. Tokens are the contract pencil-render.mjs implements deterministically.",
+  "schema": 1,
+  "status": "proposed",
+  "source_ref": "REF-COLLAGE-1",
+  "paper": {
+    "fill": "#fbf5e6",
+    "grain": {
+      "type": "feTurbulence",
+      "baseFrequency": 0.8,
+      "opacity": 0.08
+    }
+  },
+  "line": {
+    "graphite": "#3b3b3b",
+    "widthFt": 0.12,
+    "jitterFt": 0.08,
+    "passes": 2,
+    "note": "two slightly offset strokes imitate hand drawing"
+  },
+  "hatch": {
+    "lawn": {
+      "angleDeg": 55,
+      "spacingFt": 0.55,
+      "color": "#8fbf4d",
+      "width": 0.07,
+      "base": "#e7f1c9"
+    },
+    "bed": {
+      "base": "#d9e6b8",
+      "stipple": true
+    },
+    "patio": {
+      "base": "#c9c3b4",
+      "joint": "#4a4540",
+      "jointWidth": 0.1
+    },
+    "gravel": {
+      "base": "#d8cfba",
+      "speck": "#8d8573"
+    },
+    "mulch": {
+      "base": "#c9a679",
+      "speck": "#7a5a34"
+    }
+  },
+  "symbols": {
+    "tree-canopy": "cloud of 7 overlapping circles + trunk dot",
+    "conifer": "radial spiked star",
+    "round": "scalloped circle with highlight",
+    "mat": "wide soft ellipse with hatch",
+    "spike": "short vertical strokes in cluster",
+    "daisy": "dot with 5 short petals",
+    "tuft": "small fan of strokes",
+    "burst": "star-burst of long thin strokes"
+  },
+  "furniture": {
+    "table": "outlined rectangle",
+    "chair": "small rounded squares"
+  },
+  "annotations": {
+    "font": "'Segoe Print','Bradley Hand','Comic Sans MS',cursive",
+    "sizeFt": 1.5,
+    "color": "#2b2b2b",
+    "northArrow": true,
+    "scaleBar": true,
+    "legend": true,
+    "numberedMarkers": {
+      "palette": [
+        "#2f74c0",
+        "#d6478f",
+        "#f2c230"
+      ]
+    }
+  },
+  "layers": [
+    "site",
+    "hardscape",
+    "lawn",
+    "beds",
+    "plants",
+    "irrigation",
+    "lighting",
+    "structures",
+    "dimensions",
+    "labels"
+  ],
+  "limits": [
+    "Procedural approximation of colored pencil; not a hand drawing",
+    "No perspective elevation in v1 (render is plan view)"
+  ]
+}

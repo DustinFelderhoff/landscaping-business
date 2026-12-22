@@ -1,0 +1,46 @@
+{
+  "$comment": "labor-rate-agent. Base wages are ASSUMED placeholders anchored on public wage data; SilverScapes payroll is unknown. Owner-led.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "retrieved": "2026-12-22",
+  "anchor": {
+    "occupation": "Landscaping and groundskeeping workers (SOC 37-3011)",
+    "wage_usd_hr_mean": 18.42,
+    "region": "Wyoming",
+    "basis": "Third-party site citing BLS OEWS May 2024; official Wyoming row not retrieved",
+    "source_url": "https://www.bls.gov/oes/current/oes373011.htm"
+  },
+  "roles": {
+    "laborer": {
+      "base_usd_hr": 18.42,
+      "basis": "BLS anchor (third-party cite)"
+    },
+    "lead": {
+      "base_usd_hr": 26,
+      "basis": "assumed premium over laborer"
+    },
+    "operator": {
+      "base_usd_hr": 28,
+      "basis": "assumed; equipment operator"
+    }
+  },
+  "burden_pct": {
+    "value": 30,
+    "basis": "assumed (payroll taxes, workers comp, insurance)"
+  },
+  "crew": {
+    "name": "standard install crew",
+    "composition": {
+      "lead": 1,
+      "laborer": 2,
+      "operator": 0
+    },
+    "blended_billable_usd_hr": "computed by scripts/lib/price-plan.mjs from roles x burden"
+  },
+  "owner_inputs": [
+    "Actual crew wages",
+    "Burden rate",
+    "Crew composition per task"
+  ]
+}

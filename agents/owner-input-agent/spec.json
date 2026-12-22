@@ -1,0 +1,62 @@
+{
+  "id": "owner-input-agent",
+  "name": "Owner Input Agent",
+  "squad": "intake",
+  "summary": "Single doorway for owner knowledge. Turns anything the owner provides (invoices, price sheets, preferences, corrections) into append-only decisions every other agent reads. Owner input always wins.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "ext-owner-notes"
+  ],
+  "produces": [
+    "owner-decisions"
+  ],
+  "procedure": [
+    "Read new files in knowledge/owner-inbox/ and any direct owner message.",
+    "Classify each item: fact, preference, correction, approval, or price source.",
+    "Append one JSON line per item to owner-decisions.jsonl with id, date, scope (artifact it overrides), value, and source.",
+    "Raise a visible flag when a decision conflicts with an existing approved value; never overwrite silently."
+  ],
+  "gate": [
+    {
+      "id": "GATE-OWN-1",
+      "text": "every line parses as JSON with id, date, scope, value, source",
+      "automated": true
+    },
+    {
+      "id": "GATE-OWN-2",
+      "text": "file is append-only (earlier lines unchanged)",
+      "automated": false
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/owner-inbox/"
+    ],
+    "write": [
+      "knowledge/owner-decisions.jsonl"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Anything: invoices, price lists, supplier choices, markup policy, design preferences, approvals"
+  ],
+  "principles": [
+    2,
+    3,
+    6
+  ],
+  "example_artifact": "knowledge/owner-decisions.jsonl",
+  "build_recipe": [
+    "Create an agent named \"owner-input-agent\" in your harness; use agents/owner-input-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/owner-inbox/.",
+    "Grant write access only to: knowledge/owner-decisions.jsonl. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs owner-input-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/owner-input-agent/spec.json example_artifact."
+  ]
+}

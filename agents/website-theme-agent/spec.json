@@ -1,0 +1,58 @@
+{
+  "id": "website-theme-agent",
+  "name": "Website Theme Agent",
+  "squad": "web",
+  "summary": "Audits the SilverScapes website theme and writes design tokens with contrast-checked portal aliases.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-website"
+  ],
+  "produces": [
+    "theme-audit",
+    "design-tokens"
+  ],
+  "procedure": [
+    "Read live HTML/CSS for palette, type, spacing, components.",
+    "Record observed vs derived vs assumed tokens.",
+    "Verify contrast for every text/background pair."
+  ],
+  "gate": [
+    {
+      "id": "GATE-THM-1",
+      "text": "every portal text/background pair meets WCAG AA",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "https://silverscapeslandscaping.com/"
+    ],
+    "write": [
+      "knowledge/web/theme-audit.md",
+      "knowledge/web/design-tokens.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Logo and brand file",
+    "Official palette"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "knowledge/web/theme-audit.md",
+  "build_recipe": [
+    "Create an agent named \"website-theme-agent\" in your harness; use agents/website-theme-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: https://silverscapeslandscaping.com/.",
+    "Grant write access only to: knowledge/web/theme-audit.md, knowledge/web/design-tokens.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs website-theme-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/website-theme-agent/spec.json example_artifact."
+  ]
+}

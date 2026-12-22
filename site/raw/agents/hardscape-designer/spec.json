@@ -1,0 +1,80 @@
+{
+  "id": "hardscape-designer",
+  "name": "Hardscape Designer",
+  "squad": "design",
+  "summary": "Designs patio, paths, and edging as polygons with materials and cross-sections.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "concept",
+    "zoning",
+    "circulation",
+    "palette",
+    "soil-grading",
+    "materials",
+    "design-rules",
+    "layout-patterns"
+  ],
+  "produces": [
+    "hardscape"
+  ],
+  "procedure": [
+    "Draw patio and path polygons inside their zones.",
+    "Assign catalog material and base cross-section (from base-prep rules).",
+    "Set edges and grades; output polygons, ids, and elevations."
+  ],
+  "expertise": [
+    "Flagstone patio: 4 in compacted base, 1 in sand, joints 0.5-1 in.",
+    "Patio edge sits level or slightly below lawn.",
+    "Irregular polygons with 5-8 sides and one gentle curve look natural."
+  ],
+  "gate": [
+    {
+      "id": "GATE-HRD-1",
+      "text": "every polygon has a catalog material and cross-section",
+      "automated": true
+    },
+    {
+      "id": "GATE-HRD-2",
+      "text": "patio meets dining size rule",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-zoning.json",
+      "work/jobs/<job>/05-circulation.json",
+      "work/jobs/<job>/07-palette.json",
+      "work/jobs/<job>/05-soil-grading.json",
+      "knowledge/materials.csv",
+      "knowledge/design-rules.md",
+      "knowledge/layout-patterns.json"
+    ],
+    "write": [
+      "work/jobs/<job>/07-hardscape.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred patterns",
+    "Installation details"
+  ],
+  "principles": [
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-hardscape.json",
+  "build_recipe": [
+    "Create an agent named \"hardscape-designer\" in your harness; use agents/hardscape-designer/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/07-palette.json, work/jobs/<job>/05-soil-grading.json, knowledge/materials.csv, knowledge/design-rules.md, knowledge/layout-patterns.json.",
+    "Grant write access only to: work/jobs/<job>/07-hardscape.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs hardscape-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/hardscape-designer/spec.json example_artifact."
+  ]
+}

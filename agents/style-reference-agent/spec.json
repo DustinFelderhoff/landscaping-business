@@ -1,0 +1,64 @@
+{
+  "id": "style-reference-agent",
+  "name": "Style Reference Agent",
+  "squad": "render",
+  "summary": "Studies the owner's colored-pencil and graphite references and writes a style spec the renderer can implement.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-reference-collage",
+    "ext-website",
+    "owner-decisions"
+  ],
+  "produces": [
+    "style"
+  ],
+  "procedure": [
+    "Describe each reference panel: line, hatch, color, symbols, annotations.",
+    "Convert observations to tokens (colors, hatch angles, symbol rules).",
+    "List limits of procedural imitation."
+  ],
+  "expertise": [
+    "References show lawn hatching, stippled perennial color, flagstone joints, round shrubs, hand lettering."
+  ],
+  "gate": [
+    {
+      "id": "GATE-STY-1",
+      "text": "style spec defines paper, line, hatch, symbols, annotations, layers",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "https://storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg",
+      "https://silverscapeslandscaping.com/",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/style/colored-pencil-style.json",
+      "knowledge/style/style-references.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "More references",
+    "Which drawings feel most \"SilverScapes\""
+  ],
+  "principles": [
+    1,
+    6
+  ],
+  "example_artifact": "knowledge/style/colored-pencil-style.json",
+  "build_recipe": [
+    "Create an agent named \"style-reference-agent\" in your harness; use agents/style-reference-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: https://storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg, https://silverscapeslandscaping.com/, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/style/colored-pencil-style.json, knowledge/style/style-references.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs style-reference-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/style-reference-agent/spec.json example_artifact."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "design-rules-agent",
+  "name": "Design Rules Agent",
+  "squad": "knowledge",
+  "summary": "Maintains the rule library with ids that every layer cites and the reviewer checks.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-gov-data",
+    "layout-patterns",
+    "owner-decisions"
+  ],
+  "produces": [
+    "design-rules"
+  ],
+  "procedure": [
+    "Write rules with stable DR-ids and [CONFIRM] flags for code-sensitive items.",
+    "Group by aspect.",
+    "Retire rules only by append-only change log."
+  ],
+  "gate": [
+    {
+      "id": "GATE-DRL-1",
+      "text": "rule ids are unique and every code-sensitive rule has [CONFIRM]",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "public government/extension data",
+      "knowledge/layout-patterns.json",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/design-rules.md"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Your standards",
+    "Local code"
+  ],
+  "principles": [
+    1,
+    2,
+    6
+  ],
+  "example_artifact": "knowledge/design-rules.md",
+  "build_recipe": [
+    "Create an agent named \"design-rules-agent\" in your harness; use agents/design-rules-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: public government/extension data, knowledge/layout-patterns.json, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/design-rules.md. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs design-rules-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/design-rules-agent/spec.json example_artifact."
+  ]
+}

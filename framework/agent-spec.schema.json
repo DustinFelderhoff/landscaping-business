@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-spec.schema.json",
+  "title": "SilverScapes agent spec",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "squad",
+    "summary",
+    "status",
+    "model_class",
+    "autonomy",
+    "autonomy_notes",
+    "consumes",
+    "produces",
+    "procedure",
+    "gate",
+    "permissions",
+    "escalation",
+    "failure_behavior",
+    "owner_inputs",
+    "build_recipe",
+    "principles",
+    "example_artifact"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "squad": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "knowledge",
+        "design",
+        "render",
+        "estimate",
+        "platform",
+        "web"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "designed",
+        "built",
+        "retired"
+      ]
+    },
+    "model_class": {
+      "type": "string",
+      "enum": [
+        "fast",
+        "medium",
+        "heavy",
+        "different-from-writer"
+      ]
+    },
+    "autonomy": {
+      "type": "string",
+      "enum": [
+        "owner-led",
+        "assisted",
+        "autonomous"
+      ]
+    },
+    "autonomy_notes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "conditional": {
+      "type": "string"
+    },
+    "consumes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "produces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "consumes",
+          "produces"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "consumes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "produces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "procedure": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2,
+      "maxItems": 6
+    },
+    "expertise": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "gate": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "automated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "automated": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "required": [
+        "read",
+        "write"
+      ],
+      "properties": {
+        "read": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "write": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "escalation": {
+      "type": "string"
+    },
+    "failure_behavior": {
+      "type": "string"
+    },
+    "owner_inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "build_recipe": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 3
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 7
+      },
+      "minItems": 1
+    },
+    "example_artifact": {
+      "type": "string"
+    }
+  }
+}

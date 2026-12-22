@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "produced_by": "lawn-turf-specialist",
+  "artifact": "turf",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "concept",
+    "zoning",
+    "sun",
+    "soil-grading",
+    "materials",
+    "design-rules"
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "id": "tf-lawn",
+      "type": "lawn",
+      "catalog_id": "MAT-SOD-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            9.5,
+            10
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            32,
+            28
+          ],
+          [
+            34.5,
+            31
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            26,
+            43
+          ],
+          [
+            14,
+            44
+          ],
+          [
+            9,
+            42
+          ],
+          [
+            8.5,
+            34
+          ],
+          [
+            9,
+            26
+          ],
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      "props": {
+        "label": "Kentucky bluegrass lawn",
+        "topsoil_in": 3
+      },
+      "rules": [
+        "DR-TRF-01"
+      ]
+    }
+  ],
+  "area_sqft": 492.3,
+  "turf_type": "Kentucky bluegrass blend (MAT-SOD-001)",
+  "topsoil_in": 3
+}

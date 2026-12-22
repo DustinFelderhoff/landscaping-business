@@ -5,9 +5,18 @@ schema: 1
 active_item_id: null
 current_stage: idle
 current_subtask: null
-completed_artifacts: null
-last_updated: null
-decisions: []
+completed_artifacts:
+  - work/jobs/demo-casper-001/ (34 stage artifacts, run-log.jsonl)
+  - knowledge/ (capabilities, catalog, online price book, cost books, rules, layouts, style, web theme)
+  - agents/ (64 agent specs + instructions), framework/ (schema, 81 artifacts, squads, principles)
+  - harness/ (opencode, claude-code, generic)
+  - site/ (160 pages, generated), logs/verdicts.jsonl, logs/evals/report.json, logs/evals/web-qa.json, logs/deploy-report.json
+last_updated: 2026-12-22T16:00:00Z
+decisions:
+  - "2026-12-22 owner: build in this repo; host HTML from git (GitHub Pages); do not push without owner say-so"
+  - "2026-12-22 owner: no real material costs; price from what is online now; owner inputs and APIs come later"
+  - "2026-12-22 owner: colored-pencil references = collage at storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg"
+  - "2026-12-22 builder: demo job is synthetic and script-seeded; subagent models were unavailable so all lanes were built directly"
 ---
 
 # Pipeline State
@@ -41,3 +50,7 @@ or restart. Never start a stage whose artifact already exists and passed its gat
 - Timestamps are ISO 8601 UTC.
 - After writing any artifact, update `completed_artifacts` and `last_updated` in the same
   step.
+
+## SilverScapes demo: how to regenerate
+
+`node scripts/build-all.mjs` rebuilds the demo job, harness bundles, portal, QA, and gates. The output is deterministic (two consecutive runs produce an identical tree).

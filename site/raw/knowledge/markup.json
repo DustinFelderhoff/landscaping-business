@@ -1,0 +1,16 @@
+{
+  "$comment": "markup-agent. ASSUMED placeholders: SilverScapes margin policy is unknown. Owner-led.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "materials_pct": 15,
+  "labor_pct": 35,
+  "equipment_pct": 15,
+  "overhead_in_markup": true,
+  "rounding": "nearest dollar on proposal totals; cents in detail",
+  "owner_inputs": [
+    "Target gross margin",
+    "Overhead recovery",
+    "Markup by category"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "produced_by": "planting-designer",
+  "artifact": "planting",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "concept",
+    "zoning",
+    "sun",
+    "climate",
+    "soil-grading",
+    "palette",
+    "plants",
+    "design-rules",
+    "layout-patterns"
+  ],
+  "flags": [],
+  "beds": [
+    {
+      "id": "bed-A",
+      "name": "East border bed",
+      "sun": "full",
+      "water_zone": "Z2 drip",
+      "layer_intent": "tall at fence, mid shrubs, low drifts at the patio side",
+      "bloom_targets": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "evergreen_backbone": false
+    },
+    {
+      "id": "bed-B",
+      "name": "West border bed",
+      "sun": "full-part",
+      "water_zone": "Z2 drip",
+      "layer_intent": "blue spruce windbreak, lilac/ninebark mid, perennials in front",
+      "bloom_targets": [
+        "May",
+        "Jun",
+        "Jul"
+      ],
+      "evergreen_backbone": true
+    },
+    {
+      "id": "bed-C",
+      "name": "Slope rock bed",
+      "sun": "full",
+      "water_zone": "Z3 drip",
+      "layer_intent": "grasses and junipers on rock mulch",
+      "bloom_targets": [
+        "Aug",
+        "Sep"
+      ],
+      "evergreen_backbone": true
+    },
+    {
+      "id": "bed-D",
+      "name": "Path-side bed",
+      "sun": "full",
+      "water_zone": "Z3 drip",
+      "layer_intent": "color drifts along the path",
+      "bloom_targets": [
+        "Jun",
+        "Jul",
+        "Aug",
+        "Sep"
+      ],
+      "evergreen_backbone": false
+    }
+  ],
+  "pattern": "LP-01 + LP-05"
+}

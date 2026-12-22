@@ -1,0 +1,73 @@
+{
+  "id": "lighting-designer",
+  "name": "Lighting Designer",
+  "squad": "design",
+  "summary": "Places low-voltage fixtures for safety and mood; sizes the transformer and cable runs.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "conditional": "Runs when lighting is requested.",
+  "consumes": [
+    "concept",
+    "circulation",
+    "hardscape",
+    "trees-shrubs",
+    "structures",
+    "materials",
+    "design-rules"
+  ],
+  "produces": [
+    "lighting"
+  ],
+  "procedure": [
+    "Place path lights on alternating sides; uplight specimen trees.",
+    "Total the load and size the transformer at 125% or more.",
+    "Route cable and count connectors."
+  ],
+  "expertise": [
+    "Avoid glare into windows; layer path, accent, and task light.",
+    "Keep cable runs short to limit voltage drop.",
+    "Warm 2700-3000K is typical for residential."
+  ],
+  "gate": [
+    {
+      "id": "GATE-LGT-1",
+      "text": "transformer capacity >= 125% of load",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-circulation.json",
+      "work/jobs/<job>/07-hardscape.json",
+      "work/jobs/<job>/07-trees-shrubs.json",
+      "work/jobs/<job>/07-structures.json",
+      "knowledge/materials.csv",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/07-lighting.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred fixtures"
+  ],
+  "principles": [
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-lighting.json",
+  "build_recipe": [
+    "Create an agent named \"lighting-designer\" in your harness; use agents/lighting-designer/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-structures.json, knowledge/materials.csv, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/07-lighting.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs lighting-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/lighting-designer/spec.json example_artifact."
+  ]
+}

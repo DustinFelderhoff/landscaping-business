@@ -1,0 +1,82 @@
+{
+  "id": "planting-designer",
+  "name": "Planting Designer",
+  "squad": "design",
+  "summary": "Sets the planting strategy: beds, layering, bloom sequence, sun/water zoning. Hands specifics to tree/shrub and perennial specialists.",
+  "status": "designed",
+  "model_class": "heavy",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "concept",
+    "zoning",
+    "sun",
+    "climate",
+    "soil-grading",
+    "palette",
+    "plants",
+    "design-rules",
+    "layout-patterns"
+  ],
+  "produces": [
+    "planting"
+  ],
+  "procedure": [
+    "Draw bed polygons following the lawn-edge pattern.",
+    "Assign each bed a sun class, water zone, and layer intent (back/mid/front).",
+    "Define bloom-season targets and evergreen backbone per bed."
+  ],
+  "expertise": [
+    "Beds 4-10 ft deep with one continuous curve beat many scallops.",
+    "Layer tall-to-low and group perennials in odd drifts.",
+    "Aim for at least three bloom seasons plus winter structure."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PLN-1",
+      "text": "every bed has sun class and water zone",
+      "automated": true
+    },
+    {
+      "id": "GATE-PLN-2",
+      "text": "bed widths >= 4 ft",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-zoning.json",
+      "work/jobs/<job>/05-sun.json",
+      "work/jobs/<job>/05-climate.json",
+      "work/jobs/<job>/05-soil-grading.json",
+      "work/jobs/<job>/07-palette.json",
+      "knowledge/plants.csv",
+      "knowledge/design-rules.md",
+      "knowledge/layout-patterns.json"
+    ],
+    "write": [
+      "work/jobs/<job>/07-planting.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Color preferences",
+    "Plants to avoid"
+  ],
+  "principles": [
+    4,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-planting.json",
+  "build_recipe": [
+    "Create an agent named \"planting-designer\" in your harness; use agents/planting-designer/instructions.md as its system prompt.",
+    "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/plants.csv, knowledge/design-rules.md, knowledge/layout-patterns.json.",
+    "Grant write access only to: work/jobs/<job>/07-planting.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs planting-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/planting-designer/spec.json example_artifact."
+  ]
+}

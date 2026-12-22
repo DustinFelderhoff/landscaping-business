@@ -1,0 +1,21 @@
+{
+  "$comment": "mobilization-agent. ASSUMED. Service area from owner site: central Wyoming / Casper.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "service_area": [
+    "Casper, WY and surrounding central Wyoming (per website)"
+  ],
+  "rules": {
+    "base_usd": 350,
+    "per_phase_trip_usd": 85,
+    "equipment_haul_usd": 150,
+    "minimum_job_usd": 1500
+  },
+  "note": "Website small-project band starts at $1,500; used only as a minimum-job sanity floor.",
+  "owner_inputs": [
+    "Trip charge",
+    "Minimum job size",
+    "Service radius"
+  ]
+}

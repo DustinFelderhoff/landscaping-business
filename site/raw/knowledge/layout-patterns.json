@@ -1,0 +1,66 @@
+{
+  "$comment": "layout-pattern-agent output. Patterns distilled from the owner-provided colored-pencil collage (REF-COLLAGE-1) and common residential practice. Status proposed; owner approval promotes to approved.",
+  "schema": 1,
+  "status": "proposed",
+  "source_refs": ["REF-COLLAGE-1"],
+  "patterns": [
+    {
+      "id": "LP-01",
+      "name": "Sweeping bed around lawn",
+      "intent": "A curved planting bed defines a generous lawn and leads the eye along the edge, as in the central plan view of the collage.",
+      "geometry": "Bed edge is one continuous S- or C-curve; depth varies 4-10 ft; lawn keeps a clean mowable outline.",
+      "pairs_with": ["LP-04", "LP-05"],
+      "avoid": "Many small scalloped edges; beds narrower than 4 ft.",
+      "design_rules": ["DR-PLN-02", "DR-TRF-01"]
+    },
+    {
+      "id": "LP-02",
+      "name": "Flagstone outdoor room",
+      "intent": "An irregular flagstone patio sized for dining or lounging, edged by plantings, anchored to the house door.",
+      "geometry": "Polygon with 5-8 sides, one gentle curve, joint lines drawn as heavy dark strokes.",
+      "pairs_with": ["LP-03", "LP-06"],
+      "design_rules": ["DR-ZON-01", "DR-HRD-01", "DR-HRD-02"]
+    },
+    {
+      "id": "LP-03",
+      "name": "Fire circle with pergola shade",
+      "intent": "Pergola over the dining half, fire pit in the lounge half, with clear circulation between them.",
+      "geometry": "Pergola 12x12 near house; fire pit ring 4 ft inside a 12-14 ft clear circle.",
+      "pairs_with": ["LP-02"],
+      "design_rules": ["DR-FIR-01", "DR-FIR-02", "DR-STR-01", "DR-STR-02"]
+    },
+    {
+      "id": "LP-04",
+      "name": "Boulder terrace on slope",
+      "intent": "Terraced boulder steps hold a slope and create planting pockets, as seen in the boulder and river-rock areas of the collage.",
+      "geometry": "Staggered boulder row following the contour; pockets 2-4 ft deep behind.",
+      "pairs_with": ["LP-01"],
+      "design_rules": ["DR-WAL-01", "DR-WAL-02", "DR-GRD-02"]
+    },
+    {
+      "id": "LP-05",
+      "name": "Layered drift planting",
+      "intent": "Tall structure behind, mid shrubs, low perennials and grasses in odd-numbered drifts for color across seasons.",
+      "geometry": "Drifts of 3/5/7 perennials; rounded shrubs as repeated punctuation; evergreen backbone.",
+      "pairs_with": ["LP-01", "LP-04"],
+      "design_rules": ["DR-PLN-01", "DR-PLN-02", "DR-PLN-04"]
+    },
+    {
+      "id": "LP-06",
+      "name": "Stepping path through the bed",
+      "intent": "A meandering flagstone path links the patio to a secondary space, as in the collage perspective elevation.",
+      "geometry": "3 ft wide strip with a gentle S curve; stones on 20-24 in centers.",
+      "pairs_with": ["LP-02", "LP-05"],
+      "design_rules": ["DR-CIR-01", "DR-CIR-02"]
+    },
+    {
+      "id": "LP-07",
+      "name": "Windbreak anchor",
+      "intent": "Evergreen/shrub massing on the windward side protects the outdoor room.",
+      "geometry": "Staggered group of 3-5 evergreens/shrubs along the west boundary.",
+      "pairs_with": ["LP-02"],
+      "design_rules": ["DR-CLM-02"]
+    }
+  ],
+  "owner_inputs": ["Past SilverScapes layouts and what clients picked", "Patterns to avoid"]
+}

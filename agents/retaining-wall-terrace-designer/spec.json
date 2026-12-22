@@ -1,0 +1,72 @@
+{
+  "id": "retaining-wall-terrace-designer",
+  "name": "Retaining Wall & Terrace Designer",
+  "squad": "design",
+  "summary": "Designs boulder terraces and walls for slopes, with drainage and engineering flags.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "conditional": "Runs when the site has a slope that needs holding or the program asks for walls.",
+  "consumes": [
+    "concept",
+    "soil-grading",
+    "palette",
+    "materials",
+    "design-rules",
+    "site"
+  ],
+  "produces": [
+    "retaining"
+  ],
+  "procedure": [
+    "Locate wall/terrace lines along contours.",
+    "Choose boulder or block from catalog; count and size.",
+    "Add drainage rock/fabric behind; flag engineering needs over 3 ft."
+  ],
+  "expertise": [
+    "Tilt boulders back, bury about one third of the base course.",
+    "Walls over 3 ft or with surcharge need engineering review.",
+    "Terrace pockets create planting space."
+  ],
+  "gate": [
+    {
+      "id": "GATE-WAL-1",
+      "text": "wall height <= 3 ft or engineering flag present",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-soil-grading.json",
+      "work/jobs/<job>/07-palette.json",
+      "knowledge/materials.csv",
+      "knowledge/design-rules.md",
+      "work/jobs/<job>/02-site.json"
+    ],
+    "write": [
+      "work/jobs/<job>/07-retaining.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Wall styles",
+    "Engineering partner"
+  ],
+  "principles": [
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-retaining.json",
+  "build_recipe": [
+    "Create an agent named \"retaining-wall-terrace-designer\" in your harness; use agents/retaining-wall-terrace-designer/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/02-site.json.",
+    "Grant write access only to: work/jobs/<job>/07-retaining.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs retaining-wall-terrace-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/retaining-wall-terrace-designer/spec.json example_artifact."
+  ]
+}

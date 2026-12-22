@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "produced_by": "lead-designer",
+  "artifact": "design-decisions",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "concept",
+    "palette",
+    "hardscape",
+    "retaining",
+    "planting",
+    "trees-shrubs",
+    "perennials",
+    "turf",
+    "irrigation",
+    "lighting",
+    "water-fire",
+    "structures",
+    "recreation",
+    "design-rules"
+  ],
+  "flags": [],
+  "decisions": [
+    {
+      "id": "DD-1",
+      "conflict": "Fire pit 7 ft from the house wall and 7.5 ft from the pergola in the first layout",
+      "resolution": "Moved the fire pit to (43.2, 22) and widened the patio east so the ring is >= 10 ft from house and pergola with 3 ft of flagstone beyond the ring",
+      "rules": [
+        "DR-FIR-01",
+        "DR-FIR-02"
+      ]
+    },
+    {
+      "id": "DD-2",
+      "conflict": "Pergola post blocked the back door route",
+      "resolution": "Shifted the door to x 33-37 and kept the pergola at x 19-31",
+      "rules": [
+        "DR-CIR-02",
+        "DR-STR-02"
+      ]
+    },
+    {
+      "id": "DD-3",
+      "conflict": "Irrigation mainline would cross the patio",
+      "resolution": "Routed all mainlines around the patio south edge; no sleeve assumed",
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "DD-4",
+      "conflict": "Large spruce and crabapple canopies reach beyond narrow beds",
+      "resolution": "Kept both, placed >= 14 ft from the house; canopy overhang onto lawn accepted",
+      "rules": [
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "DD-5",
+      "conflict": "Boulder terrace along the lawn edge could undercut turf",
+      "resolution": "Held a 1.5 ft setback and placed the drainage base under the boulder row",
+      "rules": [
+        "DR-WAL-02",
+        "DR-GRD-02"
+      ]
+    }
+  ]
+}

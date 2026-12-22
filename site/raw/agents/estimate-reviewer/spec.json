@@ -1,0 +1,71 @@
+{
+  "id": "estimate-reviewer",
+  "name": "Estimate Reviewer",
+  "squad": "estimate",
+  "summary": "Independent recomputation of the estimate and sanity check against published bands. Never edits.",
+  "status": "designed",
+  "model_class": "different-from-writer",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "estimate",
+    "takeoff",
+    "material-costs-job",
+    "labor-equipment",
+    "capabilities",
+    "master-plan"
+  ],
+  "produces": [
+    "estimate-review"
+  ],
+  "procedure": [
+    "Recompute totals independently with the script.",
+    "Check takeoff vs master-plan quantities.",
+    "Compare totals to published bands; flag outliers."
+  ],
+  "gate": [
+    {
+      "id": "GATE-ERV-1",
+      "text": "recomputed totals equal estimate totals to the cent",
+      "automated": true
+    },
+    {
+      "id": "GATE-ERV-2",
+      "text": "estimate is inside or flagged against the published band",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/14-estimate.json",
+      "work/jobs/<job>/11-takeoff.csv",
+      "work/jobs/<job>/12-material-costs.json",
+      "work/jobs/<job>/13-labor-equipment.json",
+      "knowledge/capabilities.json",
+      "work/jobs/<job>/08-master-plan.json"
+    ],
+    "write": [
+      "work/jobs/<job>/14-estimate.review.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "On any failed check return verdict=fail with check ids and object ids. Never edit the reviewed artifact.",
+  "owner_inputs": [
+    "Tolerance"
+  ],
+  "principles": [
+    3,
+    4,
+    7
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/14-estimate.review.json",
+  "build_recipe": [
+    "Create an agent named \"estimate-reviewer\" in your harness; use agents/estimate-reviewer/instructions.md as its system prompt.",
+    "Set model class \"different-from-writer\" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/14-estimate.json, work/jobs/<job>/11-takeoff.csv, work/jobs/<job>/12-material-costs.json, work/jobs/<job>/13-labor-equipment.json, knowledge/capabilities.json, work/jobs/<job>/08-master-plan.json.",
+    "Grant write access only to: work/jobs/<job>/14-estimate.review.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs estimate-reviewer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/estimate-reviewer/spec.json example_artifact."
+  ]
+}

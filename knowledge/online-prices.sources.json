@@ -1,0 +1,159 @@
+{
+  "retrieved": "2026-12-22",
+  "method": "websearch result summaries; individual product pages not all re-fetched",
+  "sources": [
+    {
+      "url": "https://www.homeyou.com/wy/mulch-casper-costs",
+      "publisher": "HomeYou",
+      "title": "Mulch costs in Casper",
+      "retrieved": "2026-12-22",
+      "items_covered": "mulch",
+      "reliability_notes": "Aggregator estimate; not a supplier quote.",
+      "blocked": false
+    },
+    {
+      "url": "https://m.homeyou.com/wy/pea-gravel-casper-costs",
+      "publisher": "HomeYou",
+      "title": "Pea gravel costs in Casper",
+      "retrieved": "2026-12-22",
+      "items_covered": "pea gravel; base anchors",
+      "reliability_notes": "Aggregator estimate.",
+      "blocked": false
+    },
+    {
+      "url": "https://m.homeyou.com/wy/topsoil-sand-and-fill-dirt-delivery-casper-costs",
+      "publisher": "HomeYou",
+      "title": "Topsoil/sand delivery in Casper",
+      "retrieved": "2026-12-22",
+      "items_covered": "topsoil",
+      "reliability_notes": "Aggregator estimate; delivery $150-$600/load.",
+      "blocked": false
+    },
+    {
+      "url": "https://hellogravel.com/locations/wyoming/casper-82601/",
+      "publisher": "Hello Gravel",
+      "title": "Casper bulk supply",
+      "retrieved": "2026-12-22",
+      "items_covered": "supplier names",
+      "reliability_notes": "Names Casper suppliers; no prices.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.homeadvisor.com/tloc/Mills-WY/Landscape-Soil-Sand-and-Rock-Delivery",
+      "publisher": "HomeAdvisor",
+      "title": "Landscape rock cost ranges",
+      "retrieved": "2026-12-22",
+      "items_covered": "rock; boulders; DG",
+      "reliability_notes": "National ranges.",
+      "blocked": false
+    },
+    {
+      "url": "https://earthstonerock.com/Arizona-Buff-Flagstone-Prices-p/fgst106.htm",
+      "publisher": "Earthstone Rock",
+      "title": "Arizona buff flagstone",
+      "retrieved": "2026-12-22",
+      "items_covered": "flagstone",
+      "reliability_notes": "AZ quarry list $449/ton; not Casper.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.lawnstarter.com/blog/cost/sod-price",
+      "publisher": "LawnStarter",
+      "title": "Sod cost 2026",
+      "retrieved": "2026-12-22",
+      "items_covered": "sod",
+      "reliability_notes": "National ranges; Colorado retailer $1.25/sq ft; USDA wholesale West ~$0.32/sq ft.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.homedepot.com/p/Rain-Bird-5000-Series-4-in-Pop-Up-Gear-Drive-Rotor-Sprinklers-with-Nozzle-Trees-12-Pack-Pro-Pack-5004-12-pack/303677982",
+      "publisher": "The Home Depot",
+      "title": "Rain Bird 5004 12-pack",
+      "retrieved": "2026-12-22",
+      "items_covered": "rotors",
+      "reliability_notes": "Search-summary figure; verify live.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.homedepot.com/p/JM-EAGLE-1-in-x-10-ft-PVC-Schedule-40-Plain-End-Pipe-531194/202280936",
+      "publisher": "The Home Depot",
+      "title": "1 in PVC SCH 40",
+      "retrieved": "2026-12-22",
+      "items_covered": "pipe",
+      "reliability_notes": "Search-summary figure; verify live.",
+      "blocked": false
+    },
+    {
+      "url": "https://store.rainbird.com/valves.html?cat=16&p=2",
+      "publisher": "Rain Bird store",
+      "title": "Drip tubing / valves",
+      "retrieved": "2026-12-22",
+      "items_covered": "drip; valves",
+      "reliability_notes": "Special pricing at retrieval.",
+      "blocked": false
+    },
+    {
+      "url": "https://homedepot.com/p/Hampton-Bay-Jemison-85-Lumen-Low-Voltage-Black-Integrated-LED-Outdoor-Landscape-Path-Lights-6-pack-JAO1501L-2-6PK/309685279",
+      "publisher": "The Home Depot",
+      "title": "LED path lights",
+      "retrieved": "2026-12-22",
+      "items_covered": "lighting",
+      "reliability_notes": "Search-summary figure.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.homedepot.com/p/VEVOR-Fire-Pit-Ring-36-in-Outer-or-30-in-Inner-Diameter-Fire-Pit-Insert-1-5-mm-Thickness-Fire-Ring-TGFXHKHC30X5DQCH1V0/330407699",
+      "publisher": "The Home Depot",
+      "title": "Fire pit ring 36 in",
+      "retrieved": "2026-12-22",
+      "items_covered": "fire pit",
+      "reliability_notes": "Search-summary figure.",
+      "blocked": false
+    },
+    {
+      "url": "https://homedepot.com/p/307781507",
+      "publisher": "The Home Depot",
+      "title": "12x12 cedar pergola",
+      "retrieved": "2026-12-22",
+      "items_covered": "pergola",
+      "reliability_notes": "Search-summary figure.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.homedepot.com/p/Pavestone-RockWall-Small-4-in-x-11-75-in-x-6-75-in-Yukon-Concrete-Retaining-Wall-Block-87550/204643744",
+      "publisher": "The Home Depot",
+      "title": "Retaining wall block",
+      "retrieved": "2026-12-22",
+      "items_covered": "wall block",
+      "reliability_notes": "Search-summary figure.",
+      "blocked": false
+    },
+    {
+      "url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/",
+      "publisher": "UW Extension directory",
+      "title": "Wyoming Plant Company",
+      "retrieved": "2026-12-22",
+      "items_covered": "plants",
+      "reliability_notes": "Directory listing; no prices.",
+      "blocked": false
+    },
+    {
+      "url": "https://www.bls.gov/oes/current/oes373011.htm",
+      "publisher": "U.S. BLS (OEWS)",
+      "title": "Landscaping and groundskeeping workers",
+      "retrieved": "2026-12-22",
+      "items_covered": "labor rate",
+      "reliability_notes": "Official Wyoming row not retrieved; third-party site cites $18.42/hr mean (May 2024).",
+      "blocked": false
+    },
+    {
+      "url": "https://zamp.com/sales-tax-calculator/casper-wyoming",
+      "publisher": "Zamp",
+      "title": "Casper sales tax",
+      "retrieved": "2026-12-22",
+      "items_covered": "tax",
+      "reliability_notes": "Third-party; Casper 5% vs 6% disagrees across sources.",
+      "blocked": false
+    }
+  ]
+}

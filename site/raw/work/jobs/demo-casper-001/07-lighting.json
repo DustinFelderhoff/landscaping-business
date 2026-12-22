@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "produced_by": "lighting-designer",
+  "artifact": "lighting",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "concept",
+    "circulation",
+    "hardscape",
+    "trees-shrubs",
+    "structures",
+    "materials",
+    "design-rules"
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "id": "lt-xfmr",
+      "type": "transformer",
+      "catalog_id": "MAT-LGT-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 40,
+        "y": 10.4
+      },
+      "props": {
+        "watts": 300,
+        "note": "on house wall"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-107",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 38.9,
+        "y": 32.78
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-108",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 47.56,
+        "y": 36.09
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-109",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 49.19,
+        "y": 45.14
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-110",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 57.45,
+        "y": 49
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-111",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 33.5,
+        "y": 29.4
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-path-112",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 47.5,
+        "y": 29.2
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-up-113",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 5.5,
+        "y": 29
+      },
+      "props": {
+        "watts": 5,
+        "target": "spruce"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-up-114",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 56,
+        "y": 28.6
+      },
+      "props": {
+        "watts": 5,
+        "target": "crabapple"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-up-115",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 58.2,
+        "y": 43.2
+      },
+      "props": {
+        "watts": 5,
+        "target": "chokecherry"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-cable-main",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            40,
+            10.4
+          ],
+          [
+            49.8,
+            10.8
+          ],
+          [
+            49.7,
+            28.4
+          ],
+          [
+            43,
+            30.3
+          ],
+          [
+            40.5,
+            31.5
+          ],
+          [
+            44.5,
+            36
+          ],
+          [
+            49.5,
+            42.5
+          ],
+          [
+            54.5,
+            48.5
+          ]
+        ]
+      },
+      "props": {},
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-cable-up",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            49.7,
+            28.4
+          ],
+          [
+            56,
+            28.6
+          ],
+          [
+            49.7,
+            28.4
+          ],
+          [
+            54.5,
+            48.5
+          ],
+          [
+            58.2,
+            43.2
+          ]
+        ]
+      },
+      "props": {
+        "note": "spurs to crabapple and chokecherry uplights"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    },
+    {
+      "id": "lt-cable-west",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            40,
+            10.4
+          ],
+          [
+            14,
+            10.7
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            5.5,
+            29
+          ]
+        ]
+      },
+      "props": {
+        "note": "spur to spruce uplight"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ]
+    }
+  ],
+  "load_watts": 33,
+  "transformer_watts": 300,
+  "cable_lf": 148.2,
+  "fixtures": {
+    "path": 6,
+    "uplight": 3
+  }
+}

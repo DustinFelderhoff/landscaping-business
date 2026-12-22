@@ -1,0 +1,162 @@
+{
+  "$comment": "labor-production-agent. Crew-hours per unit of installed net quantity. ALL ASSUMED planning values (no SilverScapes job history available); confidence low; owner/past-job data replaces. Crew-hours = person-hours across the standard crew.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "assemblies": {
+    "ASM-FLG-SET": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.38,
+      "basis": "assumed",
+      "rationale": "dry-set irregular flagstone on compacted base incl. fitting; slower than pavers"
+    },
+    "ASM-PAV-SET": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.16,
+      "basis": "assumed",
+      "rationale": "paver laying incl. cuts, edge restraint excluded"
+    },
+    "ASM-BLD-SET": {
+      "unit": "ton",
+      "crew_hr_per_unit": 1.4,
+      "basis": "assumed",
+      "rationale": "boulder placement with skid steer plus hand finishing"
+    },
+    "ASM-WALL-SET": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.07,
+      "basis": "assumed",
+      "rationale": "dry-stack small block with base and backfill"
+    },
+    "ASM-BASE-PREP": {
+      "unit": "ton",
+      "crew_hr_per_unit": 0.22,
+      "basis": "assumed",
+      "rationale": "spread, screed, compact base/sand (plate compactor)"
+    },
+    "ASM-ROCK-SPREAD": {
+      "unit": "ton",
+      "crew_hr_per_unit": 0.6,
+      "basis": "assumed",
+      "rationale": "spread and rake decorative rock"
+    },
+    "ASM-FABRIC": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.004,
+      "basis": "assumed",
+      "rationale": "roll out and pin"
+    },
+    "ASM-EDGE-SET": {
+      "unit": "lf",
+      "crew_hr_per_unit": 0.045,
+      "basis": "assumed",
+      "rationale": "trench and set steel edging"
+    },
+    "ASM-MULCH": {
+      "unit": "cuyd",
+      "crew_hr_per_unit": 0.9,
+      "basis": "assumed",
+      "rationale": "barrow and spread mulch"
+    },
+    "ASM-SOIL-AMEND": {
+      "unit": "cuyd",
+      "crew_hr_per_unit": 0.8,
+      "basis": "assumed",
+      "rationale": "spread and till amendments"
+    },
+    "ASM-SOD-LAY": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.011,
+      "basis": "assumed",
+      "rationale": "grade finish, lay and roll sod"
+    },
+    "ASM-PLANT-1GAL": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.12,
+      "basis": "assumed",
+      "rationale": "dig and plant 1-2 gal"
+    },
+    "ASM-PLANT-5GAL": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.35,
+      "basis": "assumed",
+      "rationale": "dig and plant 5 gal shrub"
+    },
+    "ASM-PLANT-TREE": {
+      "unit": "each",
+      "crew_hr_per_unit": 1.5,
+      "basis": "assumed",
+      "rationale": "dig, set, stake 15 gal tree"
+    },
+    "ASM-IRR-HEAD": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.45,
+      "basis": "assumed",
+      "rationale": "trench, install and adjust rotor"
+    },
+    "ASM-IRR-PIPE": {
+      "unit": "lf",
+      "crew_hr_per_unit": 0.03,
+      "basis": "assumed",
+      "rationale": "trench and lay 1 in PVC with vibratory plow"
+    },
+    "ASM-IRR-DRIP": {
+      "unit": "lf",
+      "crew_hr_per_unit": 0.012,
+      "basis": "assumed",
+      "rationale": "lay and pin drip tubing, add emitters"
+    },
+    "ASM-IRR-VALVE": {
+      "unit": "each",
+      "crew_hr_per_unit": 1.4,
+      "basis": "assumed",
+      "rationale": "valve, box, wiring, controller, backflow share"
+    },
+    "ASM-LGT-FIX": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.4,
+      "basis": "assumed",
+      "rationale": "place, wire and aim fixture"
+    },
+    "ASM-LGT-XFMR": {
+      "unit": "each",
+      "crew_hr_per_unit": 1,
+      "basis": "assumed",
+      "rationale": "mount and wire transformer"
+    },
+    "ASM-LGT-CABLE": {
+      "unit": "lf",
+      "crew_hr_per_unit": 0.01,
+      "basis": "assumed",
+      "rationale": "trench and lay low-voltage cable"
+    },
+    "ASM-FIRE-SET": {
+      "unit": "each",
+      "crew_hr_per_unit": 5,
+      "basis": "assumed",
+      "rationale": "ring, base, surround courses"
+    },
+    "ASM-PRG-ERECT": {
+      "unit": "each",
+      "crew_hr_per_unit": 24,
+      "basis": "assumed",
+      "rationale": "12x12 pergola: footings, posts, beams, rafters (3-person crew)"
+    },
+    "ASM-EXCAVATE": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.012,
+      "basis": "assumed",
+      "rationale": "strip and excavate to subgrade depth (see base-prep.json)"
+    },
+    "ASM-HAULOFF": {
+      "unit": "cuyd",
+      "crew_hr_per_unit": 0.35,
+      "basis": "assumed",
+      "rationale": "load and haul spoils"
+    }
+  },
+  "owner_inputs": [
+    "Crew-hours from past jobs per assembly",
+    "Crew size per task"
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "pencil-renderer",
+  "name": "Pencil Renderer",
+  "squad": "render",
+  "summary": "Draws the master plan as a colored-pencil 2D plan (SVG) from style tokens. Deterministic: same input, same drawing.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "master-plan",
+    "style"
+  ],
+  "produces": [
+    "render"
+  ],
+  "procedure": [
+    "Read geometry and style tokens.",
+    "Run scripts/lib/pencil-render.mjs to draw layers: hatch, symbols, outlines, labels, scale, north.",
+    "Write SVG; never invent objects."
+  ],
+  "expertise": [
+    "Two offset graphite strokes imitate hand lines.",
+    "Lawn: diagonal hatch; flagstone: heavy dark joints; perennials: multicolor stipple."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PNC-1",
+      "text": "drawing contains one element per master-plan object (by data-id)",
+      "automated": true
+    },
+    {
+      "id": "GATE-PNC-2",
+      "text": "north arrow, scale bar, legend present",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/08-master-plan.json",
+      "knowledge/style/colored-pencil-style.json"
+    ],
+    "write": [
+      "work/jobs/<job>/09-render/plan.svg"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Style feedback"
+  ],
+  "principles": [
+    2,
+    7
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/09-render/plan.svg",
+  "build_recipe": [
+    "Create an agent named \"pencil-renderer\" in your harness; use agents/pencil-renderer/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/08-master-plan.json, knowledge/style/colored-pencil-style.json.",
+    "Grant write access only to: work/jobs/<job>/09-render/plan.svg. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs pencil-renderer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/pencil-renderer/spec.json example_artifact."
+  ]
+}

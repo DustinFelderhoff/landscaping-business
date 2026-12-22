@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "produced_by": "lead-designer",
+  "artifact": "concept",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "program",
+    "zoning",
+    "circulation",
+    "climate",
+    "sun",
+    "soil-grading",
+    "layout-patterns",
+    "design-rules"
+  ],
+  "flags": [],
+  "options": [
+    {
+      "id": "A",
+      "name": "Straight lawn and rectangular patio",
+      "patterns": [],
+      "scores": {
+        "program_fit": 3,
+        "budget_fit": 5,
+        "rule_fit": 4,
+        "appeal": 2
+      },
+      "note": "cheapest but plain; no slope story"
+    },
+    {
+      "id": "B",
+      "name": "Flagstone outdoor room with sweeping beds and boulder terrace",
+      "patterns": [
+        "LP-01",
+        "LP-02",
+        "LP-03",
+        "LP-04",
+        "LP-05",
+        "LP-06",
+        "LP-07"
+      ],
+      "scores": {
+        "program_fit": 5,
+        "budget_fit": 4,
+        "rule_fit": 5,
+        "appeal": 5
+      },
+      "note": "matches owner references; additive tiers map cleanly"
+    },
+    {
+      "id": "C",
+      "name": "Large lawn with perimeter beds only",
+      "patterns": [
+        "LP-01"
+      ],
+      "scores": {
+        "program_fit": 3,
+        "budget_fit": 3,
+        "rule_fit": 4,
+        "appeal": 3
+      },
+      "note": "high water use; no gathering place"
+    }
+  ],
+  "selected": "B",
+  "reason": "Option B scores highest on program fit and rules, maps to additive tiers, and echoes the owner reference drawings (flagstone, curved beds, boulders)."
+}

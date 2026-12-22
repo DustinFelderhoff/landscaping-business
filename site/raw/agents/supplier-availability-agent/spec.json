@@ -1,0 +1,62 @@
+{
+  "id": "supplier-availability-agent",
+  "name": "Supplier & Availability Agent",
+  "squad": "knowledge",
+  "summary": "Finds real suppliers per category and records evidence of stock and lead time. Unknown stays unknown.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "materials",
+    "ext-supplier-pages",
+    "owner-decisions"
+  ],
+  "produces": [
+    "suppliers",
+    "availability"
+  ],
+  "procedure": [
+    "Find suppliers for each material category with a source URL.",
+    "Record stock/lead evidence, or unknown:true.",
+    "Note seasonal limits (frozen ground)."
+  ],
+  "gate": [
+    {
+      "id": "GATE-SUP-1",
+      "text": "no lead time without evidence URL",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/materials.csv",
+      "public supplier and retailer web pages",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/suppliers.csv",
+      "knowledge/availability.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred suppliers",
+    "Account terms and delivery"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "knowledge/suppliers.csv",
+  "build_recipe": [
+    "Create an agent named \"supplier-availability-agent\" in your harness; use agents/supplier-availability-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/materials.csv, public supplier and retailer web pages, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/suppliers.csv, knowledge/availability.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs supplier-availability-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/supplier-availability-agent/spec.json example_artifact."
+  ]
+}

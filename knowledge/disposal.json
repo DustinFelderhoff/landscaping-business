@@ -1,0 +1,16 @@
+{
+  "$comment": "disposal-agent. Haul-off cost and tipping are ASSUMED; Casper landfill/transfer fees not retrieved. [CONFIRM] with owner.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "rules": {
+    "spoils_cuyd_factor_vs_excavation": 1.25,
+    "tipping_usd_per_cuyd": 12,
+    "haul_trip_usd": 0,
+    "note": "Hauling labor/equipment priced via ASM-HAULOFF; tipping fee here."
+  },
+  "owner_inputs": [
+    "Landfill tipping fees",
+    "Reuse of spoils on site"
+  ]
+}

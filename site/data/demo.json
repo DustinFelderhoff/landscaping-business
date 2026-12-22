@@ -1,0 +1,57 @@
+{
+  "job": "demo-casper-001",
+  "totals": {
+    "good": 24890.84,
+    "better": 33332.18,
+    "best": 41278.21
+  },
+  "band_check": {
+    "good": "medium",
+    "better": "medium",
+    "best": "medium"
+  },
+  "flags": [
+    "[CONFIRM: 811 utility locate before any dig]",
+    "[CONFIRM: fire pit - Casper fire code and burn restrictions]",
+    "[CONFIRM: pergola - permit, footing depth, wind/snow load]",
+    "[CONFIRM: backflow device type and requirement]",
+    "[CONFIRM: soil test]",
+    "[CONFIRM: field measurements replace this synthetic lot]"
+  ],
+  "summary": {
+    "patio_sqft": 557.4,
+    "path_sqft": 86.7,
+    "lawn_sqft": 492.3,
+    "beds_sqft": 1262.4,
+    "plants": 106,
+    "plant_counts": {
+      "PLT-TRE-001": 1,
+      "PLT-TRE-002": 1,
+      "PLT-TRE-004": 1,
+      "PLT-SHR-002": 2,
+      "PLT-SHR-006": 2,
+      "PLT-SHR-004": 4,
+      "PLT-SHR-005": 3,
+      "PLT-SHR-007": 2,
+      "PLT-SHR-001": 3,
+      "PLT-SHR-003": 2,
+      "PLT-PER-001": 5,
+      "PLT-PER-003": 10,
+      "PLT-PER-002": 5,
+      "PLT-PER-005": 10,
+      "PLT-GRS-002": 6,
+      "PLT-PER-010": 5,
+      "PLT-PER-006": 10,
+      "PLT-PER-009": 5,
+      "PLT-GRS-001": 3,
+      "PLT-GRS-003": 3,
+      "PLT-GRS-004": 3,
+      "PLT-PER-007": 10,
+      "PLT-PER-008": 5,
+      "PLT-PER-004": 5
+    },
+    "boulders": 9,
+    "rotor_heads": 5,
+    "object_count": 171
+  }
+}

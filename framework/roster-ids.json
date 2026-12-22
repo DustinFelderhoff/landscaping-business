@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "count": 64,
+  "agents": [
+    {
+      "id": "job-orchestrator",
+      "squad": "intake"
+    },
+    {
+      "id": "owner-input-agent",
+      "squad": "intake"
+    },
+    {
+      "id": "intake-agent",
+      "squad": "intake"
+    },
+    {
+      "id": "constraints-agent",
+      "squad": "intake"
+    },
+    {
+      "id": "lead-designer",
+      "squad": "design"
+    },
+    {
+      "id": "site-analyst",
+      "squad": "design"
+    },
+    {
+      "id": "climate-zone-advisor",
+      "squad": "design"
+    },
+    {
+      "id": "sun-microclimate-analyst",
+      "squad": "design"
+    },
+    {
+      "id": "soil-grading-drainage-agent",
+      "squad": "design"
+    },
+    {
+      "id": "spatial-zoning-agent",
+      "squad": "design"
+    },
+    {
+      "id": "circulation-agent",
+      "squad": "design"
+    },
+    {
+      "id": "materials-palette-agent",
+      "squad": "design"
+    },
+    {
+      "id": "hardscape-designer",
+      "squad": "design"
+    },
+    {
+      "id": "retaining-wall-terrace-designer",
+      "squad": "design"
+    },
+    {
+      "id": "planting-designer",
+      "squad": "design"
+    },
+    {
+      "id": "tree-shrub-specialist",
+      "squad": "design"
+    },
+    {
+      "id": "perennial-color-specialist",
+      "squad": "design"
+    },
+    {
+      "id": "lawn-turf-specialist",
+      "squad": "design"
+    },
+    {
+      "id": "irrigation-designer",
+      "squad": "design"
+    },
+    {
+      "id": "lighting-designer",
+      "squad": "design"
+    },
+    {
+      "id": "water-feature-fire-pit-designer",
+      "squad": "design"
+    },
+    {
+      "id": "structures-designer",
+      "squad": "design"
+    },
+    {
+      "id": "recreation-areas-designer",
+      "squad": "design"
+    },
+    {
+      "id": "design-reviewer",
+      "squad": "design"
+    },
+    {
+      "id": "style-reference-agent",
+      "squad": "render"
+    },
+    {
+      "id": "master-planner",
+      "squad": "render"
+    },
+    {
+      "id": "pencil-renderer",
+      "squad": "render"
+    },
+    {
+      "id": "render-reviewer",
+      "squad": "render"
+    },
+    {
+      "id": "presentation-agent",
+      "squad": "render"
+    },
+    {
+      "id": "capability-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "material-list-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "supplier-availability-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "plant-catalog-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "online-price-research-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "material-cost-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "waste-factor-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "labor-rate-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "labor-production-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "equipment-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "base-prep-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "disposal-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "mobilization-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "markup-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "contingency-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "tax-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "layout-pattern-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "design-rules-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "takeoff-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "material-pricing-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "labor-equipment-pricing-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "estimate-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "estimate-reviewer",
+      "squad": "estimate"
+    },
+    {
+      "id": "proposal-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "schema-steward",
+      "squad": "platform"
+    },
+    {
+      "id": "harness-adapter-agent",
+      "squad": "platform"
+    },
+    {
+      "id": "reflection-agent",
+      "squad": "platform"
+    },
+    {
+      "id": "eval-agent",
+      "squad": "platform"
+    },
+    {
+      "id": "website-theme-agent",
+      "squad": "web"
+    },
+    {
+      "id": "component-library-agent",
+      "squad": "web"
+    },
+    {
+      "id": "portal-information-architect",
+      "squad": "web"
+    },
+    {
+      "id": "artifact-publisher-agent",
+      "squad": "web"
+    },
+    {
+      "id": "page-composer-agent",
+      "squad": "web"
+    },
+    {
+      "id": "web-qa-agent",
+      "squad": "web"
+    },
+    {
+      "id": "deploy-agent",
+      "squad": "web"
+    }
+  ]
+}

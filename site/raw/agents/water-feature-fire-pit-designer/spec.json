@@ -1,0 +1,72 @@
+{
+  "id": "water-feature-fire-pit-designer",
+  "name": "Water Feature & Fire Pit Designer",
+  "squad": "design",
+  "summary": "Designs fire pits and water features that fit the landscape; applies clearance and fire rules.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "conditional": "Runs when a fire pit or water feature is requested.",
+  "consumes": [
+    "concept",
+    "zoning",
+    "hardscape",
+    "constraints",
+    "materials",
+    "design-rules"
+  ],
+  "produces": [
+    "water-fire"
+  ],
+  "procedure": [
+    "Place the feature inside its zone with required clearances.",
+    "Select ring/pad materials from the catalog.",
+    "Flag fire code and burn restrictions as [CONFIRM] until verified."
+  ],
+  "expertise": [
+    "Common guidance keeps fire pits at least 10 ft from structures; local code governs.",
+    "Non-combustible surface at least 3 ft beyond the ring.",
+    "Water features need power, pump, and winterization."
+  ],
+  "gate": [
+    {
+      "id": "GATE-FIR-1",
+      "text": "clearance to structures meets DR-FIR-01 or flagged",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-zoning.json",
+      "work/jobs/<job>/07-hardscape.json",
+      "work/jobs/<job>/03-constraints.json",
+      "knowledge/materials.csv",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/07-water-fire.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Fire pit style",
+    "Fuel type"
+  ],
+  "principles": [
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-water-fire.json",
+  "build_recipe": [
+    "Create an agent named \"water-feature-fire-pit-designer\" in your harness; use agents/water-feature-fire-pit-designer/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/03-constraints.json, knowledge/materials.csv, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/07-water-fire.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs water-feature-fire-pit-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/water-feature-fire-pit-designer/spec.json example_artifact."
+  ]
+}

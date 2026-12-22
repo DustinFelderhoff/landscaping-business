@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "produced_by": "design-reviewer",
+  "artifact": "design-review",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "master-plan",
+    "design-decisions",
+    "design-rules",
+    "plants",
+    "materials",
+    "constraints",
+    "climate"
+  ],
+  "flags": [],
+  "reviewer_model_class": "different-from-writer",
+  "writer_model_class": "medium",
+  "verdict": "pass",
+  "checks": [
+    {
+      "id": "CHK-CAT",
+      "rule": "catalog",
+      "pass": true,
+      "detail": "every catalog_id exists in materials.csv or plants.csv",
+      "objects": []
+    },
+    {
+      "id": "CHK-CAT2",
+      "rule": "catalog",
+      "pass": true,
+      "detail": "every costed object has a catalog_id",
+      "objects": []
+    },
+    {
+      "id": "CHK-INLOT",
+      "rule": "DR-SITE-01",
+      "pass": true,
+      "detail": "all geometry lies inside the lot",
+      "objects": []
+    },
+    {
+      "id": "CHK-OVERLAP",
+      "rule": "DR-ZON-01",
+      "pass": true,
+      "detail": "area objects do not overlap (limit 4 sq ft): none",
+      "objects": []
+    },
+    {
+      "id": "CHK-ZONE",
+      "rule": "DR-CLM-01",
+      "pass": true,
+      "detail": "every plant zone_min <= 5",
+      "objects": []
+    },
+    {
+      "id": "CHK-PLANT-HARD",
+      "rule": "DR-PLN-01",
+      "pass": true,
+      "detail": "no plant sits on hardscape",
+      "objects": []
+    },
+    {
+      "id": "CHK-PLANT-BED",
+      "rule": "DR-PLN-02",
+      "pass": true,
+      "detail": "every plant lies inside its bed",
+      "objects": []
+    },
+    {
+      "id": "CHK-SPACING",
+      "rule": "DR-PLN-01",
+      "pass": true,
+      "detail": "plant centers are at least 0.5 x the smaller mature spread apart",
+      "objects": []
+    },
+    {
+      "id": "CHK-FIRE",
+      "rule": "DR-FIR-01",
+      "pass": true,
+      "detail": "fire pit ring is 10.5 ft from house and 10.7 ft from pergola (need >= 10, code [CONFIRM])",
+      "objects": [
+        "wf-firepit"
+      ]
+    },
+    {
+      "id": "CHK-FIRE2",
+      "rule": "DR-FIR-02",
+      "pass": true,
+      "detail": "non-combustible flagstone extends >= 3 ft beyond the ring",
+      "objects": [
+        "wf-firepit"
+      ]
+    },
+    {
+      "id": "CHK-PERGOLA",
+      "rule": "DR-STR-01",
+      "pass": true,
+      "detail": "pergola sits on the patio and carries a [CONFIRM] permit/footing flag",
+      "objects": [
+        "st-pergola"
+      ]
+    },
+    {
+      "id": "CHK-PATIO",
+      "rule": "DR-ZON-01",
+      "pass": true,
+      "detail": "patio area 557 sq ft meets dining + lounge size",
+      "objects": [
+        "hs-patio"
+      ]
+    },
+    {
+      "id": "CHK-LAWN",
+      "rule": "DR-TRF-01",
+      "pass": true,
+      "detail": "lawn inscribed width 17.4 ft (need >= 8)",
+      "objects": [
+        "tf-lawn"
+      ]
+    },
+    {
+      "id": "CHK-BEDW",
+      "rule": "DR-PLN-02",
+      "pass": true,
+      "detail": "bed width >= 3 ft; planting designer target 4 ft",
+      "objects": []
+    },
+    {
+      "id": "CHK-WALL",
+      "rule": "DR-WAL-01",
+      "pass": true,
+      "detail": "single-course boulders <= 3 ft (engineering flag above)",
+      "objects": []
+    },
+    {
+      "id": "CHK-LIGHT",
+      "rule": "DR-LGT-01",
+      "pass": true,
+      "detail": "transformer 300 W vs 41 W required",
+      "objects": [
+        "lt-xfmr"
+      ]
+    },
+    {
+      "id": "CHK-IRR",
+      "rule": "DR-IRR-04",
+      "pass": true,
+      "detail": "106 plants each get an emitter on 4 drip zones",
+      "objects": [
+        "ir-drip-A",
+        "ir-drip-B",
+        "ir-drip-C",
+        "ir-drip-D"
+      ]
+    },
+    {
+      "id": "CHK-IRR2",
+      "rule": "DR-IRR-01",
+      "pass": true,
+      "detail": "rotors lie only in the lawn; beds are drip (zones separate)",
+      "objects": []
+    },
+    {
+      "id": "CHK-FLAGS",
+      "rule": "DR-SITE-01",
+      "pass": true,
+      "detail": "811, fire pit, and pergola [CONFIRM] flags are present",
+      "objects": []
+    }
+  ],
+  "note": "Reviewer reads master-plan.json and never edits it."
+}

@@ -1,0 +1,1191 @@
+{
+  "$comment": "Artifact registry. producer/consumers are derived from agents/*/spec.json by the generator; validate-framework.mjs re-checks them. <job> = work/jobs/<job-id>.",
+  "schema": 1,
+  "job_example": "demo-casper-001",
+  "artifacts": [
+    {
+      "id": "ext-website",
+      "path": "https://silverscapeslandscaping.com/",
+      "format": "html",
+      "scope": "external",
+      "description": "Public SilverScapes website pages (home, services, pricing, about).",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "style-reference-agent",
+        "capability-agent",
+        "layout-pattern-agent",
+        "website-theme-agent"
+      ]
+    },
+    {
+      "id": "ext-owner-notes",
+      "path": "knowledge/owner-inbox/",
+      "format": "md",
+      "scope": "external",
+      "description": "Anything the owner hands over: invoices, price sheets, preferences, past jobs. Folder is empty in the demo; the owner-input-agent ingests it.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "owner-input-agent"
+      ]
+    },
+    {
+      "id": "ext-reference-collage",
+      "path": "https://storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg",
+      "format": "jpeg",
+      "scope": "external",
+      "description": "Owner-provided colored-pencil / graphite design drawing collage.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "style-reference-agent",
+        "layout-pattern-agent"
+      ]
+    },
+    {
+      "id": "ext-supplier-pages",
+      "path": "public supplier and retailer web pages",
+      "format": "html",
+      "scope": "external",
+      "description": "Public product, price, and availability pages (retailers, quarries, nurseries, aggregate yards).",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "material-list-agent",
+        "supplier-availability-agent",
+        "plant-catalog-agent",
+        "online-price-research-agent"
+      ]
+    },
+    {
+      "id": "ext-gov-data",
+      "path": "public government/extension data",
+      "format": "html",
+      "scope": "external",
+      "description": "BLS wage data, extension plant/climate guidance, state tax references.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "climate-zone-advisor",
+        "plant-catalog-agent",
+        "labor-rate-agent",
+        "base-prep-agent",
+        "disposal-agent",
+        "tax-agent",
+        "design-rules-agent"
+      ]
+    },
+    {
+      "id": "ext-client-request",
+      "path": "call notes / email / web form",
+      "format": "md",
+      "scope": "external",
+      "description": "A client inquiry in any form. Demo uses synthetic text.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "job-orchestrator",
+        "intake-agent"
+      ]
+    },
+    {
+      "id": "ext-site-data",
+      "path": "site photos, measurements, survey",
+      "format": "json",
+      "scope": "external",
+      "description": "Field measurements, photos, or survey for the property. Demo uses a synthetic lot.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "site-analyst",
+        "sun-microclimate-analyst",
+        "soil-grading-drainage-agent"
+      ]
+    },
+    {
+      "id": "ext-jurisdiction-rules",
+      "path": "HOA / utility / permit information",
+      "format": "md",
+      "scope": "external",
+      "description": "Local rules the design must respect. Demo uses placeholders flagged [CONFIRM].",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "constraints-agent"
+      ]
+    },
+    {
+      "id": "ext-agent-specs",
+      "path": "agents/*/spec.json",
+      "format": "json",
+      "scope": "external",
+      "description": "The agent definitions authored by the builder (inputs to the platform and web agents).",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "schema-steward",
+        "harness-adapter-agent",
+        "portal-information-architect",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "ext-harness-docs",
+      "path": "target harness documentation",
+      "format": "md",
+      "scope": "external",
+      "description": "Documentation for the runner that will execute the agents (OpenCode, Claude Code, others).",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "harness-adapter-agent"
+      ]
+    },
+    {
+      "id": "ext-state",
+      "path": "STATE.md",
+      "format": "md",
+      "scope": "external",
+      "description": "Root pipeline state file (single source of truth for resume).",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "job-orchestrator"
+      ]
+    },
+    {
+      "id": "capabilities",
+      "path": "knowledge/capabilities.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "What SilverScapes offers and what it publishes about price bands. Gate source for every design and quote line.",
+      "external": false,
+      "producer": "capability-agent",
+      "consumers": [
+        "intake-agent",
+        "lead-designer",
+        "materials-palette-agent",
+        "material-list-agent",
+        "labor-production-agent",
+        "mobilization-agent",
+        "estimate-agent",
+        "estimate-reviewer",
+        "proposal-agent"
+      ]
+    },
+    {
+      "id": "materials",
+      "path": "knowledge/materials.csv",
+      "format": "csv",
+      "scope": "knowledge",
+      "description": "Catalog of installable materials with units, labor assembly, waste class.",
+      "external": false,
+      "producer": "material-list-agent",
+      "consumers": [
+        "materials-palette-agent",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "lawn-turf-specialist",
+        "irrigation-designer",
+        "lighting-designer",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "recreation-areas-designer",
+        "design-reviewer",
+        "supplier-availability-agent",
+        "online-price-research-agent",
+        "material-cost-agent",
+        "waste-factor-agent",
+        "labor-production-agent",
+        "base-prep-agent",
+        "takeoff-agent"
+      ]
+    },
+    {
+      "id": "suppliers",
+      "path": "knowledge/suppliers.csv",
+      "format": "csv",
+      "scope": "knowledge",
+      "description": "Real suppliers and where each category can be bought.",
+      "external": false,
+      "producer": "supplier-availability-agent",
+      "consumers": [
+        "online-price-research-agent",
+        "material-pricing-agent"
+      ]
+    },
+    {
+      "id": "availability",
+      "path": "knowledge/availability.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Evidence of stock/lead time per supplier category; unknown stays unknown.",
+      "external": false,
+      "producer": "supplier-availability-agent",
+      "consumers": [
+        "materials-palette-agent",
+        "material-pricing-agent"
+      ]
+    },
+    {
+      "id": "plants",
+      "path": "knowledge/plants.csv",
+      "format": "csv",
+      "scope": "knowledge",
+      "description": "Casper-suited plant palette with size, sun, water, pencil symbol.",
+      "external": false,
+      "producer": "plant-catalog-agent",
+      "consumers": [
+        "planting-designer",
+        "tree-shrub-specialist",
+        "perennial-color-specialist",
+        "design-reviewer",
+        "online-price-research-agent",
+        "takeoff-agent"
+      ]
+    },
+    {
+      "id": "online-prices",
+      "path": "knowledge/online-prices.csv",
+      "format": "csv",
+      "scope": "knowledge",
+      "description": "Reference prices found online, each with source URL, date, basis, confidence, status. Also writes knowledge/online-prices.sources.json.",
+      "external": false,
+      "producer": "online-price-research-agent",
+      "consumers": [
+        "material-cost-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "material-costs",
+      "path": "knowledge/material-costs.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Normalized unit costs per catalog id, derived from online-prices and owner invoices.",
+      "external": false,
+      "producer": "material-cost-agent",
+      "consumers": [
+        "material-pricing-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "waste-factors",
+      "path": "knowledge/waste-factors.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Waste percentage by material class.",
+      "external": false,
+      "producer": "waste-factor-agent",
+      "consumers": [
+        "takeoff-agent",
+        "material-pricing-agent"
+      ]
+    },
+    {
+      "id": "labor-rates",
+      "path": "knowledge/labor-rates.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Wages, burden, and crew composition.",
+      "external": false,
+      "producer": "labor-rate-agent",
+      "consumers": [
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "labor-production",
+      "path": "knowledge/labor-production.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Crew-hours per unit for each install assembly.",
+      "external": false,
+      "producer": "labor-production-agent",
+      "consumers": [
+        "equipment-agent",
+        "takeoff-agent",
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "equipment",
+      "path": "knowledge/equipment.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Equipment rates and per-assembly equipment hours.",
+      "external": false,
+      "producer": "equipment-agent",
+      "consumers": [
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "base-prep",
+      "path": "knowledge/base-prep.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Excavation and base cross-sections per surface type.",
+      "external": false,
+      "producer": "base-prep-agent",
+      "consumers": [
+        "takeoff-agent",
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "disposal",
+      "path": "knowledge/disposal.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Haul-off and tipping rules.",
+      "external": false,
+      "producer": "disposal-agent",
+      "consumers": [
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "mobilization",
+      "path": "knowledge/mobilization.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Mobilization, trip charges, minimum job.",
+      "external": false,
+      "producer": "mobilization-agent",
+      "consumers": [
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "markup",
+      "path": "knowledge/markup.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Markup policy by cost category.",
+      "external": false,
+      "producer": "markup-agent",
+      "consumers": [
+        "estimate-agent"
+      ]
+    },
+    {
+      "id": "contingency",
+      "path": "knowledge/contingency.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Contingency percentages by risk class.",
+      "external": false,
+      "producer": "contingency-agent",
+      "consumers": [
+        "estimate-agent"
+      ]
+    },
+    {
+      "id": "tax",
+      "path": "knowledge/tax.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Sales tax rate and taxable base.",
+      "external": false,
+      "producer": "tax-agent",
+      "consumers": [
+        "estimate-agent"
+      ]
+    },
+    {
+      "id": "layout-patterns",
+      "path": "knowledge/layout-patterns.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Proven layout patterns distilled from references.",
+      "external": false,
+      "producer": "layout-pattern-agent",
+      "consumers": [
+        "lead-designer",
+        "spatial-zoning-agent",
+        "hardscape-designer",
+        "planting-designer",
+        "design-rules-agent"
+      ]
+    },
+    {
+      "id": "design-rules",
+      "path": "knowledge/design-rules.md",
+      "format": "md",
+      "scope": "knowledge",
+      "description": "Rule library with ids (DR-*) that layers cite and the design-reviewer checks.",
+      "external": false,
+      "producer": "design-rules-agent",
+      "consumers": [
+        "constraints-agent",
+        "lead-designer",
+        "climate-zone-advisor",
+        "soil-grading-drainage-agent",
+        "spatial-zoning-agent",
+        "circulation-agent",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "planting-designer",
+        "tree-shrub-specialist",
+        "perennial-color-specialist",
+        "lawn-turf-specialist",
+        "irrigation-designer",
+        "lighting-designer",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "design-reviewer"
+      ]
+    },
+    {
+      "id": "style",
+      "path": "knowledge/style/colored-pencil-style.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Colored-pencil drawing tokens (also writes style-references.json).",
+      "external": false,
+      "producer": "style-reference-agent",
+      "consumers": [
+        "materials-palette-agent",
+        "pencil-renderer",
+        "render-reviewer"
+      ]
+    },
+    {
+      "id": "owner-decisions",
+      "path": "knowledge/owner-decisions.jsonl",
+      "format": "jsonl",
+      "scope": "knowledge",
+      "description": "Append-only owner rulings and inputs. Owner input always wins.",
+      "external": false,
+      "producer": "owner-input-agent",
+      "consumers": [
+        "intake-agent",
+        "constraints-agent",
+        "style-reference-agent",
+        "capability-agent",
+        "material-list-agent",
+        "supplier-availability-agent",
+        "plant-catalog-agent",
+        "material-cost-agent",
+        "waste-factor-agent",
+        "labor-rate-agent",
+        "labor-production-agent",
+        "equipment-agent",
+        "base-prep-agent",
+        "disposal-agent",
+        "mobilization-agent",
+        "markup-agent",
+        "contingency-agent",
+        "tax-agent",
+        "layout-pattern-agent",
+        "design-rules-agent",
+        "reflection-agent"
+      ]
+    },
+    {
+      "id": "theme-audit",
+      "path": "knowledge/web/theme-audit.md",
+      "format": "md",
+      "scope": "web",
+      "description": "Audit of the SilverScapes website theme.",
+      "external": false,
+      "producer": "website-theme-agent",
+      "consumers": [
+        "component-library-agent"
+      ]
+    },
+    {
+      "id": "design-tokens",
+      "path": "knowledge/web/design-tokens.json",
+      "format": "json",
+      "scope": "web",
+      "description": "Design tokens derived from the website theme.",
+      "external": false,
+      "producer": "website-theme-agent",
+      "consumers": [
+        "presentation-agent",
+        "component-library-agent",
+        "page-composer-agent",
+        "web-qa-agent"
+      ]
+    },
+    {
+      "id": "brief",
+      "path": "work/jobs/<job>/01-brief.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Structured client brief: client, site, requested services, budget tier.",
+      "external": false,
+      "producer": "intake-agent",
+      "consumers": [
+        "constraints-agent",
+        "lead-designer",
+        "site-analyst",
+        "presentation-agent",
+        "proposal-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "site",
+      "path": "work/jobs/<job>/02-site.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Site model: lot dimensions, house, grades, features, existing conditions.",
+      "external": false,
+      "producer": "site-analyst",
+      "consumers": [
+        "constraints-agent",
+        "lead-designer",
+        "climate-zone-advisor",
+        "sun-microclimate-analyst",
+        "soil-grading-drainage-agent",
+        "spatial-zoning-agent",
+        "circulation-agent",
+        "retaining-wall-terrace-designer",
+        "irrigation-designer",
+        "recreation-areas-designer",
+        "master-planner",
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "constraints",
+      "path": "work/jobs/<job>/03-constraints.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Setbacks, utilities, permits, HOA, access. Unknowns flagged [CONFIRM].",
+      "external": false,
+      "producer": "constraints-agent",
+      "consumers": [
+        "lead-designer",
+        "spatial-zoning-agent",
+        "circulation-agent",
+        "tree-shrub-specialist",
+        "irrigation-designer",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "recreation-areas-designer",
+        "design-reviewer",
+        "labor-equipment-pricing-agent"
+      ]
+    },
+    {
+      "id": "program",
+      "path": "work/jobs/<job>/04-program.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Design program: uses, must-haves, tier scopes, priorities.",
+      "external": false,
+      "producer": "lead-designer",
+      "consumers": [
+        "spatial-zoning-agent",
+        "circulation-agent"
+      ]
+    },
+    {
+      "id": "climate",
+      "path": "work/jobs/<job>/05-climate.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Climate analysis: zone, wind, snow, season, plant implications.",
+      "external": false,
+      "producer": "climate-zone-advisor",
+      "consumers": [
+        "lead-designer",
+        "soil-grading-drainage-agent",
+        "planting-designer",
+        "tree-shrub-specialist",
+        "structures-designer",
+        "design-reviewer"
+      ]
+    },
+    {
+      "id": "sun",
+      "path": "work/jobs/<job>/05-sun.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Sun and microclimate map by area.",
+      "external": false,
+      "producer": "sun-microclimate-analyst",
+      "consumers": [
+        "lead-designer",
+        "spatial-zoning-agent",
+        "planting-designer",
+        "tree-shrub-specialist",
+        "perennial-color-specialist",
+        "lawn-turf-specialist"
+      ]
+    },
+    {
+      "id": "soil-grading",
+      "path": "work/jobs/<job>/05-soil-grading.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Soil, grade, and drainage analysis with grading intent.",
+      "external": false,
+      "producer": "soil-grading-drainage-agent",
+      "consumers": [
+        "lead-designer",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "planting-designer",
+        "lawn-turf-specialist"
+      ]
+    },
+    {
+      "id": "zoning",
+      "path": "work/jobs/<job>/05-zoning.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Use zones laid out on the site.",
+      "external": false,
+      "producer": "spatial-zoning-agent",
+      "consumers": [
+        "lead-designer",
+        "circulation-agent",
+        "hardscape-designer",
+        "planting-designer",
+        "lawn-turf-specialist",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "recreation-areas-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "circulation",
+      "path": "work/jobs/<job>/05-circulation.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Path network, door connections, widths.",
+      "external": false,
+      "producer": "circulation-agent",
+      "consumers": [
+        "lead-designer",
+        "hardscape-designer",
+        "lighting-designer"
+      ]
+    },
+    {
+      "id": "concept",
+      "path": "work/jobs/<job>/06-concept.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Two to three layout options and the lead designer's selected concept.",
+      "external": false,
+      "producer": "lead-designer",
+      "consumers": [
+        "materials-palette-agent",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "planting-designer",
+        "lawn-turf-specialist",
+        "lighting-designer",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "recreation-areas-designer"
+      ]
+    },
+    {
+      "id": "palette",
+      "path": "work/jobs/<job>/07-palette.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Cohesive material and color palette.",
+      "external": false,
+      "producer": "materials-palette-agent",
+      "consumers": [
+        "lead-designer",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "planting-designer",
+        "perennial-color-specialist"
+      ]
+    },
+    {
+      "id": "hardscape",
+      "path": "work/jobs/<job>/07-hardscape.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Patio, paths, edging: polygons, materials, cross-sections.",
+      "external": false,
+      "producer": "hardscape-designer",
+      "consumers": [
+        "lead-designer",
+        "irrigation-designer",
+        "lighting-designer",
+        "water-feature-fire-pit-designer",
+        "structures-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "retaining",
+      "path": "work/jobs/<job>/07-retaining.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Boulder terrace / walls and slope treatment.",
+      "external": false,
+      "producer": "retaining-wall-terrace-designer",
+      "consumers": [
+        "lead-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "planting",
+      "path": "work/jobs/<job>/07-planting.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Planting strategy: beds, layers, sun/water zoning.",
+      "external": false,
+      "producer": "planting-designer",
+      "consumers": [
+        "lead-designer",
+        "tree-shrub-specialist",
+        "perennial-color-specialist",
+        "irrigation-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "trees-shrubs",
+      "path": "work/jobs/<job>/07-trees-shrubs.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Tree and shrub placements by catalog id.",
+      "external": false,
+      "producer": "tree-shrub-specialist",
+      "consumers": [
+        "lead-designer",
+        "irrigation-designer",
+        "lighting-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "perennials",
+      "path": "work/jobs/<job>/07-perennials.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Perennial and grass drifts by catalog id.",
+      "external": false,
+      "producer": "perennial-color-specialist",
+      "consumers": [
+        "lead-designer",
+        "irrigation-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "turf",
+      "path": "work/jobs/<job>/07-turf.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Lawn areas, soil prep, and grade.",
+      "external": false,
+      "producer": "lawn-turf-specialist",
+      "consumers": [
+        "lead-designer",
+        "irrigation-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "irrigation",
+      "path": "work/jobs/<job>/07-irrigation.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Irrigation zones, heads, valves, routes.",
+      "external": false,
+      "producer": "irrigation-designer",
+      "consumers": [
+        "lead-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "lighting",
+      "path": "work/jobs/<job>/07-lighting.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Fixtures, transformer, cable runs.",
+      "external": false,
+      "producer": "lighting-designer",
+      "consumers": [
+        "lead-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "water-fire",
+      "path": "work/jobs/<job>/07-water-fire.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Fire pit and water feature design (or skipped).",
+      "external": false,
+      "producer": "water-feature-fire-pit-designer",
+      "consumers": [
+        "lead-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "structures",
+      "path": "work/jobs/<job>/07-structures.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Pergola / kitchen structures (or skipped).",
+      "external": false,
+      "producer": "structures-designer",
+      "consumers": [
+        "lead-designer",
+        "lighting-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "recreation",
+      "path": "work/jobs/<job>/07-recreation.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Play and sport areas (or skipped).",
+      "external": false,
+      "producer": "recreation-areas-designer",
+      "consumers": [
+        "lead-designer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "design-decisions",
+      "path": "work/jobs/<job>/08-design-decisions.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Lead designer's conflict resolutions across all layers.",
+      "external": false,
+      "producer": "lead-designer",
+      "consumers": [
+        "design-reviewer",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "master-plan",
+      "path": "work/jobs/<job>/08-master-plan.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Single geometry source: every object with catalog id, polygon/point, layer. Drawing, takeoff, and price all read this.",
+      "external": false,
+      "producer": "master-planner",
+      "consumers": [
+        "design-reviewer",
+        "pencil-renderer",
+        "render-reviewer",
+        "presentation-agent",
+        "takeoff-agent",
+        "estimate-reviewer",
+        "proposal-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "design-review",
+      "path": "work/jobs/<job>/08-master-plan.review.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Independent design gate verdict with check list.",
+      "external": false,
+      "producer": "design-reviewer",
+      "consumers": [
+        "reflection-agent",
+        "eval-agent"
+      ]
+    },
+    {
+      "id": "render",
+      "path": "work/jobs/<job>/09-render/plan.svg",
+      "format": "svg",
+      "scope": "job",
+      "description": "Colored-pencil 2D plan (SVG).",
+      "external": false,
+      "producer": "pencil-renderer",
+      "consumers": [
+        "render-reviewer",
+        "presentation-agent",
+        "proposal-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "render-review",
+      "path": "work/jobs/<job>/09-render/render.review.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Independent render gate verdict.",
+      "external": false,
+      "producer": "render-reviewer",
+      "consumers": [
+        "presentation-agent",
+        "reflection-agent",
+        "eval-agent"
+      ]
+    },
+    {
+      "id": "takeoff",
+      "path": "work/jobs/<job>/11-takeoff.csv",
+      "format": "csv",
+      "scope": "job",
+      "description": "Net quantities per catalog id, computed from master-plan geometry.",
+      "external": false,
+      "producer": "takeoff-agent",
+      "consumers": [
+        "material-pricing-agent",
+        "labor-equipment-pricing-agent",
+        "estimate-agent",
+        "estimate-reviewer"
+      ]
+    },
+    {
+      "id": "material-costs-job",
+      "path": "work/jobs/<job>/12-material-costs.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Materials priced with waste, source, and status per line.",
+      "external": false,
+      "producer": "material-pricing-agent",
+      "consumers": [
+        "estimate-agent",
+        "estimate-reviewer"
+      ]
+    },
+    {
+      "id": "labor-equipment",
+      "path": "work/jobs/<job>/13-labor-equipment.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Labor hours, equipment, base prep, disposal, mobilization.",
+      "external": false,
+      "producer": "labor-equipment-pricing-agent",
+      "consumers": [
+        "estimate-agent",
+        "estimate-reviewer"
+      ]
+    },
+    {
+      "id": "estimate",
+      "path": "work/jobs/<job>/14-estimate.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Good/better/best estimate computed by scripts/lib/price-plan.mjs.",
+      "external": false,
+      "producer": "estimate-agent",
+      "consumers": [
+        "presentation-agent",
+        "estimate-reviewer",
+        "proposal-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "estimate-md",
+      "path": "work/jobs/<job>/14-estimate.md",
+      "format": "md",
+      "scope": "job",
+      "description": "Human-readable estimate with every number copied from the script.",
+      "external": false,
+      "producer": "estimate-agent",
+      "consumers": []
+    },
+    {
+      "id": "estimate-review",
+      "path": "work/jobs/<job>/14-estimate.review.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Independent estimate gate verdict.",
+      "external": false,
+      "producer": "estimate-reviewer",
+      "consumers": [
+        "proposal-agent",
+        "reflection-agent",
+        "eval-agent"
+      ]
+    },
+    {
+      "id": "proposal",
+      "path": "work/jobs/<job>/15-proposal.md",
+      "format": "md",
+      "scope": "job",
+      "description": "Client-ready proposal draft. Not sent without owner approval.",
+      "external": false,
+      "producer": "proposal-agent",
+      "consumers": [
+        "presentation-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "client-sheet",
+      "path": "work/jobs/<job>/16-client-sheet.html",
+      "format": "html",
+      "scope": "job",
+      "description": "One-page client sheet: colored-pencil plan, options, price summary, flags.",
+      "external": false,
+      "producer": "presentation-agent",
+      "consumers": [
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "run-log",
+      "path": "work/jobs/<job>/logs/run-log.jsonl",
+      "format": "jsonl",
+      "scope": "job",
+      "description": "Stage-by-stage run log written by the orchestrator.",
+      "external": false,
+      "producer": "job-orchestrator",
+      "consumers": [
+        "eval-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "framework-contract",
+      "path": "framework/artifacts.json",
+      "format": "json",
+      "scope": "platform",
+      "description": "Spec schema, artifact registry, squads, principles.",
+      "external": false,
+      "producer": "schema-steward",
+      "consumers": [
+        "job-orchestrator",
+        "harness-adapter-agent",
+        "eval-agent",
+        "portal-information-architect",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "harness-bundle",
+      "path": "harness/generic/agents.json",
+      "format": "json",
+      "scope": "platform",
+      "description": "Per-harness agent definitions compiled from agents/*. Also harness/opencode/ and harness/claude-code/.",
+      "external": false,
+      "producer": "harness-adapter-agent",
+      "consumers": []
+    },
+    {
+      "id": "verdicts",
+      "path": "logs/verdicts.jsonl",
+      "format": "jsonl",
+      "scope": "platform",
+      "description": "Append-only gate verdicts with agent, artifact, result, cost.",
+      "external": false,
+      "producer": "eval-agent",
+      "consumers": [
+        "reflection-agent",
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "eval-report",
+      "path": "logs/evals/report.json",
+      "format": "json",
+      "scope": "platform",
+      "description": "Roll-up of gates, checks, cost, and A/B trial plan.",
+      "external": false,
+      "producer": "eval-agent",
+      "consumers": [
+        "artifact-publisher-agent"
+      ]
+    },
+    {
+      "id": "learned-patterns",
+      "path": "memory/learned-patterns.jsonl",
+      "format": "jsonl",
+      "scope": "platform",
+      "description": "Append-only learned patterns with evidence counts.",
+      "external": false,
+      "producer": "reflection-agent",
+      "consumers": []
+    },
+    {
+      "id": "components",
+      "path": "portal/src/components.mjs",
+      "format": "js",
+      "scope": "web",
+      "description": "Reusable HTML component functions built from design tokens.",
+      "external": false,
+      "producer": "component-library-agent",
+      "consumers": [
+        "portal-information-architect",
+        "page-composer-agent"
+      ]
+    },
+    {
+      "id": "portal-ia",
+      "path": "portal/src/ia.json",
+      "format": "json",
+      "scope": "web",
+      "description": "Portal information architecture: pages, nav, drill-down levels.",
+      "external": false,
+      "producer": "portal-information-architect",
+      "consumers": [
+        "page-composer-agent"
+      ]
+    },
+    {
+      "id": "site-data",
+      "path": "site/data/agents.json",
+      "format": "json",
+      "scope": "web",
+      "description": "Data the pages read: agents, artifacts, demo job, verdicts.",
+      "external": false,
+      "producer": "artifact-publisher-agent",
+      "consumers": [
+        "page-composer-agent",
+        "web-qa-agent"
+      ]
+    },
+    {
+      "id": "site-pages",
+      "path": "site/index.html",
+      "format": "html",
+      "scope": "web",
+      "description": "Generated static pages (GitHub Pages root).",
+      "external": false,
+      "producer": "page-composer-agent",
+      "consumers": [
+        "web-qa-agent",
+        "deploy-agent"
+      ]
+    },
+    {
+      "id": "qa-report",
+      "path": "logs/evals/web-qa.json",
+      "format": "json",
+      "scope": "web",
+      "description": "Accessibility, link, and structure checks for the portal.",
+      "external": false,
+      "producer": "web-qa-agent",
+      "consumers": [
+        "deploy-agent"
+      ]
+    },
+    {
+      "id": "deploy-report",
+      "path": "logs/deploy-report.json",
+      "format": "json",
+      "scope": "web",
+      "description": "Deployment readiness and owner approval state.",
+      "external": false,
+      "producer": "deploy-agent",
+      "consumers": []
+    }
+  ]
+}

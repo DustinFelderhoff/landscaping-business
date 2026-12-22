@@ -1,0 +1,58 @@
+{
+  "id": "component-library-agent",
+  "name": "Component Library Agent",
+  "squad": "web",
+  "summary": "Builds reusable HTML components (cards, tables, badges, flow diagrams, drill-down panels) from the design tokens.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "design-tokens",
+    "theme-audit"
+  ],
+  "produces": [
+    "components"
+  ],
+  "procedure": [
+    "List the components the pages need.",
+    "Implement each as a pure function returning HTML using tokens.",
+    "Document props and accessibility behavior."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CMP-1",
+      "text": "components use only token variables for color",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/web/design-tokens.json",
+      "knowledge/web/theme-audit.md"
+    ],
+    "write": [
+      "portal/src/components.mjs",
+      "portal/src/tokens.css"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Brand preferences"
+  ],
+  "principles": [
+    1,
+    5
+  ],
+  "example_artifact": "portal/src/components.mjs",
+  "build_recipe": [
+    "Create an agent named \"component-library-agent\" in your harness; use agents/component-library-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/web/design-tokens.json, knowledge/web/theme-audit.md.",
+    "Grant write access only to: portal/src/components.mjs, portal/src/tokens.css. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs component-library-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/component-library-agent/spec.json example_artifact."
+  ]
+}

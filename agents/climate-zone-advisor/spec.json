@@ -1,0 +1,64 @@
+{
+  "id": "climate-zone-advisor",
+  "name": "Climate & Zone Advisor",
+  "squad": "design",
+  "summary": "Translates Casper climate into design limits: hardiness zone, wind, snow, season length, frost.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "site",
+    "ext-gov-data",
+    "design-rules"
+  ],
+  "produces": [
+    "climate"
+  ],
+  "procedure": [
+    "Record zone, last/first frost windows, prevailing wind, snow load notes with sources.",
+    "State plant implications (zone ceiling, drought tolerance, wind tolerance).",
+    "State install-window implications for frozen ground."
+  ],
+  "expertise": [
+    "Casper sits near zone 4b-5a with strong wind and dry, alkaline conditions.",
+    "Wind drives plant choice, pergola anchoring, and fire-pit placement.",
+    "Frozen ground limits planting, sod, and trenching windows."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CLM-1",
+      "text": "zone and wind fields present with sources or [CONFIRM]",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02-site.json",
+      "public government/extension data",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/05-climate.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Owner knowledge of local microclimates"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/05-climate.json",
+  "build_recipe": [
+    "Create an agent named \"climate-zone-advisor\" in your harness; use agents/climate-zone-advisor/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02-site.json, public government/extension data, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/05-climate.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs climate-zone-advisor --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/climate-zone-advisor/spec.json example_artifact."
+  ]
+}

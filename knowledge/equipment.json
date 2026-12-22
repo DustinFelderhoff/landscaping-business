@@ -1,0 +1,58 @@
+{
+  "$comment": "equipment-agent. Rates ASSUMED/unsourced; owner-led. If the business owns equipment, enter internal cost rate rather than rental.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "items": {
+    "EQP-SKID": {
+      "name": "Skid steer with operator-hour",
+      "usd_per_hr": 95,
+      "basis": "assumed"
+    },
+    "EQP-PLATE": {
+      "name": "Plate compactor",
+      "usd_per_hr": 18,
+      "basis": "assumed"
+    },
+    "EQP-PLOW": {
+      "name": "Vibratory pipe plow / trencher",
+      "usd_per_hr": 40,
+      "basis": "assumed"
+    },
+    "EQP-DUMP": {
+      "name": "Dump trailer + truck",
+      "usd_per_hr": 45,
+      "basis": "assumed"
+    }
+  },
+  "assembly_equipment": {
+    "ASM-EXCAVATE": {
+      "equipment": "EQP-SKID",
+      "hr_per_unit": 0.004
+    },
+    "ASM-BLD-SET": {
+      "equipment": "EQP-SKID",
+      "hr_per_unit": 0.35
+    },
+    "ASM-BASE-PREP": {
+      "equipment": "EQP-PLATE",
+      "hr_per_unit": 0.1
+    },
+    "ASM-IRR-PIPE": {
+      "equipment": "EQP-PLOW",
+      "hr_per_unit": 0.01
+    },
+    "ASM-HAULOFF": {
+      "equipment": "EQP-DUMP",
+      "hr_per_unit": 0.2
+    },
+    "ASM-ROCK-SPREAD": {
+      "equipment": "EQP-SKID",
+      "hr_per_unit": 0.15
+    }
+  },
+  "owner_inputs": [
+    "Owned vs rented",
+    "Hourly internal rates"
+  ]
+}

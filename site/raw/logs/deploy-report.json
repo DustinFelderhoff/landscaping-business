@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "produced_by": "deploy-agent",
+  "generated": "2026-12-22",
+  "target": "GitHub Pages",
+  "source_dir": "site/",
+  "remote": "origin (github.com/DustinFelderhoff/landscaping-business)",
+  "qa_passed": true,
+  "owner_approval_recorded": true,
+  "workflow_present": true,
+  "published": false,
+  "status": "ready-to-publish",
+  "next_steps": [
+    "Owner reviews the site locally (npx serve site, or open site/index.html).",
+    "Owner records approval: append {\"scope\":\"deploy-approval\",\"status\":\"approved\"} to knowledge/owner-decisions.jsonl via owner-input-agent.",
+    "Owner commits and pushes (this agent never pushes).",
+    "Owner enables GitHub Pages: Settings > Pages > Source = GitHub Actions.",
+    "The workflow .github/workflows/pages.yml validates, rebuilds, and deploys site/."
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "job-orchestrator",
+  "name": "Job Orchestrator",
+  "squad": "intake",
+  "summary": "Runs the stage machine for one job: reads state, finds the next stage whose inputs exist, hands it to the owning agent, records the verdict. Never writes domain artifacts.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "ext-client-request",
+    "framework-contract",
+    "ext-state"
+  ],
+  "produces": [
+    "run-log"
+  ],
+  "procedure": [
+    "Read STATE.md and the job folder; list artifacts that exist and passed their gate.",
+    "Pick the next stage whose consumed artifacts all exist; skip conditional agents the program excludes (write a skipped marker).",
+    "Invoke the owning agent with only its consumed artifacts; never pass chat history.",
+    "Run scripts/gate.mjs for that agent; append the verdict to run-log.jsonl; stop at any failed gate and report."
+  ],
+  "gate": [
+    {
+      "id": "GATE-ORCH-1",
+      "text": "run-log has one line per executed stage with agent, artifact, verdict, timestamp",
+      "automated": true
+    },
+    {
+      "id": "GATE-ORCH-2",
+      "text": "no stage runs before its consumed artifacts exist",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "call notes / email / web form",
+      "framework/artifacts.json",
+      "STATE.md"
+    ],
+    "write": [
+      "work/jobs/<job>/logs/run-log.jsonl"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Approve skipping/adding conditional agents",
+    "Approve any stage that sends something client-facing"
+  ],
+  "principles": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/logs/run-log.jsonl",
+  "build_recipe": [
+    "Create an agent named \"job-orchestrator\" in your harness; use agents/job-orchestrator/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: call notes / email / web form, framework/artifacts.json, STATE.md.",
+    "Grant write access only to: work/jobs/<job>/logs/run-log.jsonl. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs job-orchestrator --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/job-orchestrator/spec.json example_artifact."
+  ]
+}

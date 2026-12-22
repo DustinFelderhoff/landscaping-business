@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "$comment": "Harness-neutral model classes. Each harness maps a class to a concrete model in its own config; agents never name a vendor model.",
+  "classes": [
+    {
+      "id": "fast",
+      "meaning": "cheap, quick model: extraction, lookup, mechanical checks"
+    },
+    {
+      "id": "medium",
+      "meaning": "mid-tier model: structured generation and domain reasoning"
+    },
+    {
+      "id": "heavy",
+      "meaning": "strongest model: design judgment, conflict resolution, synthesis"
+    },
+    {
+      "id": "different-from-writer",
+      "meaning": "a model from a different family/tier than the agent whose output is reviewed"
+    }
+  ],
+  "opencode_example": {
+    "fast": "pick a low-cost model",
+    "medium": "pick a mid-tier model",
+    "heavy": "pick the strongest available model",
+    "different-from-writer": "pick any model that is not the writer's model"
+  }
+}

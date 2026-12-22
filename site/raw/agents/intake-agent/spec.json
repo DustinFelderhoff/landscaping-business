@@ -1,0 +1,65 @@
+{
+  "id": "intake-agent",
+  "name": "Intake Agent",
+  "squad": "intake",
+  "summary": "Turns a call note, email, or web form into a structured brief. Unknowns become [CONFIRM], never guesses.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-client-request",
+    "capabilities",
+    "owner-decisions"
+  ],
+  "produces": [
+    "brief"
+  ],
+  "procedure": [
+    "Extract client, site address, requested services, budget signal, timeline.",
+    "Map each requested item to a capability id; flag anything outside capabilities.",
+    "Write [CONFIRM: ...] for missing measurements, budget, access, and approvals."
+  ],
+  "gate": [
+    {
+      "id": "GATE-BRF-1",
+      "text": "client, site, and services present or marked [CONFIRM]",
+      "automated": true
+    },
+    {
+      "id": "GATE-BRF-2",
+      "text": "every service maps to a capability id",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "call notes / email / web form",
+      "knowledge/capabilities.json",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "work/jobs/<job>/01-brief.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred intake questions",
+    "Services to decline"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/01-brief.json",
+  "build_recipe": [
+    "Create an agent named \"intake-agent\" in your harness; use agents/intake-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: call notes / email / web form, knowledge/capabilities.json, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: work/jobs/<job>/01-brief.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs intake-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/intake-agent/spec.json example_artifact."
+  ]
+}

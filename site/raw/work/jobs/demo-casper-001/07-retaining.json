@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "produced_by": "retaining-wall-terrace-designer",
+  "artifact": "retaining",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "concept",
+    "soil-grading",
+    "palette",
+    "materials",
+    "design-rules",
+    "site"
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "id": "rt-terrace",
+      "type": "terrace-line",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            9,
+            44.6
+          ],
+          [
+            14,
+            45.4
+          ],
+          [
+            21,
+            46.2
+          ],
+          [
+            28,
+            45.3
+          ],
+          [
+            33,
+            44.9
+          ]
+        ]
+      },
+      "props": {
+        "label": "boulder terrace",
+        "max_height_ft": 2.5
+      },
+      "rules": [
+        "DR-WAL-01",
+        "DR-WAL-02",
+        "DR-GRD-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-01",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 10.06,
+        "y": 44.31
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-02",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 12.65,
+        "y": 45.64
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-03",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 15.52,
+        "y": 45.12
+      },
+      "props": {
+        "size_ft": 2,
+        "tons": 0.18
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-04",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 18.18,
+        "y": 46.33
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-05",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 21.03,
+        "y": 45.75
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-06",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 23.79,
+        "y": 46.29
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-07",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 26.43,
+        "y": 45.05
+      },
+      "props": {
+        "size_ft": 2,
+        "tons": 0.18
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-08",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 29.28,
+        "y": 45.65
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    },
+    {
+      "id": "rt-boulder-09",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 31.97,
+        "y": 44.53
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ]
+    }
+  ],
+  "max_boulder_ft": 3,
+  "engineering": "No wall over 3 ft. Terrace is single-course boulders; engineering review required if any wall exceeds 3 ft (DR-WAL-01).",
+  "drainage": "drainage rock and fabric behind the row (base prep line)"
+}

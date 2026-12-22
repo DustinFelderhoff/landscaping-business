@@ -1,0 +1,69 @@
+{
+  "id": "constraints-agent",
+  "name": "Constraints Agent",
+  "squad": "intake",
+  "summary": "Collects the rules that limit design: utilities, setbacks, permits, HOA, access, season. Flags what is not yet known.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "brief",
+    "site",
+    "ext-jurisdiction-rules",
+    "design-rules",
+    "owner-decisions"
+  ],
+  "produces": [
+    "constraints"
+  ],
+  "procedure": [
+    "List utility, setback, HOA, permit, and access constraints from the inputs.",
+    "Cite the design-rule id that each constraint triggers.",
+    "Mark 811 locates, permit needs, and fire/structure rules as [CONFIRM] until evidence exists."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CON-1",
+      "text": "811 locate status present (confirmed or [CONFIRM])",
+      "automated": true
+    },
+    {
+      "id": "GATE-CON-2",
+      "text": "each constraint cites a source or [CONFIRM]",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "work/jobs/<job>/02-site.json",
+      "HOA / utility / permit information",
+      "knowledge/design-rules.md",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "work/jobs/<job>/03-constraints.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Local permit practice",
+    "HOA contact"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/03-constraints.json",
+  "build_recipe": [
+    "Create an agent named \"constraints-agent\" in your harness; use agents/constraints-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, HOA / utility / permit information, knowledge/design-rules.md, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: work/jobs/<job>/03-constraints.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs constraints-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/constraints-agent/spec.json example_artifact."
+  ]
+}

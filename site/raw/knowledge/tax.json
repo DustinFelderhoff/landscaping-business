@@ -1,0 +1,20 @@
+{
+  "$comment": "tax-agent. Sources disagree on Casper: 5% (4% state + 1% Natrona County) vs 6% (adds 1% city). Demo uses 5% on materials as a MODELING ASSUMPTION. [CONFIRM: rate and taxability of contractor materials with Wyoming Department of Revenue / owner CPA].",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "rate_pct": 5,
+  "alt_rate_pct": 6,
+  "applies_to": "materials",
+  "sources": [
+    "https://zamp.com/sales-tax-calculator/casper-wyoming",
+    "https://www.avalara.com/us/en/taxrates/state-rates/wyoming/counties/natrona-county.html",
+    "https://www.salestaxhandbook.com/wyoming/rates/casper",
+    "https://stripe.com/us/resources/more/wyoming-sales-tax-rate"
+  ],
+  "retrieved": "2026-12-22",
+  "owner_inputs": [
+    "Tax treatment of materials vs services",
+    "Applicable local rate"
+  ]
+}

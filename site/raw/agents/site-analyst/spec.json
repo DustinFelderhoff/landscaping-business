@@ -1,0 +1,68 @@
+{
+  "id": "site-analyst",
+  "name": "Site Analyst",
+  "squad": "design",
+  "summary": "Builds the site model: lot geometry, house footprint, existing features, doors, fences, grades.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "brief",
+    "ext-site-data"
+  ],
+  "produces": [
+    "site"
+  ],
+  "procedure": [
+    "Read measurements/photos/survey and record lot polygon, house footprint, doors, fences, trees, utilities in feet with a stated origin.",
+    "Mark every unmeasured item [CONFIRM] with a suggested way to measure.",
+    "Compute lot area and usable yard area (script)."
+  ],
+  "expertise": [
+    "Uses a single coordinate frame: x east, y south, origin at the northwest lot corner, units feet.",
+    "Records existing conditions that drive cost: removal, access width, slope, existing irrigation.",
+    "Never fills a missing dimension with a guess."
+  ],
+  "gate": [
+    {
+      "id": "GATE-SITE-1",
+      "text": "lot polygon closes and area > 0",
+      "automated": true
+    },
+    {
+      "id": "GATE-SITE-2",
+      "text": "house footprint and doors present",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "site photos, measurements, survey"
+    ],
+    "write": [
+      "work/jobs/<job>/02-site.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred measuring method",
+    "Survey if available"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/02-site.json",
+  "build_recipe": [
+    "Create an agent named \"site-analyst\" in your harness; use agents/site-analyst/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, site photos, measurements, survey.",
+    "Grant write access only to: work/jobs/<job>/02-site.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs site-analyst --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/site-analyst/spec.json example_artifact."
+  ]
+}

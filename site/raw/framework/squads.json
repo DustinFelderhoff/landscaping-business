@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "squads": [
+    {
+      "id": "intake",
+      "name": "Intake & Orchestration",
+      "color": "forest",
+      "order": 1,
+      "description": "Turns a request into a structured job and keeps the pipeline moving.",
+      "count": 4
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge & Pricing Experts",
+      "color": "orange",
+      "order": 2,
+      "description": "Each agent owns one fact base: materials, costs, labor, markup, rules, layouts.",
+      "count": 18
+    },
+    {
+      "id": "design",
+      "name": "Design Squad",
+      "color": "lime",
+      "order": 3,
+      "description": "One agent per design aspect, led by the main designer.",
+      "count": 20
+    },
+    {
+      "id": "render",
+      "name": "Render & Presentation",
+      "color": "brown",
+      "order": 4,
+      "description": "Compiles the plan and draws it in colored pencil.",
+      "count": 5
+    },
+    {
+      "id": "estimate",
+      "name": "Estimate & Proposal",
+      "color": "red",
+      "order": 5,
+      "description": "Quantities, costs, and a priced good/better/best proposal.",
+      "count": 6
+    },
+    {
+      "id": "platform",
+      "name": "Platform & Learning",
+      "color": "gray",
+      "order": 6,
+      "description": "Contract, portability, evaluation, and learning loops.",
+      "count": 4
+    },
+    {
+      "id": "web",
+      "name": "Web Portal",
+      "color": "blue",
+      "order": 7,
+      "description": "Audits the theme, builds components and pages, QA, and hosting.",
+      "count": 7
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "principles": [
+    {
+      "id": 1,
+      "title": "Progressive disclosure",
+      "meaning": "Always-on steering is minimal; detail loads on demand; stages pass compact artifacts, never transcripts.",
+      "enforced_by": [
+        "AGENTS.md (short)",
+        "agents/<id>/instructions.md loaded per agent",
+        "portal drill-down levels (overview > squad > agent > raw file)",
+        "scripts/validate-framework.mjs checks each agent declares only the artifacts it reads"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Artifact-gated state machines",
+      "meaning": "A stage is done only when its artifact exists and passes its gate; disk wins over chat; resume at the recorded point.",
+      "enforced_by": [
+        "scripts/gate.mjs <agent-id> --job <job>",
+        "job envelope (produced_by, inputs, status)",
+        "work/jobs/<job>/logs/run-log.jsonl",
+        "STATE.md"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Separation of concerns & least privilege",
+      "meaning": "Writers, reviewers and owners are different roles; each agent can write only its own artifacts.",
+      "enforced_by": [
+        "spec.permissions (write == produces)",
+        "validate-framework check G (write scope)",
+        "reviewers are model_class different-from-writer",
+        "owner approval recorded before client-facing output"
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Heterogeneous model routing",
+      "meaning": "Match model capability to task: cheap for extraction and checks, strong for design judgment, a different model for review.",
+      "enforced_by": [
+        "spec.model_class per agent",
+        "harness adapters map classes to concrete models",
+        "logs/evals/report.json cost by class"
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Adaptive granularity",
+      "meaning": "Split only when pieces are independently checkable; skip conditional agents when out of scope.",
+      "enforced_by": [
+        "spec.procedure (2-6 atoms with checks)",
+        "spec.conditional + skipped artifacts (e.g. recreation)",
+        "eval A/B plan: coarse vs fine design squad"
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Closed-loop reflexion",
+      "meaning": "Verdicts and owner feedback become append-only learned patterns, promoted only after repeated evidence.",
+      "enforced_by": [
+        "memory/learned-patterns.jsonl",
+        "reflection-agent",
+        "rule: n>=2 runs or explicit owner confirmation"
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Empirical evaluation & A/B telemetry",
+      "meaning": "Deterministic gates first, trials next; every verdict is a JSONL record; no improvement claimed without a trial.",
+      "enforced_by": [
+        "logs/verdicts.jsonl",
+        "logs/evals/report.json",
+        "scripts/lib/price-plan.test.mjs",
+        "eval-agent"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1116 @@
+{
+  "schema": 1,
+  "produced_by": "irrigation-designer",
+  "artifact": "irrigation",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "planting",
+    "trees-shrubs",
+    "perennials",
+    "turf",
+    "hardscape",
+    "site",
+    "materials",
+    "design-rules",
+    "constraints"
+  ],
+  "flags": [
+    "[CONFIRM: water source/pressure]",
+    "[CONFIRM: backflow type]"
+  ],
+  "objects": [
+    {
+      "id": "ir-head-1",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 11.5,
+        "y": 13
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-head-2",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 12.5,
+        "y": 25
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-head-3",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 14,
+        "y": 37
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-head-4",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 26,
+        "y": 34
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-head-5",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 21,
+        "y": 41
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-backflow",
+      "type": "backflow",
+      "catalog_id": "MAT-IRR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 51.5,
+        "y": 10.8
+      },
+      "props": {
+        "note": "[CONFIRM: Casper backflow requirement and device type]"
+      },
+      "rules": [
+        "DR-IRR-03"
+      ]
+    },
+    {
+      "id": "ir-controller",
+      "type": "controller",
+      "catalog_id": "MAT-IRR-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53.5,
+        "y": 10.8
+      },
+      "props": {
+        "zones": 3
+      }
+    },
+    {
+      "id": "ir-valve-1",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 51.5,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z1 lawn"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ]
+    },
+    {
+      "id": "ir-valve-2",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z2 beds A+B drip"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ]
+    },
+    {
+      "id": "ir-valve-3",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 54.5,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z3 beds C+D drip"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ]
+    },
+    {
+      "id": "ir-pipe-1a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            51.5,
+            12.4
+          ],
+          [
+            50.4,
+            29
+          ],
+          [
+            44,
+            30.4
+          ],
+          [
+            36,
+            30.2
+          ],
+          [
+            30,
+            30.2
+          ],
+          [
+            26,
+            34
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-1b",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            26,
+            34
+          ],
+          [
+            21,
+            41
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-1c",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            26,
+            34
+          ],
+          [
+            14,
+            37
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-1d",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            14,
+            37
+          ],
+          [
+            12.5,
+            25
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-1e",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            12.5,
+            25
+          ],
+          [
+            11.5,
+            13
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-2a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            53,
+            12.4
+          ],
+          [
+            57,
+            12
+          ],
+          [
+            60,
+            24
+          ],
+          [
+            60,
+            40
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z2",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-2b",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            53,
+            12.4
+          ],
+          [
+            50.4,
+            29.6
+          ],
+          [
+            44,
+            30.8
+          ],
+          [
+            36,
+            30.6
+          ],
+          [
+            23,
+            30.6
+          ],
+          [
+            9.5,
+            30.4
+          ],
+          [
+            4,
+            30
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z2",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-pipe-3a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            54.5,
+            12.4
+          ],
+          [
+            52,
+            30
+          ],
+          [
+            48.5,
+            36.5
+          ],
+          [
+            45,
+            42
+          ],
+          [
+            40,
+            47
+          ],
+          [
+            30,
+            50.6
+          ],
+          [
+            20,
+            50.8
+          ],
+          [
+            10,
+            50.5
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z3",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ]
+    },
+    {
+      "id": "ir-drip-A",
+      "type": "drip-zone",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            64,
+            10
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            50.2,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "bed": "A",
+        "bed_points": [
+          [
+            64,
+            10
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            50.2,
+            10
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ]
+    },
+    {
+      "id": "ir-drip-B",
+      "type": "drip-zone",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      "props": {
+        "bed": "B",
+        "bed_points": [
+          [
+            0,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            0,
+            47
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ]
+    },
+    {
+      "id": "ir-drip-C",
+      "type": "drip-zone",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            47
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            14,
+            47.5
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "bed": "C",
+        "bed_points": [
+          [
+            0,
+            47
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            14,
+            47.5
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ]
+    },
+    {
+      "id": "ir-drip-D",
+      "type": "drip-zone",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ],
+          [
+            53.6,
+            52
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            33,
+            36
+          ]
+        ]
+      },
+      "props": {
+        "bed": "D",
+        "bed_points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ],
+          [
+            53.6,
+            52
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            33,
+            36
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ]
+    }
+  ],
+  "emitters": 106,
+  "rotor_heads": 5,
+  "zones": [
+    {
+      "id": "Z1",
+      "type": "rotor lawn",
+      "heads": 5
+    },
+    {
+      "id": "Z2",
+      "type": "drip beds A+B",
+      "tier": "good"
+    },
+    {
+      "id": "Z3",
+      "type": "drip beds C+D",
+      "tier": "better"
+    }
+  ],
+  "pipe_lf": 253.5,
+  "assumptions": [
+    "Mainline routes around the patio; a sleeve under the patio is not assumed",
+    "Water source and pressure [CONFIRM]"
+  ]
+}

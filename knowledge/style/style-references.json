@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "produced_by": "style-reference-agent",
+  "retrieved": "2026-12-22",
+  "references": [
+    {
+      "id": "REF-COLLAGE-1",
+      "url": "https://storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg",
+      "owner_provided": true,
+      "panels": [
+        {
+          "id": "plan-color-center",
+          "kind": "plan view, colored pencil",
+          "observed": [
+            "lawn rendered as light-green diagonal hatching on cream paper",
+            "curved planting bed with stippled multicolor perennials (red, orange, yellow, magenta, purple) over green",
+            "round clipped shrubs as dark circles with white highlights",
+            "wood deck as warm tan with long parallel plank lines",
+            "irregular flagstone as gray polygons with heavy dark joints",
+            "river-rock bed as overlapping dark ovals",
+            "pool as blue grid-lined rectangle",
+            "patio furniture as simple outlined shapes",
+            "outdoor kitchen as gray block with burner circles"
+          ]
+        },
+        {
+          "id": "plan-color-top-left",
+          "kind": "plan view, colored pencil (in progress)",
+          "observed": [
+            "bold saturated greens and blues",
+            "tan patio",
+            "visible pencil strokes"
+          ]
+        },
+        {
+          "id": "elevation-color-top-right",
+          "kind": "perspective elevation, colored pencil",
+          "observed": [
+            "pale yellow wash for house",
+            "rounded shrubs with yellow-green stroke texture",
+            "flagstone steps and path in orange-brown outlines"
+          ]
+        },
+        {
+          "id": "elevation-graphite-left",
+          "kind": "front elevation, graphite",
+          "observed": [
+            "labeled plants (Aspen, Linden, Reed Grass)",
+            "hand lettering",
+            "crosshatched shading"
+          ]
+        },
+        {
+          "id": "plan-graphite-bottom",
+          "kind": "plan sketches, graphite",
+          "observed": [
+            "star/burst plant symbols",
+            "numbered tape markers in blue, pink, yellow",
+            "sinuous bed edges",
+            "house labeled in hand lettering"
+          ]
+        }
+      ]
+    }
+  ]
+}

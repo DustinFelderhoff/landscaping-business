@@ -1,0 +1,59 @@
+{
+  "id": "deploy-agent",
+  "name": "Deploy Agent",
+  "squad": "web",
+  "summary": "Prepares GitHub Pages deployment. Publishes only after a passing QA report and recorded owner approval.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "qa-report",
+    "site-pages"
+  ],
+  "produces": [
+    "deploy-report"
+  ],
+  "procedure": [
+    "Confirm QA passed.",
+    "Confirm owner approval is recorded.",
+    "Verify the Pages workflow targets site/.",
+    "Report what is needed for the owner to enable Pages."
+  ],
+  "gate": [
+    {
+      "id": "GATE-DEP-1",
+      "text": "deploy-report never claims published unless QA passed and owner approval is recorded",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "logs/evals/web-qa.json",
+      "site/index.html"
+    ],
+    "write": [
+      "logs/deploy-report.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Approve push",
+    "Enable GitHub Pages"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "logs/deploy-report.json",
+  "build_recipe": [
+    "Create an agent named \"deploy-agent\" in your harness; use agents/deploy-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: logs/evals/web-qa.json, site/index.html.",
+    "Grant write access only to: logs/deploy-report.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs deploy-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/deploy-agent/spec.json example_artifact."
+  ]
+}

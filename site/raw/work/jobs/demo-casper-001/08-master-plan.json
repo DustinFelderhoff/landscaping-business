@@ -1,0 +1,5581 @@
+{
+  "schema": 1,
+  "produced_by": "master-planner",
+  "artifact": "master-plan",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "design-decisions",
+    "hardscape",
+    "retaining",
+    "planting",
+    "trees-shrubs",
+    "perennials",
+    "turf",
+    "irrigation",
+    "lighting",
+    "water-fire",
+    "structures",
+    "recreation",
+    "site",
+    "zoning"
+  ],
+  "flags": [
+    "[CONFIRM: 811 utility locate before any dig]",
+    "[CONFIRM: fire pit - Casper fire code and burn restrictions]",
+    "[CONFIRM: pergola - permit, footing depth, wind/snow load]",
+    "[CONFIRM: backflow device type and requirement]",
+    "[CONFIRM: soil test]",
+    "[CONFIRM: field measurements replace this synthetic lot]"
+  ],
+  "units": "ft",
+  "coordinate_frame": "x east, y south, origin NW lot corner",
+  "synthetic": true,
+  "lot": {
+    "w": 64,
+    "h": 52
+  },
+  "objects": [
+    {
+      "id": "site-lot",
+      "type": "lot",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "props": {},
+      "layer": "site"
+    },
+    {
+      "id": "site-house",
+      "type": "house",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 6,
+        "y1": 0,
+        "x2": 58,
+        "y2": 10,
+        "label": "HOUSE"
+      },
+      "props": {},
+      "layer": "site"
+    },
+    {
+      "id": "site-door",
+      "type": "door",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            33,
+            10
+          ],
+          [
+            37,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "back door"
+      },
+      "layer": "site"
+    },
+    {
+      "id": "site-gate",
+      "type": "gate",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            54.5,
+            52
+          ],
+          [
+            57.5,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "gate"
+      },
+      "layer": "site"
+    },
+    {
+      "id": "hs-patio",
+      "type": "flagstone-area",
+      "catalog_id": "MAT-FLG-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            15,
+            10
+          ],
+          [
+            48.5,
+            10
+          ],
+          [
+            48.5,
+            22
+          ],
+          [
+            46.5,
+            27.5
+          ],
+          [
+            32,
+            28
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            15,
+            19
+          ]
+        ]
+      },
+      "props": {
+        "detail": "flagstone_patio",
+        "label": "flagstone patio",
+        "stone_coverage": 1
+      },
+      "rules": [
+        "DR-HRD-01",
+        "DR-HRD-02",
+        "DR-ZON-01"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "hs-path",
+      "type": "flagstone-area",
+      "catalog_id": "MAT-FLG-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            37.10685241995125,
+            29.10906482289429
+          ],
+          [
+            37.583788081436325,
+            29.73502875417647
+          ],
+          [
+            38.25671050399966,
+            30.628878528041707
+          ],
+          [
+            39.06126769002097,
+            31.67483085606681
+          ],
+          [
+            39.93796343941315,
+            32.813466062958476
+          ],
+          [
+            40.83279307740825,
+            33.94214011689021
+          ],
+          [
+            41.76398482983023,
+            35.07583938312739
+          ],
+          [
+            42.7584485390357,
+            36.27121237650739
+          ],
+          [
+            43.7903431408806,
+            37.503477610679006
+          ],
+          [
+            44.829970522731806,
+            38.743032814297756
+          ],
+          [
+            45.853124932852474,
+            39.966787246686344
+          ],
+          [
+            46.87943948270993,
+            41.17422877518528
+          ],
+          [
+            47.90943948270992,
+            42.37422877518527
+          ],
+          [
+            48.92002805018897,
+            43.56310150796674
+          ],
+          [
+            49.89107641177372,
+            44.74000938553197
+          ],
+          [
+            50.79884787889268,
+            45.89846178658827
+          ],
+          [
+            51.696216572093455,
+            47.1530993218982
+          ],
+          [
+            52.609815001107116,
+            48.51887723369821
+          ],
+          [
+            53.480373389481855,
+            49.84445736664025
+          ],
+          [
+            54.20635996470715,
+            50.988216469273596
+          ],
+          [
+            54.74023274691645,
+            51.814239809919854
+          ],
+          [
+            57.25976725308355,
+            50.185760190080146
+          ],
+          [
+            56.73364003529285,
+            49.371783530726404
+          ],
+          [
+            55.99962661051815,
+            48.21554263335975
+          ],
+          [
+            55.11018499889288,
+            46.86112276630178
+          ],
+          [
+            54.163783427906544,
+            45.44690067810179
+          ],
+          [
+            53.20115212110732,
+            44.10153821341173
+          ],
+          [
+            52.22892358822629,
+            42.859990614468025
+          ],
+          [
+            51.21997194981103,
+            41.63689849203326
+          ],
+          [
+            50.19056051729007,
+            40.425771224814724
+          ],
+          [
+            49.16056051729008,
+            39.22577122481473
+          ],
+          [
+            48.146875067147526,
+            38.033212753313656
+          ],
+          [
+            47.13002947726819,
+            36.81696718570225
+          ],
+          [
+            46.089656859119394,
+            35.57652238932099
+          ],
+          [
+            45.061551460964296,
+            34.34878762349261
+          ],
+          [
+            44.076015170169775,
+            33.16416061687261
+          ],
+          [
+            43.16720692259175,
+            32.05785988310979
+          ],
+          [
+            42.30203656058684,
+            30.96653393704153
+          ],
+          [
+            41.43873230997903,
+            29.845169143933195
+          ],
+          [
+            40.64328949600034,
+            28.81112147195829
+          ],
+          [
+            39.97621191856368,
+            27.924971245823528
+          ],
+          [
+            39.49314758004874,
+            27.29093517710571
+          ]
+        ]
+      },
+      "props": {
+        "detail": "stepping_path",
+        "label": "stepping path",
+        "stone_coverage": 0.7
+      },
+      "rules": [
+        "DR-CIR-01",
+        "DR-CIR-02"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "hs-edge-lawn",
+      "type": "edging",
+      "catalog_id": "MAT-EDG-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            15,
+            19
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            32,
+            28
+          ],
+          [
+            34.5,
+            31
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            26,
+            43
+          ]
+        ]
+      },
+      "props": {
+        "label": "steel edging"
+      },
+      "rules": [
+        "DR-HRD-02"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "hs-edge-A",
+      "type": "edging",
+      "catalog_id": "MAT-EDG-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            50.2,
+            10
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ]
+        ]
+      },
+      "props": {
+        "label": "steel edging"
+      },
+      "rules": [
+        "DR-HRD-02"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "hs-edge-B",
+      "type": "edging",
+      "catalog_id": "MAT-EDG-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ]
+        ]
+      },
+      "props": {
+        "label": "steel edging"
+      },
+      "rules": [
+        "DR-HRD-02"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "hs-edge-D",
+      "type": "edging",
+      "catalog_id": "MAT-EDG-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "steel edging"
+      },
+      "rules": [
+        "DR-HRD-02"
+      ],
+      "layer": "hardscape"
+    },
+    {
+      "id": "rt-terrace",
+      "type": "terrace-line",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            9,
+            44.6
+          ],
+          [
+            14,
+            45.4
+          ],
+          [
+            21,
+            46.2
+          ],
+          [
+            28,
+            45.3
+          ],
+          [
+            33,
+            44.9
+          ]
+        ]
+      },
+      "props": {
+        "label": "boulder terrace",
+        "max_height_ft": 2.5
+      },
+      "rules": [
+        "DR-WAL-01",
+        "DR-WAL-02",
+        "DR-GRD-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-01",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 10.06,
+        "y": 44.31
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-02",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 12.65,
+        "y": 45.64
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-03",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 15.52,
+        "y": 45.12
+      },
+      "props": {
+        "size_ft": 2,
+        "tons": 0.18
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-04",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 18.18,
+        "y": 46.33
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-05",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 21.03,
+        "y": 45.75
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-06",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 23.79,
+        "y": 46.29
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-07",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 26.43,
+        "y": 45.05
+      },
+      "props": {
+        "size_ft": 2,
+        "tons": 0.18
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-08",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 29.28,
+        "y": 45.65
+      },
+      "props": {
+        "size_ft": 3,
+        "tons": 0.6
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "rt-boulder-09",
+      "type": "boulder",
+      "catalog_id": "MAT-BLD-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 31.97,
+        "y": 44.53
+      },
+      "props": {
+        "size_ft": 2.5,
+        "tons": 0.35
+      },
+      "rules": [
+        "DR-WAL-02"
+      ],
+      "layer": "retaining"
+    },
+    {
+      "id": "tf-lawn",
+      "type": "lawn",
+      "catalog_id": "MAT-SOD-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            9.5,
+            10
+          ],
+          [
+            15,
+            10
+          ],
+          [
+            15,
+            19
+          ],
+          [
+            21,
+            27
+          ],
+          [
+            32,
+            28
+          ],
+          [
+            34.5,
+            31
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            26,
+            43
+          ],
+          [
+            14,
+            44
+          ],
+          [
+            9,
+            42
+          ],
+          [
+            8.5,
+            34
+          ],
+          [
+            9,
+            26
+          ],
+          [
+            10,
+            18
+          ]
+        ]
+      },
+      "props": {
+        "label": "Kentucky bluegrass lawn",
+        "topsoil_in": 3
+      },
+      "rules": [
+        "DR-TRF-01"
+      ],
+      "layer": "turf"
+    },
+    {
+      "id": "bed-A",
+      "type": "bed",
+      "catalog_id": "MAT-MLC-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            64,
+            10
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            50.2,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "East border bed",
+        "mulch": "bark",
+        "sun": "full",
+        "water_zone": "drip"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-02",
+        "DR-PLN-04"
+      ],
+      "layer": "planting"
+    },
+    {
+      "id": "bed-B",
+      "type": "bed",
+      "catalog_id": "MAT-MLC-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      "props": {
+        "label": "West border bed",
+        "mulch": "bark",
+        "sun": "full-part",
+        "water_zone": "drip"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-02",
+        "DR-PLN-04"
+      ],
+      "layer": "planting"
+    },
+    {
+      "id": "bed-C",
+      "type": "bed",
+      "catalog_id": "MAT-RCK-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            47
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            14,
+            47.5
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "Slope rock bed",
+        "mulch": "rock",
+        "sun": "full",
+        "water_zone": "drip"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-02",
+        "DR-PLN-04"
+      ],
+      "layer": "planting"
+    },
+    {
+      "id": "bed-D",
+      "type": "bed",
+      "catalog_id": "MAT-MLC-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ],
+          [
+            53.6,
+            52
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            33,
+            36
+          ]
+        ]
+      },
+      "props": {
+        "label": "Path-side bed",
+        "mulch": "bark",
+        "sun": "full",
+        "water_zone": "drip"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-02",
+        "DR-PLN-04"
+      ],
+      "layer": "planting"
+    },
+    {
+      "id": "pl-001",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.4,
+        "y": 29
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 20,
+        "common_name": "Colorado blue spruce",
+        "botanical_name": "Picea pungens",
+        "plant_type": "tree",
+        "symbol": "conifer",
+        "color": "#4a7a86",
+        "container": "15 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-002",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 58,
+        "y": 27
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 20,
+        "common_name": "Prairifire crabapple",
+        "botanical_name": "Malus x Prairifire",
+        "plant_type": "tree",
+        "symbol": "tree-canopy",
+        "color": "#a64b75",
+        "container": "15 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-003",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 60,
+        "y": 42
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 18,
+        "common_name": "Shubert chokecherry",
+        "botanical_name": "Prunus virginiana Shubert",
+        "plant_type": "tree",
+        "symbol": "tree-canopy",
+        "color": "#7b3f5a",
+        "container": "15 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-004",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.5,
+        "y": 14
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 5,
+        "common_name": "Miss Kim lilac",
+        "botanical_name": "Syringa pubescens subsp. patula Miss Kim",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#9b86c9",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-005",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4,
+        "y": 21
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 6,
+        "common_name": "Diabolo ninebark",
+        "botanical_name": "Physocarpus opulifolius Diabolo",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#6a2c4f",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-006",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.2,
+        "y": 37
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 5,
+        "common_name": "Slowmound mugo pine",
+        "botanical_name": "Pinus mugo Slowmound",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#356b4a",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-007",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.8,
+        "y": 43.5
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 6,
+        "common_name": "Sea Green juniper",
+        "botanical_name": "Juniperus chinensis Sea Green",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#3f7f5e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-008",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 61.5,
+        "y": 17
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 5,
+        "common_name": "Miss Kim lilac",
+        "botanical_name": "Syringa pubescens subsp. patula Miss Kim",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#9b86c9",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-009",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 61.5,
+        "y": 34
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 6,
+        "common_name": "Diabolo ninebark",
+        "botanical_name": "Physocarpus opulifolius Diabolo",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#6a2c4f",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-010",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 14
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4,
+        "common_name": "Hansa rose",
+        "botanical_name": "Rosa rugosa Hansa",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#c23a72",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-011",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 24
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4,
+        "common_name": "Hansa rose",
+        "botanical_name": "Rosa rugosa Hansa",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#c23a72",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-012",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 13
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4,
+        "common_name": "Potentilla",
+        "botanical_name": "Dasiphora fruticosa",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#e6c42e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-013",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 21
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4,
+        "common_name": "Potentilla",
+        "botanical_name": "Dasiphora fruticosa",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#e6c42e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-014",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 56.5,
+        "y": 35
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4,
+        "common_name": "Potentilla",
+        "botanical_name": "Dasiphora fruticosa",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#e6c42e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-015",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 16,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 6,
+        "common_name": "Sea Green juniper",
+        "botanical_name": "Juniperus chinensis Sea Green",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#3f7f5e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-016",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 30,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 6,
+        "common_name": "Sea Green juniper",
+        "botanical_name": "Juniperus chinensis Sea Green",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#3f7f5e",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-017",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 5,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 5,
+        "common_name": "Slowmound mugo pine",
+        "botanical_name": "Pinus mugo Slowmound",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#356b4a",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-018",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 24,
+        "y": 50.5
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 5,
+        "common_name": "Slowmound mugo pine",
+        "botanical_name": "Pinus mugo Slowmound",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#356b4a",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-019",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 41,
+        "y": 40
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 6,
+        "common_name": "Gro-Low fragrant sumac",
+        "botanical_name": "Rhus aromatica Gro-Low",
+        "plant_type": "shrub",
+        "symbol": "mat",
+        "color": "#8a5a2b",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-020",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 44.5,
+        "y": 45
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 6,
+        "common_name": "Gro-Low fragrant sumac",
+        "botanical_name": "Rhus aromatica Gro-Low",
+        "plant_type": "shrub",
+        "symbol": "mat",
+        "color": "#8a5a2b",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-021",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36.5,
+        "y": 43
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 5,
+        "common_name": "Slowmound mugo pine",
+        "botanical_name": "Pinus mugo Slowmound",
+        "plant_type": "shrub",
+        "symbol": "round",
+        "color": "#356b4a",
+        "container": "5 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "trees-shrubs"
+    },
+    {
+      "id": "pl-022",
+      "type": "plant",
+      "catalog_id": "PLT-PER-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 55.5,
+        "y": 17.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain penstemon",
+        "botanical_name": "Penstemon strictus",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#4f5fc4",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-023",
+      "type": "plant",
+      "catalog_id": "PLT-PER-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53.7,
+        "y": 17.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain penstemon",
+        "botanical_name": "Penstemon strictus",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#4f5fc4",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-024",
+      "type": "plant",
+      "catalog_id": "PLT-PER-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 16.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain penstemon",
+        "botanical_name": "Penstemon strictus",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#4f5fc4",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-025",
+      "type": "plant",
+      "catalog_id": "PLT-PER-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 55,
+        "y": 19.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain penstemon",
+        "botanical_name": "Penstemon strictus",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#4f5fc4",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-026",
+      "type": "plant",
+      "catalog_id": "PLT-PER-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 54.3,
+        "y": 15.1
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain penstemon",
+        "botanical_name": "Penstemon strictus",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#4f5fc4",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-027",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 58,
+        "y": 30.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-028",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 55.6,
+        "y": 30.1
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-029",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 60,
+        "y": 29.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-030",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57.4,
+        "y": 32.8
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-031",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 56.3,
+        "y": 27.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-032",
+      "type": "plant",
+      "catalog_id": "PLT-PER-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 54.1,
+        "y": 31.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Blanket flower",
+        "botanical_name": "Gaillardia aristata",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#d6542b",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-033",
+      "type": "plant",
+      "catalog_id": "PLT-PER-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 55.7,
+        "y": 31.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Blanket flower",
+        "botanical_name": "Gaillardia aristata",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#d6542b",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-034",
+      "type": "plant",
+      "catalog_id": "PLT-PER-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 52.6,
+        "y": 30.1
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Blanket flower",
+        "botanical_name": "Gaillardia aristata",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#d6542b",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-035",
+      "type": "plant",
+      "catalog_id": "PLT-PER-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 29.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Blanket flower",
+        "botanical_name": "Gaillardia aristata",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#d6542b",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-036",
+      "type": "plant",
+      "catalog_id": "PLT-PER-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 54.4,
+        "y": 32.8
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Blanket flower",
+        "botanical_name": "Gaillardia aristata",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#d6542b",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-037",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 60.5,
+        "y": 24
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-038",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 58.1,
+        "y": 23.6
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-039",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 62.5,
+        "y": 22.7
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-040",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 59.9,
+        "y": 26.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-041",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 58.8,
+        "y": 20.8
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-042",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 62,
+        "y": 38
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-043",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 59.6,
+        "y": 37.6
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-044",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 61.4,
+        "y": 40.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-045",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.8,
+        "y": 17
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-046",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 2.4,
+        "y": 16.6
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-047",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 6.8,
+        "y": 15.7
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-048",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.2,
+        "y": 19.3
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-049",
+      "type": "plant",
+      "catalog_id": "PLT-PER-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 8.2,
+        "y": 18.2
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 2,
+        "common_name": "Moonshine yarrow",
+        "botanical_name": "Achillea Moonshine",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#e8d34a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-050",
+      "type": "plant",
+      "catalog_id": "PLT-PER-010",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.8,
+        "y": 25
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-051",
+      "type": "plant",
+      "catalog_id": "PLT-PER-010",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3,
+        "y": 24.7
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-052",
+      "type": "plant",
+      "catalog_id": "PLT-PER-010",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 6.3,
+        "y": 24
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-053",
+      "type": "plant",
+      "catalog_id": "PLT-PER-010",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.3,
+        "y": 26.7
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-054",
+      "type": "plant",
+      "catalog_id": "PLT-PER-010",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.6,
+        "y": 22.6
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-055",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 5,
+        "y": 32
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-056",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 1.5,
+        "y": 31.4
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-057",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 2.5,
+        "y": 27.2
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-058",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 7.2,
+        "y": 38.9
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-059",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 5.1,
+        "y": 10.4
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-060",
+      "type": "plant",
+      "catalog_id": "PLT-PER-009",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 5,
+        "y": 40
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-061",
+      "type": "plant",
+      "catalog_id": "PLT-PER-009",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.2,
+        "y": 39.7
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-062",
+      "type": "plant",
+      "catalog_id": "PLT-PER-009",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.5,
+        "y": 41.7
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-063",
+      "type": "plant",
+      "catalog_id": "PLT-PER-009",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 7.5,
+        "y": 40.9
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-064",
+      "type": "plant",
+      "catalog_id": "PLT-PER-009",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 2.5,
+        "y": 41
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-065",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 10.5,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 3,
+        "common_name": "Blue avena grass",
+        "botanical_name": "Helictotrichon sempervirens",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#7fa6b5",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-066",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 7,
+        "y": 49.4
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 3,
+        "common_name": "Blue avena grass",
+        "botanical_name": "Helictotrichon sempervirens",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#7fa6b5",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-067",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 13.5,
+        "y": 48.1
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 3,
+        "common_name": "Blue avena grass",
+        "botanical_name": "Helictotrichon sempervirens",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#7fa6b5",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-068",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 20,
+        "y": 50.2
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blonde Ambition blue grama",
+        "botanical_name": "Bouteloua gracilis Blonde Ambition",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#c9b25f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-069",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 17.6,
+        "y": 49.8
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blonde Ambition blue grama",
+        "botanical_name": "Bouteloua gracilis Blonde Ambition",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#c9b25f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-070",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 22,
+        "y": 48.9
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blonde Ambition blue grama",
+        "botanical_name": "Bouteloua gracilis Blonde Ambition",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#c9b25f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-071",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 34,
+        "y": 49.5
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blaze little bluestem",
+        "botanical_name": "Schizachyrium scoparium Blaze",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#a35a3a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-072",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 31.6,
+        "y": 49.1
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blaze little bluestem",
+        "botanical_name": "Schizachyrium scoparium Blaze",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#a35a3a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-073",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36,
+        "y": 48.2
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 2,
+        "common_name": "Blaze little bluestem",
+        "botanical_name": "Schizachyrium scoparium Blaze",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#a35a3a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-074",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 38.5,
+        "y": 36.5
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-075",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36.1,
+        "y": 36.1
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-076",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 37.9,
+        "y": 38.8
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-077",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36.8,
+        "y": 33.3
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-078",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 35.2,
+        "y": 37.9
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-079",
+      "type": "plant",
+      "catalog_id": "PLT-PER-008",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 35.1,
+        "y": 33.8
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Autumn Joy sedum",
+        "botanical_name": "Hylotelephium Herbstfreude",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#c4607a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-080",
+      "type": "plant",
+      "catalog_id": "PLT-PER-008",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36.1,
+        "y": 31.8
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Autumn Joy sedum",
+        "botanical_name": "Hylotelephium Herbstfreude",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#c4607a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-081",
+      "type": "plant",
+      "catalog_id": "PLT-PER-008",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 41.5,
+        "y": 37.6
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Autumn Joy sedum",
+        "botanical_name": "Hylotelephium Herbstfreude",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#c4607a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-082",
+      "type": "plant",
+      "catalog_id": "PLT-PER-008",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 35.6,
+        "y": 41.4
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Autumn Joy sedum",
+        "botanical_name": "Hylotelephium Herbstfreude",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#c4607a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-083",
+      "type": "plant",
+      "catalog_id": "PLT-PER-008",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 46.5,
+        "y": 44.6
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Autumn Joy sedum",
+        "botanical_name": "Hylotelephium Herbstfreude",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#c4607a",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-084",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 42.5,
+        "y": 41.5
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-085",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 40.1,
+        "y": 41.1
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-086",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 41.9,
+        "y": 43.8
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-087",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 45.9,
+        "y": 42.7
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-088",
+      "type": "plant",
+      "catalog_id": "PLT-PER-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 39.2,
+        "y": 42.9
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Purple coneflower",
+        "botanical_name": "Echinacea purpurea",
+        "plant_type": "perennial",
+        "symbol": "daisy",
+        "color": "#b04a8f",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-089",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 46.5,
+        "y": 49
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-090",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 43,
+        "y": 48.4
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-091",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 49.5,
+        "y": 47.1
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-092",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 51.6,
+        "y": 50.9
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-093",
+      "type": "plant",
+      "catalog_id": "PLT-PER-006",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 40.3,
+        "y": 45.4
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 3,
+        "common_name": "Walker's Low catmint",
+        "botanical_name": "Nepeta x faassenii Walkers Low",
+        "plant_type": "perennial",
+        "symbol": "mat",
+        "color": "#8a8fd6",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-094",
+      "type": "plant",
+      "catalog_id": "PLT-PER-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 56,
+        "y": 44
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 3,
+        "common_name": "Russian sage",
+        "botanical_name": "Perovskia atriplicifolia",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#7a79c4",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-095",
+      "type": "plant",
+      "catalog_id": "PLT-PER-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 53.5,
+        "y": 39.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 3,
+        "common_name": "Russian sage",
+        "botanical_name": "Perovskia atriplicifolia",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#7a79c4",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-096",
+      "type": "plant",
+      "catalog_id": "PLT-PER-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 61.1,
+        "y": 45.9
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 3,
+        "common_name": "Russian sage",
+        "botanical_name": "Perovskia atriplicifolia",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#7a79c4",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-097",
+      "type": "plant",
+      "catalog_id": "PLT-PER-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 47.9,
+        "y": 34.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 3,
+        "common_name": "Russian sage",
+        "botanical_name": "Perovskia atriplicifolia",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#7a79c4",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-098",
+      "type": "plant",
+      "catalog_id": "PLT-PER-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 49.9,
+        "y": 27.1
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 3,
+        "common_name": "Russian sage",
+        "botanical_name": "Perovskia atriplicifolia",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#7a79c4",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-099",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 59,
+        "y": 48.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-100",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 57.3,
+        "y": 45.3
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-101",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 62.4,
+        "y": 49.7
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-102",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 61,
+        "y": 44.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-103",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 58.2,
+        "y": 42.5
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-104",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 37.5,
+        "y": 40.5
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-105",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 35.1,
+        "y": 40.1
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-106",
+      "type": "plant",
+      "catalog_id": "PLT-GRS-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 39.5,
+        "y": 39.2
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 2,
+        "common_name": "Karl Foerster feather reed grass",
+        "botanical_name": "Calamagrostis x acutiflora Karl Foerster",
+        "plant_type": "grass",
+        "symbol": "burst",
+        "color": "#b9a24a",
+        "container": "2 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "ir-head-1",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 11.5,
+        "y": 13
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-head-2",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 12.5,
+        "y": 25
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-head-3",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 14,
+        "y": 37
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-head-4",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 26,
+        "y": 34
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-head-5",
+      "type": "sprinkler-head",
+      "catalog_id": "MAT-IRR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 21,
+        "y": 41
+      },
+      "props": {
+        "zone": "Z1 lawn rotors"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-backflow",
+      "type": "backflow",
+      "catalog_id": "MAT-IRR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 51.5,
+        "y": 10.8
+      },
+      "props": {
+        "note": "[CONFIRM: Casper backflow requirement and device type]"
+      },
+      "rules": [
+        "DR-IRR-03"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-controller",
+      "type": "controller",
+      "catalog_id": "MAT-IRR-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53.5,
+        "y": 10.8
+      },
+      "props": {
+        "zones": 3
+      },
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-valve-1",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 51.5,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z1 lawn"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-valve-2",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z2 beds A+B drip"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-valve-3",
+      "type": "valve",
+      "catalog_id": "MAT-IRR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 54.5,
+        "y": 12.4
+      },
+      "props": {
+        "zone": "Z3 beds C+D drip"
+      },
+      "rules": [
+        "DR-IRR-01"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-1a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            51.5,
+            12.4
+          ],
+          [
+            50.4,
+            29
+          ],
+          [
+            44,
+            30.4
+          ],
+          [
+            36,
+            30.2
+          ],
+          [
+            30,
+            30.2
+          ],
+          [
+            26,
+            34
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-1b",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            26,
+            34
+          ],
+          [
+            21,
+            41
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-1c",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            26,
+            34
+          ],
+          [
+            14,
+            37
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-1d",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            14,
+            37
+          ],
+          [
+            12.5,
+            25
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-1e",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            12.5,
+            25
+          ],
+          [
+            11.5,
+            13
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z1",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-2a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            53,
+            12.4
+          ],
+          [
+            57,
+            12
+          ],
+          [
+            60,
+            24
+          ],
+          [
+            60,
+            40
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z2",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-2b",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            53,
+            12.4
+          ],
+          [
+            50.4,
+            29.6
+          ],
+          [
+            44,
+            30.8
+          ],
+          [
+            36,
+            30.6
+          ],
+          [
+            23,
+            30.6
+          ],
+          [
+            9.5,
+            30.4
+          ],
+          [
+            4,
+            30
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z2",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-pipe-3a",
+      "type": "pipe-route",
+      "catalog_id": "MAT-IRR-002",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            54.5,
+            12.4
+          ],
+          [
+            52,
+            30
+          ],
+          [
+            48.5,
+            36.5
+          ],
+          [
+            45,
+            42
+          ],
+          [
+            40,
+            47
+          ],
+          [
+            30,
+            50.6
+          ],
+          [
+            20,
+            50.8
+          ],
+          [
+            10,
+            50.5
+          ]
+        ]
+      },
+      "props": {
+        "zone": "Z3",
+        "note": "routes around the patio; sleeve under patio not assumed"
+      },
+      "rules": [
+        "DR-IRR-02"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-drip-A",
+      "type": "drip-zone",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            64,
+            10
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            50.2,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "bed": "A",
+        "bed_points": [
+          [
+            64,
+            10
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            58.4355500226282,
+            49.425803034154946
+          ],
+          [
+            57.91303740156618,
+            48.617448159404375
+          ],
+          [
+            57.17527811366842,
+            47.455382424495525
+          ],
+          [
+            56.277024331192905,
+            46.08750401485012
+          ],
+          [
+            55.315314627285986,
+            44.65067464433013
+          ],
+          [
+            54.322227434140814,
+            43.262973879262674
+          ],
+          [
+            53.31991893723748,
+            41.98264852130485
+          ],
+          [
+            52.29327910296799,
+            40.7380037512643
+          ],
+          [
+            51.25508366676081,
+            39.5164910346418
+          ],
+          [
+            50.22508366676082,
+            38.316491034641814
+          ],
+          [
+            49.21729179648521,
+            37.13087798973974
+          ],
+          [
+            48.2033903227185,
+            35.91813655902435
+          ],
+          [
+            47.16266992763083,
+            34.67727661935392
+          ],
+          [
+            46.13633282453098,
+            33.45165607208572
+          ],
+          [
+            45.15496266232823,
+            32.272043859287045
+          ],
+          [
+            44.256600050344055,
+            31.1785291073456
+          ],
+          [
+            43.405270683801234,
+            30.104632278280285
+          ],
+          [
+            49,
+            27.8
+          ],
+          [
+            50.2,
+            21.5
+          ],
+          [
+            50.2,
+            10
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-drip-B",
+      "type": "drip-zone",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            0,
+            47
+          ]
+        ]
+      },
+      "props": {
+        "bed": "B",
+        "bed_points": [
+          [
+            0,
+            10
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            9,
+            18
+          ],
+          [
+            8,
+            26
+          ],
+          [
+            7.5,
+            34
+          ],
+          [
+            8,
+            42
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            0,
+            47
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-drip-C",
+      "type": "drip-zone",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            47
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            14,
+            47.5
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "bed": "C",
+        "bed_points": [
+          [
+            0,
+            47
+          ],
+          [
+            8,
+            46
+          ],
+          [
+            14,
+            47.5
+          ],
+          [
+            21,
+            48
+          ],
+          [
+            28,
+            47
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "ir-drip-D",
+      "type": "drip-zone",
+      "tier": "better",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ],
+          [
+            53.6,
+            52
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            33,
+            36
+          ]
+        ]
+      },
+      "props": {
+        "bed": "D",
+        "bed_points": [
+          [
+            34.5,
+            31
+          ],
+          [
+            36.07279118390901,
+            29.896921002736008
+          ],
+          [
+            36.54707108534781,
+            30.519387007796073
+          ],
+          [
+            37.222526274132704,
+            31.416573252344516
+          ],
+          [
+            38.03103302137248,
+            32.46768426465804
+          ],
+          [
+            38.91353175357122,
+            33.61380331752248
+          ],
+          [
+            39.821213744495395,
+            34.758661551528384
+          ],
+          [
+            40.76210501568309,
+            35.90423351517112
+          ],
+          [
+            41.76043727286663,
+            37.104263102813796
+          ],
+          [
+            42.793973862977126,
+            38.33849153993415
+          ],
+          [
+            43.83327830909938,
+            39.57766125335581
+          ],
+          [
+            44.859166541324626,
+            40.804669527147844
+          ],
+          [
+            45.89095370105853,
+            42.018560380345846
+          ],
+          [
+            46.92095370105852,
+            43.21856038034584
+          ],
+          [
+            47.92338569368607,
+            44.39778948153792
+          ],
+          [
+            48.878009301977606,
+            45.55468418632634
+          ],
+          [
+            49.757849373933006,
+            46.67712866829811
+          ],
+          [
+            50.62693760124112,
+            47.89245206754332
+          ],
+          [
+            51.52632133539995,
+            49.23723750290333
+          ],
+          [
+            52.38869699369946,
+            50.550320417728464
+          ],
+          [
+            53.11120526745334,
+            51.68867074264405
+          ],
+          [
+            53.64843446091071,
+            52
+          ],
+          [
+            53.6,
+            52
+          ],
+          [
+            43,
+            52
+          ],
+          [
+            40,
+            46
+          ],
+          [
+            35,
+            45.5
+          ],
+          [
+            31.5,
+            40
+          ],
+          [
+            33,
+            36
+          ]
+        ],
+        "row_spacing_ft": 2,
+        "note": "drip line rows 2 ft apart; one emitter per plant (counted with the plants)"
+      },
+      "rules": [
+        "DR-IRR-01",
+        "DR-IRR-04"
+      ],
+      "layer": "irrigation"
+    },
+    {
+      "id": "lt-xfmr",
+      "type": "transformer",
+      "catalog_id": "MAT-LGT-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 40,
+        "y": 10.4
+      },
+      "props": {
+        "watts": 300,
+        "note": "on house wall"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-107",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 38.9,
+        "y": 32.78
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-108",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 47.56,
+        "y": 36.09
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-109",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 49.19,
+        "y": 45.14
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-110",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 57.45,
+        "y": 49
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-111",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 33.5,
+        "y": 29.4
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-path-112",
+      "type": "light-path",
+      "catalog_id": "MAT-LGT-001",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 47.5,
+        "y": 29.2
+      },
+      "props": {
+        "watts": 3
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-up-113",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 5.5,
+        "y": 29
+      },
+      "props": {
+        "watts": 5,
+        "target": "spruce"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-up-114",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 56,
+        "y": 28.6
+      },
+      "props": {
+        "watts": 5,
+        "target": "crabapple"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-up-115",
+      "type": "light-up",
+      "catalog_id": "MAT-LGT-002",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 58.2,
+        "y": 43.2
+      },
+      "props": {
+        "watts": 5,
+        "target": "chokecherry"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-cable-main",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            40,
+            10.4
+          ],
+          [
+            49.8,
+            10.8
+          ],
+          [
+            49.7,
+            28.4
+          ],
+          [
+            43,
+            30.3
+          ],
+          [
+            40.5,
+            31.5
+          ],
+          [
+            44.5,
+            36
+          ],
+          [
+            49.5,
+            42.5
+          ],
+          [
+            54.5,
+            48.5
+          ]
+        ]
+      },
+      "props": {},
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-cable-up",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            49.7,
+            28.4
+          ],
+          [
+            56,
+            28.6
+          ],
+          [
+            49.7,
+            28.4
+          ],
+          [
+            54.5,
+            48.5
+          ],
+          [
+            58.2,
+            43.2
+          ]
+        ]
+      },
+      "props": {
+        "note": "spurs to crabapple and chokecherry uplights"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "lt-cable-west",
+      "type": "cable-route",
+      "catalog_id": "MAT-LGT-004",
+      "tier": "best",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            40,
+            10.4
+          ],
+          [
+            14,
+            10.7
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            5.5,
+            29
+          ]
+        ]
+      },
+      "props": {
+        "note": "spur to spruce uplight"
+      },
+      "rules": [
+        "DR-LGT-01"
+      ],
+      "layer": "lighting"
+    },
+    {
+      "id": "wf-firepit",
+      "type": "fire-pit",
+      "catalog_id": "MAT-FIR-001",
+      "tier": "best",
+      "geometry": {
+        "kind": "circle",
+        "cx": 43.2,
+        "cy": 22,
+        "r": 1.5,
+        "clear_r": 4.5
+      },
+      "props": {
+        "label": "fire pit",
+        "fuel": "wood (assumed)",
+        "note": "[CONFIRM: Casper fire code and burn restrictions]"
+      },
+      "rules": [
+        "DR-FIR-01",
+        "DR-FIR-02"
+      ],
+      "layer": "water-fire"
+    },
+    {
+      "id": "st-pergola",
+      "type": "pergola",
+      "catalog_id": "MAT-PRG-001",
+      "tier": "best",
+      "geometry": {
+        "kind": "rect",
+        "x1": 19,
+        "y1": 11,
+        "x2": 31,
+        "y2": 23
+      },
+      "props": {
+        "label": "cedar pergola 12 x 12",
+        "footings": 6,
+        "note": "[CONFIRM: permit, frost depth, wind and snow load]"
+      },
+      "rules": [
+        "DR-STR-01",
+        "DR-STR-02"
+      ],
+      "layer": "structures"
+    },
+    {
+      "id": "fx-table",
+      "type": "furniture",
+      "tier": "best",
+      "geometry": {
+        "kind": "rect",
+        "x1": 22,
+        "y1": 15,
+        "x2": 28,
+        "y2": 19
+      },
+      "props": {
+        "label": "dining table"
+      },
+      "layer": "structures"
+    },
+    {
+      "id": "fx-seat-1",
+      "type": "furniture",
+      "tier": "best",
+      "geometry": {
+        "kind": "rect",
+        "x1": 40,
+        "y1": 25.2,
+        "x2": 41.4,
+        "y2": 26.4
+      },
+      "props": {
+        "label": "chair"
+      },
+      "layer": "structures"
+    },
+    {
+      "id": "fx-seat-2",
+      "type": "furniture",
+      "tier": "best",
+      "geometry": {
+        "kind": "rect",
+        "x1": 45,
+        "y1": 25.2,
+        "x2": 46.4,
+        "y2": 26.4
+      },
+      "props": {
+        "label": "chair"
+      },
+      "layer": "structures"
+    }
+  ],
+  "summary": {
+    "patio_sqft": 557.4,
+    "path_sqft": 86.7,
+    "lawn_sqft": 492.3,
+    "beds_sqft": 1262.4,
+    "plants": 106,
+    "plant_counts": {
+      "PLT-TRE-001": 1,
+      "PLT-TRE-002": 1,
+      "PLT-TRE-004": 1,
+      "PLT-SHR-002": 2,
+      "PLT-SHR-006": 2,
+      "PLT-SHR-004": 4,
+      "PLT-SHR-005": 3,
+      "PLT-SHR-007": 2,
+      "PLT-SHR-001": 3,
+      "PLT-SHR-003": 2,
+      "PLT-PER-001": 5,
+      "PLT-PER-003": 10,
+      "PLT-PER-002": 5,
+      "PLT-PER-005": 10,
+      "PLT-GRS-002": 6,
+      "PLT-PER-010": 5,
+      "PLT-PER-006": 10,
+      "PLT-PER-009": 5,
+      "PLT-GRS-001": 3,
+      "PLT-GRS-003": 3,
+      "PLT-GRS-004": 3,
+      "PLT-PER-007": 10,
+      "PLT-PER-008": 5,
+      "PLT-PER-004": 5
+    },
+    "boulders": 9,
+    "rotor_heads": 5,
+    "object_count": 171
+  }
+}

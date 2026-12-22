@@ -1,0 +1,1379 @@
+{
+  "schema": 1,
+  "produced_by": "artifact-publisher-agent",
+  "generated": "2026-12-22",
+  "job": "demo-casper-001",
+  "counts": {
+    "agents": 64,
+    "artifacts": 81,
+    "pages": 160
+  },
+  "agents": [
+    {
+      "id": "artifact-publisher-agent",
+      "name": "Artifact Publisher Agent",
+      "squad": "web",
+      "model_class": "fast",
+      "autonomy": "autonomous",
+      "consumes": [
+        "ext-agent-specs",
+        "framework-contract",
+        "brief",
+        "master-plan",
+        "render",
+        "estimate",
+        "proposal",
+        "client-sheet",
+        "run-log",
+        "verdicts",
+        "eval-report",
+        "online-prices",
+        "material-costs"
+      ],
+      "produces": [
+        "site-data"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "base-prep-agent",
+      "name": "Base Prep Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "materials",
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "base-prep"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "capability-agent",
+      "name": "Capability Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-website",
+        "owner-decisions"
+      ],
+      "produces": [
+        "capabilities"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "circulation-agent",
+      "name": "Circulation Agent",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "program",
+        "site",
+        "zoning",
+        "constraints",
+        "design-rules"
+      ],
+      "produces": [
+        "circulation"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "climate-zone-advisor",
+      "name": "Climate & Zone Advisor",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "site",
+        "ext-gov-data",
+        "design-rules"
+      ],
+      "produces": [
+        "climate"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "component-library-agent",
+      "name": "Component Library Agent",
+      "squad": "web",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "design-tokens",
+        "theme-audit"
+      ],
+      "produces": [
+        "components"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "constraints-agent",
+      "name": "Constraints Agent",
+      "squad": "intake",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "brief",
+        "site",
+        "ext-jurisdiction-rules",
+        "design-rules",
+        "owner-decisions"
+      ],
+      "produces": [
+        "constraints"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "contingency-agent",
+      "name": "Contingency Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "owner-decisions"
+      ],
+      "produces": [
+        "contingency"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "deploy-agent",
+      "name": "Deploy Agent",
+      "squad": "web",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "qa-report",
+        "site-pages"
+      ],
+      "produces": [
+        "deploy-report"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "design-reviewer",
+      "name": "Design Reviewer",
+      "squad": "design",
+      "model_class": "different-from-writer",
+      "autonomy": "autonomous",
+      "consumes": [
+        "master-plan",
+        "design-decisions",
+        "design-rules",
+        "plants",
+        "materials",
+        "constraints",
+        "climate"
+      ],
+      "produces": [
+        "design-review"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "design-rules-agent",
+      "name": "Design Rules Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-gov-data",
+        "layout-patterns",
+        "owner-decisions"
+      ],
+      "produces": [
+        "design-rules"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "disposal-agent",
+      "name": "Disposal Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "disposal"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "equipment-agent",
+      "name": "Equipment Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "labor-production",
+        "owner-decisions"
+      ],
+      "produces": [
+        "equipment"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "estimate-agent",
+      "name": "Estimate Agent",
+      "squad": "estimate",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "material-costs-job",
+        "labor-equipment",
+        "takeoff",
+        "markup",
+        "contingency",
+        "tax",
+        "capabilities"
+      ],
+      "produces": [
+        "estimate",
+        "estimate-md"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "estimate-reviewer",
+      "name": "Estimate Reviewer",
+      "squad": "estimate",
+      "model_class": "different-from-writer",
+      "autonomy": "autonomous",
+      "consumes": [
+        "estimate",
+        "takeoff",
+        "material-costs-job",
+        "labor-equipment",
+        "capabilities",
+        "master-plan"
+      ],
+      "produces": [
+        "estimate-review"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "eval-agent",
+      "name": "Eval Agent",
+      "squad": "platform",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "run-log",
+        "design-review",
+        "render-review",
+        "estimate-review",
+        "framework-contract"
+      ],
+      "produces": [
+        "verdicts",
+        "eval-report"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "hardscape-designer",
+      "name": "Hardscape Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "circulation",
+        "palette",
+        "soil-grading",
+        "materials",
+        "design-rules",
+        "layout-patterns"
+      ],
+      "produces": [
+        "hardscape"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "harness-adapter-agent",
+      "name": "Harness Adapter Agent",
+      "squad": "platform",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "framework-contract",
+        "ext-agent-specs",
+        "ext-harness-docs"
+      ],
+      "produces": [
+        "harness-bundle"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "intake-agent",
+      "name": "Intake Agent",
+      "squad": "intake",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-client-request",
+        "capabilities",
+        "owner-decisions"
+      ],
+      "produces": [
+        "brief"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "irrigation-designer",
+      "name": "Irrigation Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "planting",
+        "trees-shrubs",
+        "perennials",
+        "turf",
+        "hardscape",
+        "site",
+        "materials",
+        "design-rules",
+        "constraints"
+      ],
+      "produces": [
+        "irrigation"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "job-orchestrator",
+      "name": "Job Orchestrator",
+      "squad": "intake",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "ext-client-request",
+        "framework-contract",
+        "ext-state"
+      ],
+      "produces": [
+        "run-log"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "labor-equipment-pricing-agent",
+      "name": "Labor & Equipment Pricing Agent",
+      "squad": "estimate",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "takeoff",
+        "labor-rates",
+        "labor-production",
+        "equipment",
+        "base-prep",
+        "disposal",
+        "mobilization",
+        "site",
+        "constraints"
+      ],
+      "produces": [
+        "labor-equipment"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "labor-production-agent",
+      "name": "Labor Production Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "owner-led",
+      "consumes": [
+        "capabilities",
+        "materials",
+        "owner-decisions"
+      ],
+      "produces": [
+        "labor-production"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "labor-rate-agent",
+      "name": "Labor Rate Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "labor-rates"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lawn-turf-specialist",
+      "name": "Lawn & Turf Specialist",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "sun",
+        "soil-grading",
+        "materials",
+        "design-rules"
+      ],
+      "produces": [
+        "turf"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "layout-pattern-agent",
+      "name": "Layout Pattern Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-reference-collage",
+        "ext-website",
+        "owner-decisions"
+      ],
+      "produces": [
+        "layout-patterns"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lead-designer",
+      "name": "Lead Designer",
+      "squad": "design",
+      "model_class": "heavy",
+      "autonomy": "assisted",
+      "consumes": [
+        "brief",
+        "site",
+        "constraints",
+        "capabilities",
+        "zoning",
+        "circulation",
+        "climate",
+        "sun",
+        "soil-grading",
+        "layout-patterns",
+        "design-rules",
+        "palette",
+        "hardscape",
+        "retaining",
+        "planting",
+        "trees-shrubs",
+        "perennials",
+        "turf",
+        "irrigation",
+        "lighting",
+        "water-fire",
+        "structures",
+        "recreation"
+      ],
+      "produces": [
+        "program",
+        "concept",
+        "design-decisions"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "lighting-designer",
+      "name": "Lighting Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "circulation",
+        "hardscape",
+        "trees-shrubs",
+        "structures",
+        "materials",
+        "design-rules"
+      ],
+      "produces": [
+        "lighting"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "markup-agent",
+      "name": "Markup Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "owner-decisions"
+      ],
+      "produces": [
+        "markup"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "master-planner",
+      "name": "Master Planner",
+      "squad": "render",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "design-decisions",
+        "hardscape",
+        "retaining",
+        "planting",
+        "trees-shrubs",
+        "perennials",
+        "turf",
+        "irrigation",
+        "lighting",
+        "water-fire",
+        "structures",
+        "recreation",
+        "site",
+        "zoning"
+      ],
+      "produces": [
+        "master-plan"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "material-cost-agent",
+      "name": "Material Cost Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "owner-led",
+      "consumes": [
+        "online-prices",
+        "materials",
+        "owner-decisions"
+      ],
+      "produces": [
+        "material-costs"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "material-list-agent",
+      "name": "Material List Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "capabilities",
+        "ext-supplier-pages",
+        "owner-decisions"
+      ],
+      "produces": [
+        "materials"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "material-pricing-agent",
+      "name": "Material Pricing Agent",
+      "squad": "estimate",
+      "model_class": "fast",
+      "autonomy": "autonomous",
+      "consumes": [
+        "takeoff",
+        "material-costs",
+        "waste-factors",
+        "availability",
+        "suppliers"
+      ],
+      "produces": [
+        "material-costs-job"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "materials-palette-agent",
+      "name": "Materials Palette Agent",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "materials",
+        "availability",
+        "style",
+        "capabilities"
+      ],
+      "produces": [
+        "palette"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "mobilization-agent",
+      "name": "Mobilization Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "capabilities",
+        "owner-decisions"
+      ],
+      "produces": [
+        "mobilization"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "online-price-research-agent",
+      "name": "Online Price Research Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "materials",
+        "plants",
+        "suppliers",
+        "ext-supplier-pages"
+      ],
+      "produces": [
+        "online-prices"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "owner-input-agent",
+      "name": "Owner Input Agent",
+      "squad": "intake",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "owner-decisions"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "page-composer-agent",
+      "name": "Page Composer Agent",
+      "squad": "web",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "components",
+        "portal-ia",
+        "site-data",
+        "design-tokens"
+      ],
+      "produces": [
+        "site-pages"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "pencil-renderer",
+      "name": "Pencil Renderer",
+      "squad": "render",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "master-plan",
+        "style"
+      ],
+      "produces": [
+        "render"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "perennial-color-specialist",
+      "name": "Perennial & Color Specialist",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "planting",
+        "plants",
+        "sun",
+        "palette",
+        "design-rules"
+      ],
+      "produces": [
+        "perennials"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "plant-catalog-agent",
+      "name": "Plant Catalog Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-gov-data",
+        "ext-supplier-pages",
+        "owner-decisions"
+      ],
+      "produces": [
+        "plants"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "planting-designer",
+      "name": "Planting Designer",
+      "squad": "design",
+      "model_class": "heavy",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "sun",
+        "climate",
+        "soil-grading",
+        "palette",
+        "plants",
+        "design-rules",
+        "layout-patterns"
+      ],
+      "produces": [
+        "planting"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "portal-information-architect",
+      "name": "Portal Information Architect",
+      "squad": "web",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "framework-contract",
+        "ext-agent-specs",
+        "components"
+      ],
+      "produces": [
+        "portal-ia"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "presentation-agent",
+      "name": "Presentation Agent",
+      "squad": "render",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "render",
+        "estimate",
+        "proposal",
+        "master-plan",
+        "brief",
+        "design-tokens",
+        "render-review"
+      ],
+      "produces": [
+        "client-sheet"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "proposal-agent",
+      "name": "Proposal Agent",
+      "squad": "estimate",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "estimate",
+        "estimate-review",
+        "master-plan",
+        "render",
+        "brief",
+        "capabilities"
+      ],
+      "produces": [
+        "proposal"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "recreation-areas-designer",
+      "name": "Recreation Areas Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "site",
+        "constraints",
+        "materials"
+      ],
+      "produces": [
+        "recreation"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "reflection-agent",
+      "name": "Reflection Agent",
+      "squad": "platform",
+      "model_class": "heavy",
+      "autonomy": "assisted",
+      "consumes": [
+        "verdicts",
+        "design-review",
+        "render-review",
+        "estimate-review",
+        "owner-decisions"
+      ],
+      "produces": [
+        "learned-patterns"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "render-reviewer",
+      "name": "Render Reviewer",
+      "squad": "render",
+      "model_class": "different-from-writer",
+      "autonomy": "autonomous",
+      "consumes": [
+        "render",
+        "master-plan",
+        "style"
+      ],
+      "produces": [
+        "render-review"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "retaining-wall-terrace-designer",
+      "name": "Retaining Wall & Terrace Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "soil-grading",
+        "palette",
+        "materials",
+        "design-rules",
+        "site"
+      ],
+      "produces": [
+        "retaining"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "schema-steward",
+      "name": "Schema Steward",
+      "squad": "platform",
+      "model_class": "heavy",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-agent-specs"
+      ],
+      "produces": [
+        "framework-contract"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "site-analyst",
+      "name": "Site Analyst",
+      "squad": "design",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "brief",
+        "ext-site-data"
+      ],
+      "produces": [
+        "site"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "soil-grading-drainage-agent",
+      "name": "Soil, Grading & Drainage Agent",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "site",
+        "climate",
+        "ext-site-data",
+        "design-rules"
+      ],
+      "produces": [
+        "soil-grading"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "spatial-zoning-agent",
+      "name": "Spatial Zoning Agent",
+      "squad": "design",
+      "model_class": "heavy",
+      "autonomy": "assisted",
+      "consumes": [
+        "program",
+        "site",
+        "sun",
+        "layout-patterns",
+        "design-rules",
+        "constraints"
+      ],
+      "produces": [
+        "zoning"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "structures-designer",
+      "name": "Structures Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "hardscape",
+        "constraints",
+        "climate",
+        "materials",
+        "design-rules"
+      ],
+      "produces": [
+        "structures"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "style-reference-agent",
+      "name": "Style Reference Agent",
+      "squad": "render",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-reference-collage",
+        "ext-website",
+        "owner-decisions"
+      ],
+      "produces": [
+        "style"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "sun-microclimate-analyst",
+      "name": "Sun & Microclimate Analyst",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "site",
+        "ext-site-data"
+      ],
+      "produces": [
+        "sun"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "supplier-availability-agent",
+      "name": "Supplier & Availability Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "assisted",
+      "consumes": [
+        "materials",
+        "ext-supplier-pages",
+        "owner-decisions"
+      ],
+      "produces": [
+        "suppliers",
+        "availability"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "takeoff-agent",
+      "name": "Takeoff Agent",
+      "squad": "estimate",
+      "model_class": "medium",
+      "autonomy": "autonomous",
+      "consumes": [
+        "master-plan",
+        "materials",
+        "plants",
+        "waste-factors",
+        "labor-production",
+        "base-prep"
+      ],
+      "produces": [
+        "takeoff"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "tax-agent",
+      "name": "Tax Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "tax"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "tree-shrub-specialist",
+      "name": "Tree & Shrub Specialist",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "planting",
+        "plants",
+        "climate",
+        "sun",
+        "design-rules",
+        "constraints"
+      ],
+      "produces": [
+        "trees-shrubs"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "waste-factor-agent",
+      "name": "Waste Factor Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "materials",
+        "owner-decisions"
+      ],
+      "produces": [
+        "waste-factors"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "water-feature-fire-pit-designer",
+      "name": "Water Feature & Fire Pit Designer",
+      "squad": "design",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "concept",
+        "zoning",
+        "hardscape",
+        "constraints",
+        "materials",
+        "design-rules"
+      ],
+      "produces": [
+        "water-fire"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "web-qa-agent",
+      "name": "Web QA Agent",
+      "squad": "web",
+      "model_class": "different-from-writer",
+      "autonomy": "autonomous",
+      "consumes": [
+        "site-pages",
+        "site-data",
+        "design-tokens"
+      ],
+      "produces": [
+        "qa-report"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "website-theme-agent",
+      "name": "Website Theme Agent",
+      "squad": "web",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "ext-website"
+      ],
+      "produces": [
+        "theme-audit",
+        "design-tokens"
+      ],
+      "conditional": false
+    }
+  ],
+  "published": [
+    "agents/README.md",
+    "agents/artifact-publisher-agent/instructions.md",
+    "agents/artifact-publisher-agent/spec.json",
+    "agents/base-prep-agent/instructions.md",
+    "agents/base-prep-agent/spec.json",
+    "agents/capability-agent/instructions.md",
+    "agents/capability-agent/spec.json",
+    "agents/circulation-agent/instructions.md",
+    "agents/circulation-agent/spec.json",
+    "agents/climate-zone-advisor/instructions.md",
+    "agents/climate-zone-advisor/spec.json",
+    "agents/component-library-agent/instructions.md",
+    "agents/component-library-agent/spec.json",
+    "agents/constraints-agent/instructions.md",
+    "agents/constraints-agent/spec.json",
+    "agents/contingency-agent/instructions.md",
+    "agents/contingency-agent/spec.json",
+    "agents/deploy-agent/instructions.md",
+    "agents/deploy-agent/spec.json",
+    "agents/design-reviewer/instructions.md",
+    "agents/design-reviewer/spec.json",
+    "agents/design-rules-agent/instructions.md",
+    "agents/design-rules-agent/spec.json",
+    "agents/disposal-agent/instructions.md",
+    "agents/disposal-agent/spec.json",
+    "agents/equipment-agent/instructions.md",
+    "agents/equipment-agent/spec.json",
+    "agents/estimate-agent/instructions.md",
+    "agents/estimate-agent/spec.json",
+    "agents/estimate-reviewer/instructions.md",
+    "agents/estimate-reviewer/spec.json",
+    "agents/eval-agent/instructions.md",
+    "agents/eval-agent/spec.json",
+    "agents/hardscape-designer/instructions.md",
+    "agents/hardscape-designer/spec.json",
+    "agents/harness-adapter-agent/instructions.md",
+    "agents/harness-adapter-agent/spec.json",
+    "agents/intake-agent/instructions.md",
+    "agents/intake-agent/spec.json",
+    "agents/irrigation-designer/instructions.md",
+    "agents/irrigation-designer/spec.json",
+    "agents/job-orchestrator/instructions.md",
+    "agents/job-orchestrator/spec.json",
+    "agents/labor-equipment-pricing-agent/instructions.md",
+    "agents/labor-equipment-pricing-agent/spec.json",
+    "agents/labor-production-agent/instructions.md",
+    "agents/labor-production-agent/spec.json",
+    "agents/labor-rate-agent/instructions.md",
+    "agents/labor-rate-agent/spec.json",
+    "agents/lawn-turf-specialist/instructions.md",
+    "agents/lawn-turf-specialist/spec.json",
+    "agents/layout-pattern-agent/instructions.md",
+    "agents/layout-pattern-agent/spec.json",
+    "agents/lead-designer/instructions.md",
+    "agents/lead-designer/spec.json",
+    "agents/lighting-designer/instructions.md",
+    "agents/lighting-designer/spec.json",
+    "agents/markup-agent/instructions.md",
+    "agents/markup-agent/spec.json",
+    "agents/master-planner/instructions.md",
+    "agents/master-planner/spec.json",
+    "agents/material-cost-agent/instructions.md",
+    "agents/material-cost-agent/spec.json",
+    "agents/material-list-agent/instructions.md",
+    "agents/material-list-agent/spec.json",
+    "agents/material-pricing-agent/instructions.md",
+    "agents/material-pricing-agent/spec.json",
+    "agents/materials-palette-agent/instructions.md",
+    "agents/materials-palette-agent/spec.json",
+    "agents/mobilization-agent/instructions.md",
+    "agents/mobilization-agent/spec.json",
+    "agents/online-price-research-agent/instructions.md",
+    "agents/online-price-research-agent/spec.json",
+    "agents/owner-input-agent/instructions.md",
+    "agents/owner-input-agent/spec.json",
+    "agents/page-composer-agent/instructions.md",
+    "agents/page-composer-agent/spec.json",
+    "agents/pencil-renderer/instructions.md",
+    "agents/pencil-renderer/spec.json",
+    "agents/perennial-color-specialist/instructions.md",
+    "agents/perennial-color-specialist/spec.json",
+    "agents/plant-catalog-agent/instructions.md",
+    "agents/plant-catalog-agent/spec.json",
+    "agents/planting-designer/instructions.md",
+    "agents/planting-designer/spec.json",
+    "agents/portal-information-architect/instructions.md",
+    "agents/portal-information-architect/spec.json",
+    "agents/presentation-agent/instructions.md",
+    "agents/presentation-agent/spec.json",
+    "agents/proposal-agent/instructions.md",
+    "agents/proposal-agent/spec.json",
+    "agents/recreation-areas-designer/instructions.md",
+    "agents/recreation-areas-designer/spec.json",
+    "agents/reflection-agent/instructions.md",
+    "agents/reflection-agent/spec.json",
+    "agents/render-reviewer/instructions.md",
+    "agents/render-reviewer/spec.json",
+    "agents/retaining-wall-terrace-designer/instructions.md",
+    "agents/retaining-wall-terrace-designer/spec.json",
+    "agents/schema-steward/instructions.md",
+    "agents/schema-steward/spec.json",
+    "agents/site-analyst/instructions.md",
+    "agents/site-analyst/spec.json",
+    "agents/soil-grading-drainage-agent/instructions.md",
+    "agents/soil-grading-drainage-agent/spec.json",
+    "agents/spatial-zoning-agent/instructions.md",
+    "agents/spatial-zoning-agent/spec.json",
+    "agents/structures-designer/instructions.md",
+    "agents/structures-designer/spec.json",
+    "agents/style-reference-agent/instructions.md",
+    "agents/style-reference-agent/spec.json",
+    "agents/sun-microclimate-analyst/instructions.md",
+    "agents/sun-microclimate-analyst/spec.json",
+    "agents/supplier-availability-agent/instructions.md",
+    "agents/supplier-availability-agent/spec.json",
+    "agents/takeoff-agent/instructions.md",
+    "agents/takeoff-agent/spec.json",
+    "agents/tax-agent/instructions.md",
+    "agents/tax-agent/spec.json",
+    "agents/tree-shrub-specialist/instructions.md",
+    "agents/tree-shrub-specialist/spec.json",
+    "agents/waste-factor-agent/instructions.md",
+    "agents/waste-factor-agent/spec.json",
+    "agents/water-feature-fire-pit-designer/instructions.md",
+    "agents/water-feature-fire-pit-designer/spec.json",
+    "agents/web-qa-agent/instructions.md",
+    "agents/web-qa-agent/spec.json",
+    "agents/website-theme-agent/instructions.md",
+    "agents/website-theme-agent/spec.json",
+    "knowledge/availability.json",
+    "knowledge/base-prep.json",
+    "knowledge/capabilities.json",
+    "knowledge/contingency.json",
+    "knowledge/design-rules.md",
+    "knowledge/disposal.json",
+    "knowledge/equipment.json",
+    "knowledge/labor-production.json",
+    "knowledge/labor-rates.json",
+    "knowledge/layout-patterns.json",
+    "knowledge/markup.json",
+    "knowledge/material-costs.json",
+    "knowledge/materials.csv",
+    "knowledge/mobilization.json",
+    "knowledge/online-prices.csv",
+    "knowledge/online-prices.sources.json",
+    "knowledge/owner-decisions.jsonl",
+    "knowledge/plants.csv",
+    "knowledge/style/colored-pencil-style.json",
+    "knowledge/style/style-references.json",
+    "knowledge/suppliers.csv",
+    "knowledge/tax.json",
+    "knowledge/waste-factors.json",
+    "knowledge/web/design-tokens.json",
+    "knowledge/web/theme-audit.md",
+    "knowledge/web/theme-audit.review.md",
+    "framework/agent-spec.schema.json",
+    "framework/artifacts.json",
+    "framework/model-classes.json",
+    "framework/principles.json",
+    "framework/roster-ids.json",
+    "framework/squads.json",
+    "work/jobs/demo-casper-001/01-brief.json",
+    "work/jobs/demo-casper-001/02-site.json",
+    "work/jobs/demo-casper-001/03-constraints.json",
+    "work/jobs/demo-casper-001/04-program.json",
+    "work/jobs/demo-casper-001/05-circulation.json",
+    "work/jobs/demo-casper-001/05-climate.json",
+    "work/jobs/demo-casper-001/05-soil-grading.json",
+    "work/jobs/demo-casper-001/05-sun.json",
+    "work/jobs/demo-casper-001/05-zoning.json",
+    "work/jobs/demo-casper-001/06-concept.json",
+    "work/jobs/demo-casper-001/07-hardscape.json",
+    "work/jobs/demo-casper-001/07-irrigation.json",
+    "work/jobs/demo-casper-001/07-lighting.json",
+    "work/jobs/demo-casper-001/07-palette.json",
+    "work/jobs/demo-casper-001/07-perennials.json",
+    "work/jobs/demo-casper-001/07-planting.json",
+    "work/jobs/demo-casper-001/07-recreation.json",
+    "work/jobs/demo-casper-001/07-retaining.json",
+    "work/jobs/demo-casper-001/07-structures.json",
+    "work/jobs/demo-casper-001/07-trees-shrubs.json",
+    "work/jobs/demo-casper-001/07-turf.json",
+    "work/jobs/demo-casper-001/07-water-fire.json",
+    "work/jobs/demo-casper-001/08-design-decisions.json",
+    "work/jobs/demo-casper-001/08-master-plan.json",
+    "work/jobs/demo-casper-001/08-master-plan.review.json",
+    "work/jobs/demo-casper-001/09-render/plan.svg",
+    "work/jobs/demo-casper-001/09-render/render.review.json",
+    "work/jobs/demo-casper-001/11-takeoff.csv",
+    "work/jobs/demo-casper-001/12-material-costs.json",
+    "work/jobs/demo-casper-001/13-labor-equipment.json",
+    "work/jobs/demo-casper-001/14-estimate.json",
+    "work/jobs/demo-casper-001/14-estimate.md",
+    "work/jobs/demo-casper-001/14-estimate.review.json",
+    "work/jobs/demo-casper-001/15-proposal.md",
+    "work/jobs/demo-casper-001/16-client-sheet.html",
+    "work/jobs/demo-casper-001/logs/run-log.jsonl",
+    "logs/README.md",
+    "logs/deploy-report.json",
+    "logs/errors.jsonl",
+    "logs/evals/report.json",
+    "logs/evals/web-qa.json",
+    "logs/ledger.jsonl",
+    "logs/verdicts.jsonl",
+    "memory/MEMORY.md",
+    "memory/README.md",
+    "memory/learned-patterns.jsonl",
+    "portal/src/client.js",
+    "portal/src/components.mjs",
+    "portal/src/ia.json",
+    "portal/src/styles.css",
+    "scripts/lib/ctx.mjs",
+    "scripts/lib/gates.mjs",
+    "scripts/lib/geometry.mjs",
+    "scripts/lib/knowledge.mjs",
+    "scripts/lib/pencil-render.mjs",
+    "scripts/lib/price-plan.mjs",
+    "scripts/lib/price-plan.test.mjs",
+    "scripts/lib/price-quote.mjs",
+    "scripts/lib/price-quote.test.mjs",
+    "harness/generic/agents.json",
+    "harness/README.md",
+    "harness/model-map.example.json",
+    "scripts/validate-framework.mjs",
+    "scripts/gate.mjs",
+    "scripts/run-demo.mjs",
+    "scripts/adapt-harness.mjs",
+    "scripts/build-portal.mjs",
+    "docs/specs/silverscapes-demo.md"
+  ]
+}

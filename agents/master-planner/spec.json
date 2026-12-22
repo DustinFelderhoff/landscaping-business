@@ -1,0 +1,89 @@
+{
+  "id": "master-planner",
+  "name": "Master Planner",
+  "squad": "render",
+  "summary": "Compiles all design layers into one geometry source, the master plan. Drawing, takeoff, and price all read this file.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "design-decisions",
+    "hardscape",
+    "retaining",
+    "planting",
+    "trees-shrubs",
+    "perennials",
+    "turf",
+    "irrigation",
+    "lighting",
+    "water-fire",
+    "structures",
+    "recreation",
+    "site",
+    "zoning"
+  ],
+  "produces": [
+    "master-plan"
+  ],
+  "procedure": [
+    "Merge layer objects into one list with id, catalog_id, layer, geometry, tier.",
+    "Compute areas, lengths, and counts with the script (no arithmetic by the model).",
+    "Reject objects that fall outside the lot or have no catalog id."
+  ],
+  "expertise": [
+    "One geometry source keeps drawing, quantities, and price consistent."
+  ],
+  "gate": [
+    {
+      "id": "GATE-MST-1",
+      "text": "every object has catalog_id, layer, tier, geometry",
+      "automated": true
+    },
+    {
+      "id": "GATE-MST-2",
+      "text": "all geometry lies inside the lot polygon",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/08-design-decisions.json",
+      "work/jobs/<job>/07-hardscape.json",
+      "work/jobs/<job>/07-retaining.json",
+      "work/jobs/<job>/07-planting.json",
+      "work/jobs/<job>/07-trees-shrubs.json",
+      "work/jobs/<job>/07-perennials.json",
+      "work/jobs/<job>/07-turf.json",
+      "work/jobs/<job>/07-irrigation.json",
+      "work/jobs/<job>/07-lighting.json",
+      "work/jobs/<job>/07-water-fire.json",
+      "work/jobs/<job>/07-structures.json",
+      "work/jobs/<job>/07-recreation.json",
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/05-zoning.json"
+    ],
+    "write": [
+      "work/jobs/<job>/08-master-plan.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "None"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/08-master-plan.json",
+  "build_recipe": [
+    "Create an agent named \"master-planner\" in your harness; use agents/master-planner/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/08-design-decisions.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json, work/jobs/<job>/02-site.json, work/jobs/<job>/05-zoning.json.",
+    "Grant write access only to: work/jobs/<job>/08-master-plan.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs master-planner --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/master-planner/spec.json example_artifact."
+  ]
+}

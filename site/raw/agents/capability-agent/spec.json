@@ -1,0 +1,58 @@
+{
+  "id": "capability-agent",
+  "name": "Capability Agent",
+  "squad": "knowledge",
+  "summary": "Records what SilverScapes offers and publishes. Every design item and quote line must trace back here.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-website",
+    "owner-decisions"
+  ],
+  "produces": [
+    "capabilities"
+  ],
+  "procedure": [
+    "Extract services, price bands, and maintenance rates from the website with URLs.",
+    "Mark each service in/out of the demo scope.",
+    "Apply owner corrections from owner-decisions."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CAP-1",
+      "text": "every service has a source_url",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "https://silverscapeslandscaping.com/",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/capabilities.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "What SilverScapes will and will not do",
+    "Service areas"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "knowledge/capabilities.json",
+  "build_recipe": [
+    "Create an agent named \"capability-agent\" in your harness; use agents/capability-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: https://silverscapeslandscaping.com/, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/capabilities.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs capability-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/capability-agent/spec.json example_artifact."
+  ]
+}

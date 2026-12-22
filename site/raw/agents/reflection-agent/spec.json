@@ -1,0 +1,62 @@
+{
+  "id": "reflection-agent",
+  "name": "Reflection Agent",
+  "squad": "platform",
+  "summary": "Turns verdicts and owner feedback into append-only learned patterns, promoted only after repeated evidence or owner confirmation.",
+  "status": "designed",
+  "model_class": "heavy",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "verdicts",
+    "design-review",
+    "render-review",
+    "estimate-review",
+    "owner-decisions"
+  ],
+  "produces": [
+    "learned-patterns"
+  ],
+  "procedure": [
+    "Group failures and corrections by cause.",
+    "Propose a pattern with evidence count.",
+    "Promote only at n >= 2 runs or owner confirmation; conflicts go to the owner."
+  ],
+  "gate": [
+    {
+      "id": "GATE-RFL-1",
+      "text": "every pattern has evidence refs and count",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "logs/verdicts.jsonl",
+      "work/jobs/<job>/08-master-plan.review.json",
+      "work/jobs/<job>/09-render/render.review.json",
+      "work/jobs/<job>/14-estimate.review.json",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "memory/learned-patterns.jsonl"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Confirm or reject patterns"
+  ],
+  "principles": [
+    6
+  ],
+  "example_artifact": "memory/learned-patterns.jsonl",
+  "build_recipe": [
+    "Create an agent named \"reflection-agent\" in your harness; use agents/reflection-agent/instructions.md as its system prompt.",
+    "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: logs/verdicts.jsonl, work/jobs/<job>/08-master-plan.review.json, work/jobs/<job>/09-render/render.review.json, work/jobs/<job>/14-estimate.review.json, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: memory/learned-patterns.jsonl. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs reflection-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/reflection-agent/spec.json example_artifact."
+  ]
+}

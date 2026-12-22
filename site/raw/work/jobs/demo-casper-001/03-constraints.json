@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "produced_by": "constraints-agent",
+  "artifact": "constraints",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "site",
+    "ext-jurisdiction-rules",
+    "design-rules",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: 811]",
+    "[CONFIRM: permits]",
+    "[CONFIRM: HOA]"
+  ],
+  "utilities": {
+    "call_811": "[CONFIRM: Wyoming 811 locate not yet requested]",
+    "note": "no dig until marked"
+  },
+  "setbacks": "[CONFIRM: Casper setback rules for structures]",
+  "hoa": "[CONFIRM: HOA presence]",
+  "permits": [
+    {
+      "item": "pergola",
+      "status": "[CONFIRM: building permit, footing depth, wind/snow load]"
+    },
+    {
+      "item": "fire pit",
+      "status": "[CONFIRM: Casper fire code and burn restrictions]"
+    },
+    {
+      "item": "irrigation backflow",
+      "status": "[CONFIRM: device type and permit]"
+    }
+  ],
+  "access": {
+    "gate_width_ft": "[CONFIRM]",
+    "note": "machine access is assumed through a 5 ft side gate (not verified)"
+  },
+  "season": "frozen ground blocks planting, sod, and trenching in winter; install window late spring to early fall [CONFIRM]",
+  "risk_class": "medium",
+  "constraints": [
+    {
+      "id": "CON-1",
+      "text": "Call 811 before digging.",
+      "source": "DR-SITE-01"
+    },
+    {
+      "id": "CON-2",
+      "text": "Pergola needs permit and footing depth confirmation. [CONFIRM]",
+      "rule": "DR-STR-01"
+    },
+    {
+      "id": "CON-3",
+      "text": "Fire pit clearance and burn-ban rules. [CONFIRM]",
+      "rule": "DR-FIR-01"
+    },
+    {
+      "id": "CON-4",
+      "text": "Irrigation must include backflow prevention. [CONFIRM: type]",
+      "rule": "DR-IRR-03"
+    },
+    {
+      "id": "CON-5",
+      "text": "Install only when ground is unfrozen.",
+      "source": "DR-CLM-04"
+    }
+  ]
+}

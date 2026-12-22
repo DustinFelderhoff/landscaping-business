@@ -1,0 +1,72 @@
+{
+  "id": "proposal-agent",
+  "name": "Proposal Agent",
+  "squad": "estimate",
+  "summary": "Writes a client-ready proposal draft with scope, options, assumptions, and clear flags. Draft only; the owner approves before anything is sent.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "estimate",
+    "estimate-review",
+    "master-plan",
+    "render",
+    "brief",
+    "capabilities"
+  ],
+  "produces": [
+    "proposal"
+  ],
+  "procedure": [
+    "Describe scope per tier in plain words.",
+    "Copy totals from the estimate.",
+    "List assumptions and open items.",
+    "Mark DRAFT until owner approval is recorded."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PRP-1",
+      "text": "no number differs from estimate.json",
+      "automated": true
+    },
+    {
+      "id": "GATE-PRP-2",
+      "text": "marked draft; no send action",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/14-estimate.json",
+      "work/jobs/<job>/14-estimate.review.json",
+      "work/jobs/<job>/08-master-plan.json",
+      "work/jobs/<job>/09-render/plan.svg",
+      "work/jobs/<job>/01-brief.json",
+      "knowledge/capabilities.json"
+    ],
+    "write": [
+      "work/jobs/<job>/15-proposal.md"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Approve before sending",
+    "Terms and warranty language"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/15-proposal.md",
+  "build_recipe": [
+    "Create an agent named \"proposal-agent\" in your harness; use agents/proposal-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/14-estimate.json, work/jobs/<job>/14-estimate.review.json, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/01-brief.json, knowledge/capabilities.json.",
+    "Grant write access only to: work/jobs/<job>/15-proposal.md. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs proposal-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/proposal-agent/spec.json example_artifact."
+  ]
+}

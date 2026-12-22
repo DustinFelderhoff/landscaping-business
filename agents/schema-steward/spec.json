@@ -1,0 +1,58 @@
+{
+  "id": "schema-steward",
+  "name": "Schema Steward",
+  "squad": "platform",
+  "summary": "Owns the agent spec schema, artifact registry, squads, and principles; validates that the framework is consistent.",
+  "status": "designed",
+  "model_class": "heavy",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "ext-agent-specs"
+  ],
+  "produces": [
+    "framework-contract"
+  ],
+  "procedure": [
+    "Maintain framework/*.json.",
+    "Run validate-framework after any spec change.",
+    "Reject specs with write scope broader than produces."
+  ],
+  "gate": [
+    {
+      "id": "GATE-SCH-1",
+      "text": "scripts/validate-framework.mjs exits 0",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "agents/*/spec.json"
+    ],
+    "write": [
+      "framework/artifacts.json",
+      "framework/**",
+      "agents/README.md"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Approve schema changes"
+  ],
+  "principles": [
+    2,
+    3,
+    5
+  ],
+  "example_artifact": "framework/artifacts.json",
+  "build_recipe": [
+    "Create an agent named \"schema-steward\" in your harness; use agents/schema-steward/instructions.md as its system prompt.",
+    "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: agents/*/spec.json.",
+    "Grant write access only to: framework/artifacts.json, framework/**, agents/README.md. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs schema-steward --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/schema-steward/spec.json example_artifact."
+  ]
+}

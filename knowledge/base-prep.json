@@ -1,0 +1,81 @@
+{
+  "$comment": "base-prep-agent. Construction-detail defaults used to derive base materials and excavation. Values are common published residential guidance (ICPI-style: ~4 in compacted base + 1 in bedding for pedestrian paving) treated as ASSUMED until the owner confirms SilverScapes details.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "details": {
+    "flagstone_patio": {
+      "excavate_in": 7,
+      "base_in": 4,
+      "sand_in": 1,
+      "material_ids": [
+        "MAT-BASE-001",
+        "MAT-SND-001"
+      ],
+      "fabric": true
+    },
+    "paver_area": {
+      "excavate_in": 8,
+      "base_in": 6,
+      "sand_in": 1,
+      "material_ids": [
+        "MAT-BASE-001",
+        "MAT-SND-001"
+      ],
+      "fabric": true
+    },
+    "stepping_path": {
+      "excavate_in": 5,
+      "base_in": 3,
+      "sand_in": 1,
+      "material_ids": [
+        "MAT-BASE-001",
+        "MAT-SND-001"
+      ],
+      "fabric": true
+    },
+    "planting_bed": {
+      "excavate_in": 0,
+      "amend_in": 2,
+      "mulch_in": 3,
+      "material_ids": [
+        "MAT-CMP-001",
+        "MAT-MLC-001"
+      ],
+      "fabric": false
+    },
+    "sod_area": {
+      "excavate_in": 0,
+      "topsoil_in": 3,
+      "material_ids": [
+        "MAT-SOL-001"
+      ]
+    },
+    "boulder_terrace": {
+      "excavate_in": 12,
+      "base_in": 6,
+      "material_ids": [
+        "MAT-BASE-001"
+      ],
+      "fabric": true
+    },
+    "fire_pit_pad": {
+      "excavate_in": 8,
+      "base_in": 6,
+      "material_ids": [
+        "MAT-BASE-001"
+      ]
+    }
+  },
+  "conversions": {
+    "base_ton_per_cuyd": 1.4,
+    "sand_ton_per_cuyd": 1.3,
+    "rock_sqft_per_ton_at_2in": 90,
+    "compost_ton_per_cuyd": 0.5,
+    "basis": "assumed bulk densities"
+  },
+  "owner_inputs": [
+    "SilverScapes standard cross-sections per surface type",
+    "Frost-depth / expansive-soil practice for Casper"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "contingency-agent",
+  "name": "Contingency Agent",
+  "squad": "knowledge",
+  "summary": "Defines contingency percentages by risk class and the site drivers that raise risk.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "owner-decisions"
+  ],
+  "produces": [
+    "contingency"
+  ],
+  "procedure": [
+    "Record percentages by risk class.",
+    "List risk drivers."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CTG-1",
+      "text": "low/medium/high percentages present",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/contingency.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Past overrun history"
+  ],
+  "principles": [
+    2,
+    6
+  ],
+  "example_artifact": "knowledge/contingency.json",
+  "build_recipe": [
+    "Create an agent named \"contingency-agent\" in your harness; use agents/contingency-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/contingency.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs contingency-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/contingency-agent/spec.json example_artifact."
+  ]
+}

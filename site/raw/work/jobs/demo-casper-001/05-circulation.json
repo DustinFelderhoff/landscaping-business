@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "produced_by": "circulation-agent",
+  "artifact": "circulation",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "program",
+    "site",
+    "zoning",
+    "constraints",
+    "design-rules"
+  ],
+  "flags": [],
+  "paths": [
+    {
+      "id": "path-main",
+      "centerline": [
+        [
+          38.3,
+          28.2
+        ],
+        [
+          38.78,
+          28.83
+        ],
+        [
+          39.45,
+          29.72
+        ],
+        [
+          40.25,
+          30.76
+        ],
+        [
+          41.12,
+          31.89
+        ],
+        [
+          42,
+          33
+        ],
+        [
+          42.92,
+          34.12
+        ],
+        [
+          43.91,
+          35.31
+        ],
+        [
+          44.94,
+          36.54
+        ],
+        [
+          45.98,
+          37.78
+        ],
+        [
+          47,
+          39
+        ],
+        [
+          48.02,
+          40.2
+        ],
+        [
+          49.05,
+          41.4
+        ],
+        [
+          50.07,
+          42.6
+        ],
+        [
+          51.06,
+          43.8
+        ],
+        [
+          52,
+          45
+        ],
+        [
+          52.93,
+          46.3
+        ],
+        [
+          53.86,
+          47.69
+        ],
+        [
+          54.74,
+          49.03
+        ],
+        [
+          55.47,
+          50.18
+        ],
+        [
+          56,
+          51
+        ]
+      ],
+      "width_ft": 3,
+      "class": "secondary",
+      "connects": [
+        "hs-patio",
+        "site-gate"
+      ],
+      "rules": [
+        "DR-CIR-01",
+        "DR-CIR-02"
+      ]
+    }
+  ],
+  "door_connections": [
+    {
+      "door": "site-door",
+      "surface": "hs-patio"
+    },
+    {
+      "door": "site-gate",
+      "surface": "hs-path"
+    }
+  ],
+  "clear_routes": [
+    "3 ft clear around the fire circle",
+    "furniture kept inside pergola footprint"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$comment": "contingency-agent. ASSUMED. Pct of direct cost by site risk class.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "classes": {
+    "low": 5,
+    "medium": 8,
+    "high": 12
+  },
+  "drivers": [
+    "slope/access",
+    "unknown utilities (811 not yet marked)",
+    "existing irrigation status",
+    "frozen ground / season"
+  ],
+  "owner_inputs": [
+    "Historical overrun rates"
+  ]
+}

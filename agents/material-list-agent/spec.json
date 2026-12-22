@@ -1,0 +1,60 @@
+{
+  "id": "material-list-agent",
+  "name": "Material List Agent",
+  "squad": "knowledge",
+  "summary": "Builds and maintains the catalog of materials SilverScapes can install, with units, coverage, labor assembly and waste class.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "capabilities",
+    "ext-supplier-pages",
+    "owner-decisions"
+  ],
+  "produces": [
+    "materials"
+  ],
+  "procedure": [
+    "List materials for each hard/soft/irrigation/lighting/feature/structure capability.",
+    "Assign unit, labor assembly id, waste class, preferred supplier.",
+    "Give each row a stable id (MAT-*)."
+  ],
+  "gate": [
+    {
+      "id": "GATE-MAT-1",
+      "text": "ids unique; every row has unit and waste_class",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/capabilities.json",
+      "public supplier and retailer web pages",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/materials.csv"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Materials you stock/prefer",
+    "Materials you never use"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "knowledge/materials.csv",
+  "build_recipe": [
+    "Create an agent named \"material-list-agent\" in your harness; use agents/material-list-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/capabilities.json, public supplier and retailer web pages, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/materials.csv. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs material-list-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/material-list-agent/spec.json example_artifact."
+  ]
+}

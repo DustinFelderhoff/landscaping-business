@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "produced_by": "site-analyst",
+  "artifact": "site",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "ext-site-data"
+  ],
+  "flags": [
+    "[CONFIRM: field measurements replace this synthetic lot]"
+  ],
+  "coordinate_frame": "x east, y south, origin at NW lot corner, units feet",
+  "measured_by": "SYNTHETIC lot for the demo; real jobs use field measurements",
+  "lot_polygon": [
+    [
+      0,
+      0
+    ],
+    [
+      64,
+      0
+    ],
+    [
+      64,
+      52
+    ],
+    [
+      0,
+      52
+    ]
+  ],
+  "lot_area_sqft": 3328,
+  "usable_yard_polygon": [
+    [
+      0,
+      10
+    ],
+    [
+      64,
+      10
+    ],
+    [
+      64,
+      52
+    ],
+    [
+      0,
+      52
+    ]
+  ],
+  "usable_yard_sqft": 2688,
+  "house": {
+    "x1": 6,
+    "y1": 0,
+    "x2": 58,
+    "y2": 10,
+    "label": "HOUSE"
+  },
+  "doors": [
+    {
+      "id": "door-back",
+      "x1": 33,
+      "x2": 37,
+      "y": 10
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate-south",
+      "x1": 54.5,
+      "x2": 57.5,
+      "y": 52
+    }
+  ],
+  "fences": [
+    [
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        52
+      ],
+      [
+        64,
+        52
+      ],
+      [
+        64,
+        10
+      ]
+    ]
+  ],
+  "slope": {
+    "area": [
+      [
+        0,
+        43
+      ],
+      [
+        64,
+        43
+      ],
+      [
+        64,
+        52
+      ],
+      [
+        0,
+        52
+      ]
+    ],
+    "note": "south edge falls about 3 ft toward the fence (synthetic)",
+    "drop_ft": 3
+  },
+  "existing": {
+    "surface": "bare soil with sparse weeds",
+    "irrigation": "none",
+    "trees": "none",
+    "removal": "none assumed",
+    "access": "[CONFIRM: gate width for machine access]"
+  },
+  "unmeasured": [
+    "[CONFIRM: exact fence line and property corners]",
+    "[CONFIRM: spot elevations on the south slope]",
+    "[CONFIRM: location of hose bib, gas, electric, and buried utilities]"
+  ]
+}

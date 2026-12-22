@@ -1,0 +1,24 @@
+/* GENERATED from knowledge/web/design-tokens.json by scripts/build-portal.mjs */
+:root{
+--surface:#ffffff;
+--surface-alt:#f5f5f5;
+--surface-dark:#1a1a1a;
+--text:#000000;
+--text-muted:#4a4a4a;
+--accent:#FA8502;
+--accent-contrast:#000000;
+--accent-on-dark:#FA8502;
+--brand:#476B00;
+--brand-contrast:#ffffff;
+--link:#0b5fc2;
+--focus-ring:#FA8502;
+--ok:#1f6b2a;
+--warn:#8a4b00;
+--bad:#b42222;
+--confirm:#6b3fa0;
+--cta:#e93d3d;
+--divider:#000000;
+--paper:#fff7e8;
+--badge-ok-bg:#e6f2e8;--badge-bad-bg:#fbe8e8;--badge-warn-bg:#fdf0dc;--badge-confirm-bg:#f0e8f8;
+--font-heading:'Montserrat', 'Open Sans', Arial, sans-serif;--font-body:'Lato', 'Open Sans', Arial, sans-serif;--font-mono:ui-monospace, SFMono-Regular, Consolas, monospace;
+}

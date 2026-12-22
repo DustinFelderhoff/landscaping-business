@@ -1,0 +1,813 @@
+{
+  "schema": 1,
+  "produced_by": "portal-information-architect",
+  "drill_down": [
+    "overview",
+    "squad",
+    "agent",
+    "artifact",
+    "raw file"
+  ],
+  "pages": [
+    {
+      "path": "index.html",
+      "title": "Overview",
+      "depth": 0
+    },
+    {
+      "path": "agents/index.html",
+      "title": "Agent directory",
+      "depth": 1
+    },
+    {
+      "path": "squads/intake.html",
+      "title": "Intake & Orchestration",
+      "depth": 1
+    },
+    {
+      "path": "squads/knowledge.html",
+      "title": "Knowledge & Pricing Experts",
+      "depth": 1
+    },
+    {
+      "path": "squads/design.html",
+      "title": "Design Squad",
+      "depth": 1
+    },
+    {
+      "path": "squads/render.html",
+      "title": "Render & Presentation",
+      "depth": 1
+    },
+    {
+      "path": "squads/estimate.html",
+      "title": "Estimate & Proposal",
+      "depth": 1
+    },
+    {
+      "path": "squads/platform.html",
+      "title": "Platform & Learning",
+      "depth": 1
+    },
+    {
+      "path": "squads/web.html",
+      "title": "Web Portal",
+      "depth": 1
+    },
+    {
+      "path": "agents/artifact-publisher-agent.html",
+      "title": "Artifact Publisher Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/base-prep-agent.html",
+      "title": "Base Prep Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/capability-agent.html",
+      "title": "Capability Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/circulation-agent.html",
+      "title": "Circulation Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/climate-zone-advisor.html",
+      "title": "Climate & Zone Advisor",
+      "depth": 2
+    },
+    {
+      "path": "agents/component-library-agent.html",
+      "title": "Component Library Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/constraints-agent.html",
+      "title": "Constraints Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/contingency-agent.html",
+      "title": "Contingency Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/deploy-agent.html",
+      "title": "Deploy Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/design-reviewer.html",
+      "title": "Design Reviewer",
+      "depth": 2
+    },
+    {
+      "path": "agents/design-rules-agent.html",
+      "title": "Design Rules Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/disposal-agent.html",
+      "title": "Disposal Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/equipment-agent.html",
+      "title": "Equipment Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/estimate-agent.html",
+      "title": "Estimate Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/estimate-reviewer.html",
+      "title": "Estimate Reviewer",
+      "depth": 2
+    },
+    {
+      "path": "agents/eval-agent.html",
+      "title": "Eval Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/hardscape-designer.html",
+      "title": "Hardscape Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/harness-adapter-agent.html",
+      "title": "Harness Adapter Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/intake-agent.html",
+      "title": "Intake Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/irrigation-designer.html",
+      "title": "Irrigation Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/job-orchestrator.html",
+      "title": "Job Orchestrator",
+      "depth": 2
+    },
+    {
+      "path": "agents/labor-equipment-pricing-agent.html",
+      "title": "Labor & Equipment Pricing Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/labor-production-agent.html",
+      "title": "Labor Production Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/labor-rate-agent.html",
+      "title": "Labor Rate Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/lawn-turf-specialist.html",
+      "title": "Lawn & Turf Specialist",
+      "depth": 2
+    },
+    {
+      "path": "agents/layout-pattern-agent.html",
+      "title": "Layout Pattern Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/lead-designer.html",
+      "title": "Lead Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/lighting-designer.html",
+      "title": "Lighting Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/markup-agent.html",
+      "title": "Markup Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/master-planner.html",
+      "title": "Master Planner",
+      "depth": 2
+    },
+    {
+      "path": "agents/material-cost-agent.html",
+      "title": "Material Cost Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/material-list-agent.html",
+      "title": "Material List Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/material-pricing-agent.html",
+      "title": "Material Pricing Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/materials-palette-agent.html",
+      "title": "Materials Palette Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/mobilization-agent.html",
+      "title": "Mobilization Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/online-price-research-agent.html",
+      "title": "Online Price Research Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/owner-input-agent.html",
+      "title": "Owner Input Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/page-composer-agent.html",
+      "title": "Page Composer Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/pencil-renderer.html",
+      "title": "Pencil Renderer",
+      "depth": 2
+    },
+    {
+      "path": "agents/perennial-color-specialist.html",
+      "title": "Perennial & Color Specialist",
+      "depth": 2
+    },
+    {
+      "path": "agents/plant-catalog-agent.html",
+      "title": "Plant Catalog Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/planting-designer.html",
+      "title": "Planting Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/portal-information-architect.html",
+      "title": "Portal Information Architect",
+      "depth": 2
+    },
+    {
+      "path": "agents/presentation-agent.html",
+      "title": "Presentation Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/proposal-agent.html",
+      "title": "Proposal Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/recreation-areas-designer.html",
+      "title": "Recreation Areas Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/reflection-agent.html",
+      "title": "Reflection Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/render-reviewer.html",
+      "title": "Render Reviewer",
+      "depth": 2
+    },
+    {
+      "path": "agents/retaining-wall-terrace-designer.html",
+      "title": "Retaining Wall & Terrace Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/schema-steward.html",
+      "title": "Schema Steward",
+      "depth": 2
+    },
+    {
+      "path": "agents/site-analyst.html",
+      "title": "Site Analyst",
+      "depth": 2
+    },
+    {
+      "path": "agents/soil-grading-drainage-agent.html",
+      "title": "Soil, Grading & Drainage Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/spatial-zoning-agent.html",
+      "title": "Spatial Zoning Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/structures-designer.html",
+      "title": "Structures Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/style-reference-agent.html",
+      "title": "Style Reference Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/sun-microclimate-analyst.html",
+      "title": "Sun & Microclimate Analyst",
+      "depth": 2
+    },
+    {
+      "path": "agents/supplier-availability-agent.html",
+      "title": "Supplier & Availability Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/takeoff-agent.html",
+      "title": "Takeoff Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/tax-agent.html",
+      "title": "Tax Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/tree-shrub-specialist.html",
+      "title": "Tree & Shrub Specialist",
+      "depth": 2
+    },
+    {
+      "path": "agents/waste-factor-agent.html",
+      "title": "Waste Factor Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/water-feature-fire-pit-designer.html",
+      "title": "Water Feature & Fire Pit Designer",
+      "depth": 2
+    },
+    {
+      "path": "agents/web-qa-agent.html",
+      "title": "Web QA Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/website-theme-agent.html",
+      "title": "Website Theme Agent",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-website.html",
+      "title": "ext-website",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-owner-notes.html",
+      "title": "ext-owner-notes",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-reference-collage.html",
+      "title": "ext-reference-collage",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-supplier-pages.html",
+      "title": "ext-supplier-pages",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-gov-data.html",
+      "title": "ext-gov-data",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-client-request.html",
+      "title": "ext-client-request",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-site-data.html",
+      "title": "ext-site-data",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-jurisdiction-rules.html",
+      "title": "ext-jurisdiction-rules",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-agent-specs.html",
+      "title": "ext-agent-specs",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-harness-docs.html",
+      "title": "ext-harness-docs",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-state.html",
+      "title": "ext-state",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/capabilities.html",
+      "title": "capabilities",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/materials.html",
+      "title": "materials",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/suppliers.html",
+      "title": "suppliers",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/availability.html",
+      "title": "availability",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/plants.html",
+      "title": "plants",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/online-prices.html",
+      "title": "online-prices",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/material-costs.html",
+      "title": "material-costs",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/waste-factors.html",
+      "title": "waste-factors",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/labor-rates.html",
+      "title": "labor-rates",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/labor-production.html",
+      "title": "labor-production",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/equipment.html",
+      "title": "equipment",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/base-prep.html",
+      "title": "base-prep",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/disposal.html",
+      "title": "disposal",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/mobilization.html",
+      "title": "mobilization",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/markup.html",
+      "title": "markup",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/contingency.html",
+      "title": "contingency",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/tax.html",
+      "title": "tax",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/layout-patterns.html",
+      "title": "layout-patterns",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/design-rules.html",
+      "title": "design-rules",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/style.html",
+      "title": "style",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/owner-decisions.html",
+      "title": "owner-decisions",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/theme-audit.html",
+      "title": "theme-audit",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/design-tokens.html",
+      "title": "design-tokens",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/brief.html",
+      "title": "brief",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/site.html",
+      "title": "site",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/constraints.html",
+      "title": "constraints",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/program.html",
+      "title": "program",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/climate.html",
+      "title": "climate",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/sun.html",
+      "title": "sun",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/soil-grading.html",
+      "title": "soil-grading",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/zoning.html",
+      "title": "zoning",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/circulation.html",
+      "title": "circulation",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/concept.html",
+      "title": "concept",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/palette.html",
+      "title": "palette",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/hardscape.html",
+      "title": "hardscape",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/retaining.html",
+      "title": "retaining",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/planting.html",
+      "title": "planting",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/trees-shrubs.html",
+      "title": "trees-shrubs",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/perennials.html",
+      "title": "perennials",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/turf.html",
+      "title": "turf",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/irrigation.html",
+      "title": "irrigation",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/lighting.html",
+      "title": "lighting",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/water-fire.html",
+      "title": "water-fire",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/structures.html",
+      "title": "structures",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/recreation.html",
+      "title": "recreation",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/design-decisions.html",
+      "title": "design-decisions",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/master-plan.html",
+      "title": "master-plan",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/design-review.html",
+      "title": "design-review",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/render.html",
+      "title": "render",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/render-review.html",
+      "title": "render-review",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/takeoff.html",
+      "title": "takeoff",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/material-costs-job.html",
+      "title": "material-costs-job",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/labor-equipment.html",
+      "title": "labor-equipment",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/estimate.html",
+      "title": "estimate",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/estimate-md.html",
+      "title": "estimate-md",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/estimate-review.html",
+      "title": "estimate-review",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/proposal.html",
+      "title": "proposal",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/client-sheet.html",
+      "title": "client-sheet",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/run-log.html",
+      "title": "run-log",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/framework-contract.html",
+      "title": "framework-contract",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/harness-bundle.html",
+      "title": "harness-bundle",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/verdicts.html",
+      "title": "verdicts",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/eval-report.html",
+      "title": "eval-report",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/learned-patterns.html",
+      "title": "learned-patterns",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/components.html",
+      "title": "components",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/portal-ia.html",
+      "title": "portal-ia",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/site-data.html",
+      "title": "site-data",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/site-pages.html",
+      "title": "site-pages",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/qa-report.html",
+      "title": "qa-report",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/deploy-report.html",
+      "title": "deploy-report",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/index.html",
+      "title": "Artifact explorer",
+      "depth": 1
+    },
+    {
+      "path": "demo/index.html",
+      "title": "Demo job",
+      "depth": 1
+    },
+    {
+      "path": "pricing/index.html",
+      "title": "Pricing model",
+      "depth": 1
+    },
+    {
+      "path": "design-system/index.html",
+      "title": "Design system",
+      "depth": 1
+    },
+    {
+      "path": "build/index.html",
+      "title": "Build & portability",
+      "depth": 1
+    },
+    {
+      "path": "eval/index.html",
+      "title": "Evaluation",
+      "depth": 1
+    }
+  ]
+}

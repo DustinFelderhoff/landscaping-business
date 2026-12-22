@@ -1,0 +1,67 @@
+{
+  "$comment": "waste-factor-agent. Percent added to net quantity before ordering. ALL values are planning assumptions (industry-typical ranges), not SilverScapes history. Owner-led.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "classes": {
+    "flagstone": {
+      "pct": 12,
+      "rationale": "irregular stone cut/trim loss; typical guidance 10-15%"
+    },
+    "pavers": {
+      "pct": 7,
+      "rationale": "cuts and breakage; typical 5-10%"
+    },
+    "boulders": {
+      "pct": 0,
+      "rationale": "counted individually"
+    },
+    "blocks": {
+      "pct": 5,
+      "rationale": "breakage/caps"
+    },
+    "gravel": {
+      "pct": 8,
+      "rationale": "compaction and spillage; base typically ordered 5-10% over"
+    },
+    "edging": {
+      "pct": 5,
+      "rationale": "overlap/cuts"
+    },
+    "mulch": {
+      "pct": 5,
+      "rationale": "settling and spread loss"
+    },
+    "soil": {
+      "pct": 5,
+      "rationale": "settling"
+    },
+    "sod": {
+      "pct": 5,
+      "rationale": "trimming; typical 5-10%"
+    },
+    "fabric": {
+      "pct": 10,
+      "rationale": "overlap"
+    },
+    "irrigation": {
+      "pct": 5,
+      "rationale": "fittings and cuts"
+    },
+    "lighting": {
+      "pct": 5,
+      "rationale": "cable slack and spares"
+    },
+    "kits": {
+      "pct": 0,
+      "rationale": "single units"
+    },
+    "plants": {
+      "pct": 2,
+      "rationale": "transplant loss allowance (warranty not modeled)"
+    }
+  },
+  "owner_inputs": [
+    "Actual waste from past jobs by material class"
+  ]
+}

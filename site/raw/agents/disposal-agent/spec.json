@@ -1,0 +1,56 @@
+{
+  "id": "disposal-agent",
+  "name": "Disposal Agent",
+  "squad": "knowledge",
+  "summary": "Sets haul-off volume factors and tipping costs.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "ext-gov-data",
+    "owner-decisions"
+  ],
+  "produces": [
+    "disposal"
+  ],
+  "procedure": [
+    "Record spoils volume factor and tipping fee.",
+    "Flag unknown fees."
+  ],
+  "gate": [
+    {
+      "id": "GATE-DSP-1",
+      "text": "rules include tipping fee with status",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "public government/extension data",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/disposal.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Landfill fees",
+    "Spoil reuse"
+  ],
+  "principles": [
+    2
+  ],
+  "example_artifact": "knowledge/disposal.json",
+  "build_recipe": [
+    "Create an agent named \"disposal-agent\" in your harness; use agents/disposal-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: public government/extension data, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/disposal.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs disposal-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/disposal-agent/spec.json example_artifact."
+  ]
+}

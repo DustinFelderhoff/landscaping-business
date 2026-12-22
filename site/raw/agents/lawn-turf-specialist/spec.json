@@ -1,0 +1,70 @@
+{
+  "id": "lawn-turf-specialist",
+  "name": "Lawn & Turf Specialist",
+  "squad": "design",
+  "summary": "Defines lawn areas that are mowable, sun-appropriate, and graded; sets soil prep.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "concept",
+    "zoning",
+    "sun",
+    "soil-grading",
+    "materials",
+    "design-rules"
+  ],
+  "produces": [
+    "turf"
+  ],
+  "procedure": [
+    "Draw lawn polygons on the flattest sunny ground.",
+    "Check minimum width and slope limits.",
+    "Specify topsoil depth and sod catalog id."
+  ],
+  "expertise": [
+    "Lawn at least 8 ft wide in any direction; no lawn on slopes steeper than 4:1.",
+    "Kentucky bluegrass blends are common locally; high water use.",
+    "Sod needs unfrozen ground."
+  ],
+  "gate": [
+    {
+      "id": "GATE-TRF-1",
+      "text": "lawn width >= 8 ft and slope <= 4:1",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/05-zoning.json",
+      "work/jobs/<job>/05-sun.json",
+      "work/jobs/<job>/05-soil-grading.json",
+      "knowledge/materials.csv",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/07-turf.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Preferred turf type"
+  ],
+  "principles": [
+    2,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-turf.json",
+  "build_recipe": [
+    "Create an agent named \"lawn-turf-specialist\" in your harness; use agents/lawn-turf-specialist/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/materials.csv, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/07-turf.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs lawn-turf-specialist --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/lawn-turf-specialist/spec.json example_artifact."
+  ]
+}

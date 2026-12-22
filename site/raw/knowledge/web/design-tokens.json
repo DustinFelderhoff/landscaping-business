@@ -1,0 +1,89 @@
+{
+  "$comment": "Design tokens for the SilverScapes demo portal. Produced by website-theme-agent from silverscapeslandscaping.com (retrieved 2026-12-22). source = observed (read from the site's CSS variables/rules), derived (computed from observed values), assumed (judgment, flagged). Contrast ratios computed with WCAG 2.x relative luminance.",
+  "schema": 1,
+  "retrieved": "2026-12-22",
+  "sources": [
+    "https://silverscapeslandscaping.com/",
+    "https://silverscapeslandscaping.com/pricing"
+  ],
+  "color": {
+    "black": { "value": "#000000", "source": "observed", "note": "--black; body/heading text color (--text-color), dividers, black buttons, dark column backgrounds" },
+    "white": { "value": "#ffffff", "source": "observed", "note": "--white; page and nav background, text on dark sections" },
+    "smoke": { "value": "#f5f5f5", "source": "observed", "note": "--smoke; light gray surface variable defined by the platform" },
+    "primary-green": { "value": "#37ca37", "source": "observed", "note": "--primary (platform default; limited visible use)" },
+    "brand-orange": { "value": "#FA8502", "source": "observed", "note": "--color-lmd7hzf9; emphasized sub-heading text, orange CTA button fill with white text, accent paragraphs" },
+    "brand-red": { "value": "#e93d3d", "source": "observed", "note": "--red; primary CTA button fill (black text), nav hover color" },
+    "brown": { "value": "#7D4427", "source": "observed", "note": "custom brand color variable (earth/wood tone); not visibly used on fetched pages" },
+    "lime": { "value": "#A2C523", "source": "observed", "note": "custom brand color variable (fresh growth tone); not visibly used on fetched pages" },
+    "forest": { "value": "#476B00", "source": "observed", "note": "custom brand color variable (deep green)" },
+    "mint": { "value": "#9ae6b4", "source": "observed", "note": "--green; used as border on black buttons" },
+    "gray-mid": { "value": "#8E8E8E", "source": "observed", "note": "custom gray; section background behind a gallery heading" },
+    "link-blue": { "value": "#188bf6", "source": "observed", "note": "--link-color / --secondary; 3.46:1 on white, so too weak for body-size link text in the portal" },
+    "overlay": { "value": "rgba(0,0,0,0.5)", "source": "observed", "note": "--overlay; translucent black panel behind white text on the pricing page" },
+    "paper": { "value": "#fff7e8", "source": "derived", "note": "warm paper tone for pencil drawings; black text on it is 19.72:1" },
+    "link-blue-dark": { "value": "#0b5fc2", "source": "derived", "note": "darkened link blue; 6.12:1 on white" },
+    "red-dark": { "value": "#b42222", "source": "derived", "note": "darkened brand red for text/borders on light surfaces; 6.58:1 on white" },
+    "orange-dark": { "value": "#8a4b00", "source": "derived", "note": "darkened orange for text on light surfaces; 6.80:1 on white" },
+    "ink-soft": { "value": "#1a1a1a", "source": "derived", "note": "softened black for large dark surfaces" },
+    "text-muted": { "value": "#4a4a4a", "source": "derived", "note": "secondary text; 8.86:1 on white, 8.13:1 on #f5f5f5" }
+  },
+  "font": {
+    "heading": { "value": "'Montserrat', 'Open Sans', Arial, sans-serif", "source": "observed", "note": "nav, major headings, buttons (Montserrat); --headlinefont is Open Sans" },
+    "headline-alt": { "value": "'Open Sans', Arial, sans-serif", "source": "observed", "note": "--headlinefont" },
+    "body": { "value": "'Lato', 'Open Sans', Arial, sans-serif", "source": "observed", "note": "--contentfont for paragraph copy" },
+    "mono": { "value": "ui-monospace, SFMono-Regular, Consolas, monospace", "source": "assumed", "note": "site shows no code; portal needs a mono face for artifacts and JSON" },
+    "delivery": { "value": "system-first; optional Google Fonts link for Montserrat/Lato", "source": "assumed", "note": "portal must stay readable offline; webfonts are an enhancement, not a dependency" }
+  },
+  "type-scale": {
+    "h1": { "value": "52px desktop / 32px mobile", "source": "observed", "note": "hero heading size set on the site (weight regular, letter-spacing 2px, text-shadow)" },
+    "h2": { "value": "30-32px", "source": "observed", "note": "section headings on pricing page are 32px" },
+    "h3": { "value": "23-27px", "source": "observed", "note": "sub-headings 23px, closing headings 27px" },
+    "body": { "value": "20px desktop / 20px mobile", "source": "observed", "note": "paragraph blocks on home page are 20px; line-height 1.3em" },
+    "small": { "value": "14px", "source": "observed", "note": "footer copy" },
+    "nav": { "value": "24px", "source": "observed", "note": "Montserrat nav items, 24px with 24px x 7px padding" }
+  },
+  "space": {
+    "section-y": { "value": "20px-100px", "source": "observed", "note": "sections use 20px padding; hero section 100px" },
+    "container": { "value": "1170px", "source": "observed", "note": "section inner max-width" },
+    "button-padding": { "value": "15px 20px", "source": "observed", "note": "all buttons" },
+    "portal-gutter": { "value": "clamp(1rem, 4vw, 2rem)", "source": "derived", "note": "responsive page gutter for the portal" }
+  },
+  "radius": {
+    "image": { "value": "8px", "source": "observed", "note": "image slider frame radius" },
+    "button": { "value": "0px", "source": "observed", "note": "buttons are square-cornered" },
+    "card": { "value": "8px", "source": "derived", "note": "matches image radius" }
+  },
+  "border": {
+    "divider": { "value": "3px solid #000000", "source": "observed", "note": "thick black section dividers" },
+    "media-frame": { "value": "3px solid #e93d3d", "source": "observed", "note": "red frame around videos and slideshows" }
+  },
+  "shadow": {
+    "heading": { "value": "1px 1px 3px rgba(0,0,0,0.5)", "source": "observed", "note": "text-shadow on the hero heading" },
+    "card": { "value": "0 1px 2px rgba(0,0,0,.08), 0 6px 18px rgba(0,0,0,.10)", "source": "assumed", "note": "site uses near-flat surfaces; portal adds light depth for cards" }
+  },
+  "breakpoint": {
+    "mobile": { "value": "480px", "source": "observed", "note": "@media max-width 480px" },
+    "tablet": { "value": "768px", "source": "observed", "note": "@media min-width 768px for nav layout" },
+    "desktop": { "value": "1024px", "source": "observed", "note": "@media max-width 1024px layout adjustments" }
+  },
+  "portal": {
+    "surface": { "value": "#ffffff", "source": "derived", "note": "page background; text #000 = 21:1" },
+    "surface-alt": { "value": "#f5f5f5", "source": "derived", "note": "alternate band; #1a1a1a text = 15.96:1" },
+    "surface-dark": { "value": "#1a1a1a", "source": "derived", "note": "dark hero/footer; #f5f5f5 text = 15.96:1" },
+    "text": { "value": "#000000", "source": "derived", "note": "21:1 on surface" },
+    "text-muted": { "value": "#4a4a4a", "source": "derived", "note": "8.86:1 on surface, 8.13:1 on surface-alt" },
+    "accent": { "value": "#FA8502", "source": "derived", "note": "brand orange as a FILL only; never as text on white (2.49:1)" },
+    "accent-contrast": { "value": "#000000", "source": "derived", "note": "text on accent = 8.42:1" },
+    "accent-on-dark": { "value": "#FA8502", "source": "derived", "note": "orange text on surface-dark = 6.98:1" },
+    "brand": { "value": "#476B00", "source": "derived", "note": "forest green for headings/links on light surfaces; 6.23:1 on white, 5.71:1 on surface-alt" },
+    "brand-contrast": { "value": "#ffffff", "source": "derived", "note": "text on brand = 6.23:1" },
+    "link": { "value": "#0b5fc2", "source": "derived", "note": "6.12:1 on white" },
+    "focus-ring": { "value": "#FA8502", "source": "derived", "note": "3px outline with 2px offset; visible on white and dark" },
+    "ok": { "value": "#1f6b2a", "source": "derived", "note": "6.57:1 on white" },
+    "warn": { "value": "#8a4b00", "source": "derived", "note": "6.80:1 on white" },
+    "bad": { "value": "#b42222", "source": "derived", "note": "6.58:1 on white, 6.03:1 on surface-alt" },
+    "confirm": { "value": "#6b3fa0", "source": "derived", "note": "7.38:1 on white; marks [CONFIRM] items" },
+    "cta": { "value": "#e93d3d", "source": "observed", "note": "site CTA red used as a FILL with black text only (black on #e93d3d is about 5.2:1)" },
+    "divider": { "value": "#000000", "source": "observed", "note": "site thick black dividers" }
+  }
+}

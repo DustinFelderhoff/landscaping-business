@@ -1,0 +1,177 @@
+{
+  "id": "lead-designer",
+  "name": "Lead Designer",
+  "squad": "design",
+  "summary": "The main designer. Writes the design program, proposes 2-3 concepts and selects one, then reconciles every aspect layer into one set of decisions. Owns the design intent; the master-planner compiles it.",
+  "status": "designed",
+  "model_class": "heavy",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "brief",
+    "site",
+    "constraints",
+    "capabilities",
+    "zoning",
+    "circulation",
+    "climate",
+    "sun",
+    "soil-grading",
+    "layout-patterns",
+    "design-rules",
+    "palette",
+    "hardscape",
+    "retaining",
+    "planting",
+    "trees-shrubs",
+    "perennials",
+    "turf",
+    "irrigation",
+    "lighting",
+    "water-fire",
+    "structures",
+    "recreation"
+  ],
+  "produces": [
+    "program",
+    "concept",
+    "design-decisions"
+  ],
+  "stages": [
+    {
+      "name": "program",
+      "consumes": [
+        "brief",
+        "site",
+        "constraints",
+        "capabilities"
+      ],
+      "produces": [
+        "program"
+      ]
+    },
+    {
+      "name": "concept",
+      "consumes": [
+        "program",
+        "zoning",
+        "circulation",
+        "climate",
+        "sun",
+        "soil-grading",
+        "layout-patterns",
+        "design-rules"
+      ],
+      "produces": [
+        "concept"
+      ]
+    },
+    {
+      "name": "reconcile",
+      "consumes": [
+        "concept",
+        "palette",
+        "hardscape",
+        "retaining",
+        "planting",
+        "trees-shrubs",
+        "perennials",
+        "turf",
+        "irrigation",
+        "lighting",
+        "water-fire",
+        "structures",
+        "recreation",
+        "design-rules"
+      ],
+      "produces": [
+        "design-decisions"
+      ]
+    }
+  ],
+  "procedure": [
+    "PROGRAM: convert brief + site + constraints into uses, must-haves, and good/better/best scope using only capabilities.",
+    "CONCEPT: generate 2-3 options from layout patterns; score against program and rules; select one and record why.",
+    "DELEGATE: aspect agents work from the concept; none may contradict it.",
+    "RECONCILE: read all layers, list conflicts (e.g. pergola footing vs irrigation line), resolve each with a rule id, and record decisions."
+  ],
+  "expertise": [
+    "Composes space: an outdoor room near the door, a destination farther out, and clear sightlines.",
+    "Balances budget tier against scope; tier scopes are additive (better includes good).",
+    "Resolves cross-aspect conflicts by priority: safety and code, then function, then budget, then aesthetics.",
+    "Never invents catalog items; uses what the aspect agents cite."
+  ],
+  "gate": [
+    {
+      "id": "GATE-LD-1",
+      "text": "program scope lines each map to a capability id",
+      "automated": true
+    },
+    {
+      "id": "GATE-LD-2",
+      "text": "concept lists >= 2 options and exactly one selected with reasons",
+      "automated": true
+    },
+    {
+      "id": "GATE-LD-3",
+      "text": "every layer conflict has a resolution citing a rule id",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/03-constraints.json",
+      "knowledge/capabilities.json",
+      "work/jobs/<job>/05-zoning.json",
+      "work/jobs/<job>/05-circulation.json",
+      "work/jobs/<job>/05-climate.json",
+      "work/jobs/<job>/05-sun.json",
+      "work/jobs/<job>/05-soil-grading.json",
+      "knowledge/layout-patterns.json",
+      "knowledge/design-rules.md",
+      "work/jobs/<job>/07-palette.json",
+      "work/jobs/<job>/07-hardscape.json",
+      "work/jobs/<job>/07-retaining.json",
+      "work/jobs/<job>/07-planting.json",
+      "work/jobs/<job>/07-trees-shrubs.json",
+      "work/jobs/<job>/07-perennials.json",
+      "work/jobs/<job>/07-turf.json",
+      "work/jobs/<job>/07-irrigation.json",
+      "work/jobs/<job>/07-lighting.json",
+      "work/jobs/<job>/07-water-fire.json",
+      "work/jobs/<job>/07-structures.json",
+      "work/jobs/<job>/07-recreation.json"
+    ],
+    "write": [
+      "work/jobs/<job>/04-program.json",
+      "work/jobs/<job>/06-concept.json",
+      "work/jobs/<job>/08-design-decisions.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Style preferences",
+    "Must-have and never-do lists",
+    "Tier definitions"
+  ],
+  "principles": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/04-program.json",
+  "build_recipe": [
+    "Create an agent named \"lead-designer\" in your harness; use agents/lead-designer/instructions.md as its system prompt.",
+    "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/03-constraints.json, knowledge/capabilities.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/07-palette.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json.",
+    "Grant write access only to: work/jobs/<job>/04-program.json, work/jobs/<job>/06-concept.json, work/jobs/<job>/08-design-decisions.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs lead-designer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/lead-designer/spec.json example_artifact."
+  ]
+}

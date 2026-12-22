@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "produced_by": "tree-shrub-specialist",
+  "artifact": "trees-shrubs",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "planting",
+    "plants",
+    "climate",
+    "sun",
+    "design-rules",
+    "constraints"
+  ],
+  "flags": [],
+  "objects": [
+    {
+      "id": "pl-001",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.4,
+        "y": 29
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 20
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-002",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 58,
+        "y": 27
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 20
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-003",
+      "type": "plant",
+      "catalog_id": "PLT-TRE-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 60,
+        "y": 42
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 18
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-004",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.5,
+        "y": 14
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-005",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4,
+        "y": 21
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-006",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4.2,
+        "y": 37
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-007",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 3.8,
+        "y": 43.5
+      },
+      "props": {
+        "bed": "B",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-008",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-002",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 61.5,
+        "y": 17
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-009",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-006",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 61.5,
+        "y": 34
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-010",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 14
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-011",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-007",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 24
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-012",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 13
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-013",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 21
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-014",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-001",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 56.5,
+        "y": 35
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 4
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-015",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 16,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-016",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-005",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 30,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-017",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 5,
+        "y": 50
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-018",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 24,
+        "y": 50.5
+      },
+      "props": {
+        "bed": "C",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-019",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 41,
+        "y": 40
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-020",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-003",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 44.5,
+        "y": 45
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 6
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-021",
+      "type": "plant",
+      "catalog_id": "PLT-SHR-004",
+      "tier": "better",
+      "geometry": {
+        "kind": "point",
+        "x": 36.5,
+        "y": 43
+      },
+      "props": {
+        "bed": "D",
+        "spread_ft": 5
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    }
+  ],
+  "counts": {
+    "PLT-TRE-001": 1,
+    "PLT-TRE-002": 1,
+    "PLT-TRE-004": 1,
+    "PLT-SHR-002": 2,
+    "PLT-SHR-006": 2,
+    "PLT-SHR-004": 4,
+    "PLT-SHR-005": 3,
+    "PLT-SHR-007": 2,
+    "PLT-SHR-001": 3,
+    "PLT-SHR-003": 2
+  }
+}

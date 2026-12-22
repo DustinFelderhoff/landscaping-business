@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "produced_by": "lead-designer",
+  "artifact": "program",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "site",
+    "constraints",
+    "capabilities"
+  ],
+  "flags": [],
+  "uses": [
+    {
+      "id": "dining",
+      "text": "Outdoor dining for 4-6 near the back door",
+      "capability_id": "SVC-HARD"
+    },
+    {
+      "id": "shade",
+      "text": "Shade over dining",
+      "capability_id": "SVC-PERGOLA"
+    },
+    {
+      "id": "lounge",
+      "text": "Fire pit lounge",
+      "capability_id": "SVC-WATER-FIRE"
+    },
+    {
+      "id": "lawn",
+      "text": "Small mowable lawn",
+      "capability_id": "SVC-SOFT"
+    },
+    {
+      "id": "planting",
+      "text": "Wind-hardy low-water planting beds",
+      "capability_id": "SVC-SOFT"
+    },
+    {
+      "id": "path",
+      "text": "Path from patio to the south gate",
+      "capability_id": "SVC-HARD"
+    },
+    {
+      "id": "slope",
+      "text": "Hold the south slope with boulders",
+      "capability_id": "SVC-HARD"
+    },
+    {
+      "id": "irrigation",
+      "text": "Irrigation for lawn and beds",
+      "capability_id": "SVC-IRR"
+    },
+    {
+      "id": "lighting",
+      "text": "Evening lighting",
+      "capability_id": "SVC-LIGHT"
+    }
+  ],
+  "tiers": [
+    {
+      "id": "good",
+      "name": "Good",
+      "scope": "Patio, lawn, east and west planting beds, rotor and drip irrigation."
+    },
+    {
+      "id": "better",
+      "name": "Better",
+      "scope": "Adds the stepping path, slope planting beds, boulder terrace, and path lighting."
+    },
+    {
+      "id": "best",
+      "name": "Best",
+      "scope": "Adds the pergola, fire pit, tree uplighting, and extra color drifts."
+    }
+  ],
+  "priorities": [
+    "safety and code",
+    "function",
+    "budget tier",
+    "appearance"
+  ],
+  "note": "Tier scopes are additive (better includes good; best includes better)."
+}

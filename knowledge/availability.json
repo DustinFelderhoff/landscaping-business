@@ -1,0 +1,50 @@
+{
+  "$comment": "availability-agent output. unknown:true means no evidence found; never guessed.",
+  "retrieved": "2026-12-22",
+  "entries": [
+    {
+      "category": "pavers, wall block, edging, irrigation parts, lighting, fire rings, pergola kits",
+      "supplier_id": "SUP-HD-CSP",
+      "evidence": "Home Depot product pages show store/ship availability that varies by store; some pages showed 0 in stock at the selected store (PVC 1 in x 10 ft, 1 in road base).",
+      "lead_days": null,
+      "unknown": true,
+      "source_url": "https://homedepot.com/p/202280936"
+    },
+    {
+      "category": "bulk gravel, sand, rock, topsoil, mulch",
+      "supplier_id": "SUP-AGGSUP",
+      "evidence": "Casper bulk suppliers named by Hello Gravel; delivery commonly available but no lead time published.",
+      "lead_days": null,
+      "unknown": true,
+      "source_url": "https://hellogravel.com/locations/wyoming/casper-82601/"
+    },
+    {
+      "category": "flagstone",
+      "supplier_id": "SUP-EARTHSTONE",
+      "evidence": "Arizona quarry-direct; freight to Wyoming not priced.",
+      "lead_days": null,
+      "unknown": true,
+      "source_url": "https://earthstonerock.com/Arizona-Buff-Flagstone-Prices-p/fgst106.htm"
+    },
+    {
+      "category": "trees, shrubs, perennials",
+      "supplier_id": "SUP-WYPLANT",
+      "evidence": "Local nursery; stock is seasonal. In Wyoming winter (Nov-Mar) plant stock and planting are limited by frozen ground.",
+      "lead_days": null,
+      "unknown": true,
+      "source_url": "https://wyoextension.org/specialty-crop/directory/wyoming-plant-company/"
+    },
+    {
+      "category": "sod",
+      "supplier_id": "SUP-SOD",
+      "evidence": "Sod is typically unavailable/uninstallable when ground is frozen; exact Wyoming farm schedule unknown.",
+      "lead_days": null,
+      "unknown": true,
+      "source_url": "https://www.lawnstarter.com/blog/cost/sod-price"
+    }
+  ],
+  "seasonal_notes": [
+    "Install window in Casper is roughly late spring to early fall; confirm with owner [CONFIRM]. Demo schedule assumes a spring start.",
+    "Plant and sod orders should be placed against the install window, not the quote date."
+  ]
+}

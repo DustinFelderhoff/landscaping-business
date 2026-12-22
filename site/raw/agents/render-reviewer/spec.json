@@ -1,0 +1,63 @@
+{
+  "id": "render-reviewer",
+  "name": "Render Reviewer",
+  "squad": "render",
+  "summary": "Independent check that the drawing matches the plan and style spec. Never edits the drawing.",
+  "status": "designed",
+  "model_class": "different-from-writer",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "render",
+    "master-plan",
+    "style"
+  ],
+  "produces": [
+    "render-review"
+  ],
+  "procedure": [
+    "Compare drawn object ids to master-plan ids.",
+    "Check required annotations and style token use.",
+    "Return pass/fail with missing or extra ids."
+  ],
+  "expertise": [
+    "Fails on missing, extra, or relabeled objects."
+  ],
+  "gate": [
+    {
+      "id": "GATE-RRV-1",
+      "text": "every master-plan id appears exactly once in the SVG",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/09-render/plan.svg",
+      "work/jobs/<job>/08-master-plan.json",
+      "knowledge/style/colored-pencil-style.json"
+    ],
+    "write": [
+      "work/jobs/<job>/09-render/render.review.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "On any failed check return verdict=fail with check ids and object ids. Never edit the reviewed artifact.",
+  "owner_inputs": [
+    "None"
+  ],
+  "principles": [
+    3,
+    4,
+    7
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/09-render/render.review.json",
+  "build_recipe": [
+    "Create an agent named \"render-reviewer\" in your harness; use agents/render-reviewer/instructions.md as its system prompt.",
+    "Set model class \"different-from-writer\" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/08-master-plan.json, knowledge/style/colored-pencil-style.json.",
+    "Grant write access only to: work/jobs/<job>/09-render/render.review.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs render-reviewer --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/render-reviewer/spec.json example_artifact."
+  ]
+}

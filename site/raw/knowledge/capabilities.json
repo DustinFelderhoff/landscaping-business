@@ -1,0 +1,149 @@
+{
+  "$comment": "capability-agent. Derived from the public website only (retrieved 2026-12-22). Not an owner-approved scope statement. [CONFIRM] with owner.",
+  "schema": 1,
+  "business": {
+    "name": "SilverScapes Landscaping",
+    "location": "Casper, WY",
+    "address": "308 N McKinley St, Casper, WY 82601",
+    "hours": "Mon-Fri 8-5 (site); Google lists Sat too",
+    "phone_public": "307-315-3463",
+    "website": "https://silverscapeslandscaping.com",
+    "started": "about 10 years per website"
+  },
+  "status": "proposed",
+  "retrieved": "2026-12-22",
+  "services": [
+    {
+      "id": "SVC-DESIGN",
+      "name": "Design and Creation",
+      "category": "design",
+      "description": "Paid planning service producing landscape plans.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-IRR",
+      "name": "Irrigation",
+      "category": "install",
+      "description": "New systems and upgrades; maintenance and winterization.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-SOFT",
+      "name": "Landscape soft materials",
+      "category": "install",
+      "description": "Trees, shrubs, perennials, decorative plants, annuals, sod, mulch.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-HARD",
+      "name": "Landscape hard materials",
+      "category": "install",
+      "description": "Pavers, flagstone, boulders, retaining walls, decorative rock, gravel and base course, edging and borders.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-LIGHT",
+      "name": "Landscape lighting",
+      "category": "install",
+      "description": "Professional lighting manufacturers; low-voltage lighting.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-WATER-FIRE",
+      "name": "Water features and fire pits",
+      "category": "install",
+      "description": "Naturally fitting water features and fire pits.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-PERGOLA",
+      "name": "Pergolas",
+      "category": "install",
+      "description": "Multiple sizes and styles that match the design.",
+      "in_demo_scope": true,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-KITCHEN",
+      "name": "Outdoor kitchens",
+      "category": "install",
+      "description": "Designed for function, beauty and budget.",
+      "in_demo_scope": false,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-PLAY",
+      "name": "Play/sporting areas",
+      "category": "install",
+      "description": "Basketball, tennis, pickleball, putting greens, kid play areas.",
+      "in_demo_scope": false,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    },
+    {
+      "id": "SVC-MAINT",
+      "name": "Seasonal maintenance",
+      "category": "maintenance",
+      "description": "Clean-ups, trimming (trees to 15 ft), aeration/power raking, mowing, lawn treatments, weed prevention, irrigation maintenance.",
+      "in_demo_scope": false,
+      "source_url": "https://silverscapeslandscaping.com/services"
+    }
+  ],
+  "published_price_bands": [
+    {
+      "id": "small",
+      "usd_min": 1500,
+      "usd_max": 10000
+    },
+    {
+      "id": "medium",
+      "usd_min": 10000,
+      "usd_max": 60000
+    },
+    {
+      "id": "large",
+      "usd_min": 60000,
+      "usd_max": null
+    }
+  ],
+  "published_maintenance_rates_per_1000_sqft": {
+    "mowing": [
+      10,
+      25
+    ],
+    "aeration": [
+      20,
+      24
+    ],
+    "power_raking": [
+      50,
+      60
+    ],
+    "fertilization": [
+      15,
+      41.5
+    ],
+    "disease_prevention": [
+      33,
+      40
+    ],
+    "herbicide": [
+      20,
+      25
+    ],
+    "cleanup": [
+      25,
+      80
+    ],
+    "trimming": [
+      35,
+      130
+    ]
+  },
+  "price_band_use": "sanity guardrail only; never used to compute a price"
+}

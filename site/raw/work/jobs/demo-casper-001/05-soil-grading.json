@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "produced_by": "soil-grading-drainage-agent",
+  "artifact": "soil-grading",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "site",
+    "climate",
+    "ext-site-data",
+    "design-rules"
+  ],
+  "flags": [
+    "[CONFIRM: soil test]"
+  ],
+  "soil": {
+    "test": "[CONFIRM: soil test not done]",
+    "assumed": "alkaline, low organic matter, well drained (agent assumption, unverified)"
+  },
+  "slopes": [
+    {
+      "area": "south yard edge",
+      "rise_ft": 3,
+      "run_ft": 9,
+      "ratio_run_per_rise": 3,
+      "treatment": "boulder terrace (rt-terrace) with planting pockets",
+      "rules": [
+        "DR-GRD-02"
+      ]
+    }
+  ],
+  "drainage": [
+    "Surface falls south and away from the house",
+    "No ponding expected [CONFIRM after grading]"
+  ],
+  "grading_intent": [
+    "Maintain >= 2% fall away from the house across the patio",
+    "Terrace the south slope with boulders",
+    "Amend beds with compost"
+  ]
+}

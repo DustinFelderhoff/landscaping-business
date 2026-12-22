@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "produced_by": "estimate-reviewer",
+  "artifact": "estimate-review",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "estimate",
+    "takeoff",
+    "material-costs-job",
+    "labor-equipment",
+    "capabilities",
+    "master-plan"
+  ],
+  "flags": [],
+  "reviewer_model_class": "different-from-writer",
+  "writer_model_class": "medium",
+  "verdict": "pass",
+  "checks": [
+    {
+      "id": "CHK-RECOMP-good",
+      "pass": true,
+      "detail": "good: recomputed total 24890.84 vs 24890.84"
+    },
+    {
+      "id": "CHK-RECOMP-better",
+      "pass": true,
+      "detail": "better: recomputed total 33332.18 vs 33332.18"
+    },
+    {
+      "id": "CHK-RECOMP-best",
+      "pass": true,
+      "detail": "best: recomputed total 41278.21 vs 41278.21"
+    },
+    {
+      "id": "CHK-ADDITIVE",
+      "pass": true,
+      "detail": "good 24890.84 <= better 33332.18 <= best 41278.21"
+    },
+    {
+      "id": "CHK-BAND-good",
+      "pass": true,
+      "detail": "good total 24890.84 falls in published band: medium (sanity only)"
+    },
+    {
+      "id": "CHK-BAND-better",
+      "pass": true,
+      "detail": "better total 33332.18 falls in published band: medium (sanity only)"
+    },
+    {
+      "id": "CHK-BAND-best",
+      "pass": true,
+      "detail": "best total 41278.21 falls in published band: medium (sanity only)"
+    },
+    {
+      "id": "CHK-TAKEOFF-PATIO",
+      "pass": true,
+      "detail": "patio flagstone 8.575 ton vs 8.575 from geometry"
+    },
+    {
+      "id": "CHK-UNPRICED",
+      "pass": true,
+      "detail": "unpriced items surfaced as flags: none"
+    },
+    {
+      "id": "CHK-REFERENCE",
+      "pass": true,
+      "detail": "estimate states that material prices are online reference prices, not SilverScapes costs"
+    }
+  ]
+}

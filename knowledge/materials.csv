@@ -1,0 +1,36 @@
+item_id,category,name,spec,unit,coverage_or_conversion,install_squad_tag,labor_assembly,waste_class,preferred_supplier_id,price_ref
+MAT-FLG-001,hardscape,"Flagstone, irregular patio (buff sandstone)","1.25-1.75 in thick, irregular",ton,1 ton ~ 65 sq ft (Colorado red distributor figure),hardscape,ASM-FLG-SET,flagstone,SUP-EARTHSTONE,MAT-FLG-001
+MAT-PAV-001,hardscape,Concrete Holland paver 8x4x2.25 in,"Oldcastle/Pavestone Holland, charcoal",sqft,,hardscape,ASM-PAV-SET,pavers,SUP-HD-CSP,MAT-PAV-001
+MAT-BLD-001,hardscape,"Boulders, landscape (assorted 2-4 ft)","natural rock, delivered",ton,1 boulder 2-3 ft ~ 0.4-0.8 ton,hardscape,ASM-BLD-SET,boulders,SUP-AGGSUP,MAT-BLD-001
+MAT-RWB-001,hardscape,"Retaining wall block, small (4x11.75x6.75 in)",Pavestone RockWall small,each,,hardscape,ASM-WALL-SET,blocks,SUP-HD-CSP,MAT-RWB-001
+MAT-BASE-001,hardscape,"Compacted base, 3/4 in minus crusher run",delivered bulk,ton,1 cu yd ~ 1.4 ton compacted ~ 1.2,hardscape,ASM-BASE-PREP,gravel,SUP-AGGSUP,MAT-BASE-001
+MAT-SND-001,hardscape,"Bedding sand, coarse",delivered bulk,ton,,hardscape,ASM-BASE-PREP,gravel,SUP-AGGSUP,MAT-SND-001
+MAT-GRV-001,hardscape,Pea gravel,delivered bulk,cuyd,,hardscape,ASM-ROCK-SPREAD,gravel,SUP-AGGSUP,MAT-GRV-001
+MAT-RCK-001,hardscape,"Decorative rock (crushed/river), 1-3 in",delivered bulk,ton,1 ton ~ 80-100 sq ft at 2 in,hardscape,ASM-ROCK-SPREAD,gravel,SUP-AGGSUP,MAT-RCK-001
+MAT-DG-001,hardscape,Decomposed granite,delivered bulk,ton,,hardscape,ASM-ROCK-SPREAD,gravel,SUP-AGGSUP,MAT-DG-001
+MAT-FAB-001,site,Woven landscape fabric,4 ft x 100 ft roll,sqft,,site,ASM-FABRIC,fabric,SUP-HD-CSP,MAT-FAB-001
+MAT-EDG-001,hardscape,"Steel landscape edging, 14 ga black, 8 ft",Vigoro/Colmet,lf,,hardscape,ASM-EDGE-SET,edging,SUP-HD-CSP,MAT-EDG-001
+MAT-EDG-002,hardscape,"Pound-in plastic edging, 20 ft roll","EasyFlex-style, 4.5 in",lf,,hardscape,ASM-EDGE-SET,edging,SUP-LOWES,MAT-EDG-002
+MAT-MLC-001,softscape,"Bark mulch, dark brown fines",delivered bulk,cuyd,1 cu yd covers ~ 108 sq ft at 3 in,softscape,ASM-MULCH,mulch,SUP-AGGSUP,MAT-MLC-001
+MAT-SOL-001,softscape,"Topsoil, screened",delivered bulk,cuyd,,softscape,ASM-SOIL-AMEND,soil,SUP-AGGSUP,MAT-SOL-001
+MAT-CMP-001,softscape,Compost,delivered bulk,ton,,softscape,ASM-SOIL-AMEND,soil,SUP-AGGSUP,MAT-CMP-001
+MAT-SOD-001,softscape,"Sod, Kentucky bluegrass blend",pallet ~450 sq ft,sqft,,softscape,ASM-SOD-LAY,sod,SUP-SOD,MAT-SOD-001
+MAT-IRR-001,irrigation,"Rotor head, Rain Bird 5004","4 in pop-up, adjustable arc",each,,irrigation,ASM-IRR-HEAD,irrigation,SUP-HD-CSP,MAT-IRR-001
+MAT-IRR-002,irrigation,"PVC pipe, 1 in SCH 40, 10 ft",JM Eagle,lf,,irrigation,ASM-IRR-PIPE,irrigation,SUP-HD-CSP,MAT-IRR-002
+MAT-IRR-003,irrigation,"Poly drip distribution tubing, 1/2 in, 500 ft",Rain Bird T63-500 class,lf,,irrigation,ASM-IRR-DRIP,irrigation,SUP-RAINBIRD,MAT-IRR-003
+MAT-IRR-004,irrigation,"Zone valve, 1 in",Rain Bird CP100 class,each,,irrigation,ASM-IRR-VALVE,irrigation,SUP-HD-CSP,MAT-IRR-004
+MAT-IRR-005,irrigation,"Irrigation controller, 4-6 zone",smart/Wi-Fi,each,,irrigation,ASM-IRR-VALVE,irrigation,SUP-HD-CSP,MAT-IRR-005
+MAT-IRR-006,irrigation,Drip emitter/fittings kit (per plant),"emitter, barb, stake",each,,irrigation,ASM-IRR-DRIP,irrigation,SUP-HD-CSP,MAT-IRR-006
+MAT-IRR-007,irrigation,"Backflow preventer, 1 in",PVB or RPZ per local code,each,,irrigation,ASM-IRR-VALVE,irrigation,SUP-HD-CSP,MAT-IRR-007
+MAT-IRR-008,irrigation,"Valve box, 10 in round",plastic,each,,irrigation,ASM-IRR-VALVE,irrigation,SUP-HD-CSP,MAT-IRR-008
+MAT-LGT-001,lighting,"LED path light, low voltage",Hampton Bay Jemison class,each,,lighting,ASM-LGT-FIX,lighting,SUP-HD-CSP,MAT-LGT-001
+MAT-LGT-002,lighting,"LED spot/uplight, low voltage",aluminum spot,each,,lighting,ASM-LGT-FIX,lighting,SUP-HD-CSP,MAT-LGT-002
+MAT-LGT-003,lighting,"Transformer 300 W, timer + photocell",low voltage,each,,lighting,ASM-LGT-XFMR,lighting,SUP-HD-CSP,MAT-LGT-003
+MAT-LGT-004,lighting,"Low-voltage cable, 12 AWG",per ft,lf,,lighting,ASM-LGT-CABLE,lighting,SUP-HD-CSP,MAT-LGT-004
+MAT-LGT-005,lighting,Cable connectors / waterproof splices,each,each,,lighting,ASM-LGT-CABLE,lighting,SUP-HD-CSP,MAT-LGT-005
+MAT-FIR-001,feature,"Fire pit steel ring insert, 36 in OD",1.5 mm steel,each,,feature,ASM-FIRE-SET,blocks,SUP-HD-CSP,MAT-FIR-001
+MAT-PRG-001,structure,"Pergola kit, cedar 12x12 ft",Quality Built cedar,each,,structure,ASM-PRG-ERECT,kits,SUP-HD-CSP,MAT-PRG-001
+MAT-CON-001,structure,"Concrete mix, 80 lb bag",for footings,each,,structure,ASM-PRG-ERECT,kits,SUP-HD-CSP,MAT-CON-001
+MAT-KIT-001,structure,Outdoor kitchen island (module kit),custom,each,,structure,,kits,SUP-HD-CSP,MAT-KIT-001
+MAT-WTR-001,feature,"Water feature kit (basin, pump, liner)",custom,each,,feature,,kits,SUP-HD-CSP,MAT-WTR-001
+MAT-SPT-001,recreation,Sport court / putting green surface,per sq ft,sqft,,recreation,,kits,SUP-HD-CSP,MAT-SPT-001

@@ -1,0 +1,54 @@
+{
+  "id": "markup-agent",
+  "name": "Markup Agent",
+  "squad": "knowledge",
+  "summary": "Holds the owner's markup policy by cost category. Never sets margin on its own.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "owner-decisions"
+  ],
+  "produces": [
+    "markup"
+  ],
+  "procedure": [
+    "Record markup by category from owner decisions.",
+    "Mark placeholders as assumed until supplied."
+  ],
+  "gate": [
+    {
+      "id": "GATE-MRK-1",
+      "text": "materials, labor, equipment markups present with status",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/markup.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Target margin",
+    "Overhead recovery"
+  ],
+  "principles": [
+    3
+  ],
+  "example_artifact": "knowledge/markup.json",
+  "build_recipe": [
+    "Create an agent named \"markup-agent\" in your harness; use agents/markup-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/markup.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs markup-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/markup-agent/spec.json example_artifact."
+  ]
+}

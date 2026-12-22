@@ -1,0 +1,65 @@
+{
+  "id": "web-qa-agent",
+  "name": "Web QA Agent",
+  "squad": "web",
+  "summary": "Independent checks of the built site: links, headings, alt text, landmarks, contrast tokens. Never edits pages.",
+  "status": "designed",
+  "model_class": "different-from-writer",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "site-pages",
+    "site-data",
+    "design-tokens"
+  ],
+  "produces": [
+    "qa-report"
+  ],
+  "procedure": [
+    "Parse every HTML file.",
+    "Check links, headings, alt text, landmarks, lang, title.",
+    "Write pass/fail with file and selector."
+  ],
+  "gate": [
+    {
+      "id": "GATE-QAW-1",
+      "text": "zero broken internal links",
+      "automated": true
+    },
+    {
+      "id": "GATE-QAW-2",
+      "text": "every page has lang, title, one h1",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "site/index.html",
+      "site/data/agents.json",
+      "knowledge/web/design-tokens.json"
+    ],
+    "write": [
+      "logs/evals/web-qa.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "On any failed check return verdict=fail with check ids and object ids. Never edit the reviewed artifact.",
+  "owner_inputs": [
+    "Extra checks"
+  ],
+  "principles": [
+    3,
+    4,
+    7
+  ],
+  "example_artifact": "logs/evals/web-qa.json",
+  "build_recipe": [
+    "Create an agent named \"web-qa-agent\" in your harness; use agents/web-qa-agent/instructions.md as its system prompt.",
+    "Set model class \"different-from-writer\" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: site/index.html, site/data/agents.json, knowledge/web/design-tokens.json.",
+    "Grant write access only to: logs/evals/web-qa.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs web-qa-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/web-qa-agent/spec.json example_artifact."
+  ]
+}

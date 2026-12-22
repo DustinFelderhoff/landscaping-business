@@ -67,7 +67,21 @@ Add capabilities with the `module-authoring` skill.
 - `.opencode/retired/` — retired agents/skills (not loaded)
 - `docs/`, `memory/`, `logs/`, `scripts/`, `data/`, `work/` — as described in `docs/ARCHITECTURE.md`
 
+## SilverScapes design-to-price demo (current focus)
+
+A portable 64-agent framework and static portal for SilverScapes Landscaping (Casper, WY). Read
+`docs/specs/silverscapes-demo.md` first. Agents live in `agents/<id>/` (portable `spec.json` +
+`instructions.md`); `harness/` is generated for OpenCode, Claude Code, or any runner. The demo
+job `work/jobs/demo-casper-001/` is **synthetic**; material prices are **online reference
+prices**; labor, markup, tax, and production rates are **assumptions** until the owner supplies
+inputs (`knowledge/owner-inbox/`). Rebuild everything with `node scripts/build-all.mjs`; never
+hand-edit `site/`, `harness/`, or `framework/artifacts.json`. The Greenline pipeline above is the
+earlier synthetic showcase and is unchanged.
+
 ## Checks
+
+- `node scripts/build-all.mjs`, `node scripts/validate-framework.mjs`, and
+  `node --test "scripts/lib/*.test.mjs"` must exit 0.
 
 - `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/verify-project.ps1` must PASS.
 - Append failures to `logs/errors.jsonl` with a class; retries stay bounded.

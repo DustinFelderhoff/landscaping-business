@@ -1,0 +1,73 @@
+{
+  "id": "perennial-color-specialist",
+  "name": "Perennial & Color Specialist",
+  "squad": "design",
+  "summary": "Designs drifts of perennials and grasses for seasonal color, by catalog id.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "planting",
+    "plants",
+    "sun",
+    "palette",
+    "design-rules"
+  ],
+  "produces": [
+    "perennials"
+  ],
+  "procedure": [
+    "Choose perennials/grasses for bed sun class and bloom sequence.",
+    "Lay out drifts of 3/5/7 with 0.75 x spread spacing.",
+    "Report bloom calendar coverage."
+  ],
+  "expertise": [
+    "Odd-numbered drifts avoid a rows look.",
+    "Mix spike, daisy, and mound forms for rhythm.",
+    "Grasses give winter interest and movement in wind."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PER-1",
+      "text": "every drift is 3, 5, or 7 plants",
+      "automated": true
+    },
+    {
+      "id": "GATE-PER-2",
+      "text": "at least 3 bloom seasons covered",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/07-planting.json",
+      "knowledge/plants.csv",
+      "work/jobs/<job>/05-sun.json",
+      "work/jobs/<job>/07-palette.json",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/07-perennials.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Favorite colors"
+  ],
+  "principles": [
+    2,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/07-perennials.json",
+  "build_recipe": [
+    "Create an agent named \"perennial-color-specialist\" in your harness; use agents/perennial-color-specialist/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/07-planting.json, knowledge/plants.csv, work/jobs/<job>/05-sun.json, work/jobs/<job>/07-palette.json, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/07-perennials.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs perennial-color-specialist --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/perennial-color-specialist/spec.json example_artifact."
+  ]
+}

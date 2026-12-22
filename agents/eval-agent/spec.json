@@ -1,0 +1,64 @@
+{
+  "id": "eval-agent",
+  "name": "Eval Agent",
+  "squad": "platform",
+  "summary": "Writes verdict records, rolls up gates and cost, and keeps the A/B trial plan. No improvement is claimed without a trial.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "run-log",
+    "design-review",
+    "render-review",
+    "estimate-review",
+    "framework-contract"
+  ],
+  "produces": [
+    "verdicts",
+    "eval-report"
+  ],
+  "procedure": [
+    "Append one verdict per gate run.",
+    "Summarize pass rate by squad and model class.",
+    "Define the trials (coarse vs fine, model routing) with cost caps."
+  ],
+  "gate": [
+    {
+      "id": "GATE-EVL-1",
+      "text": "verdict lines parse and include agent, artifact, result",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/logs/run-log.jsonl",
+      "work/jobs/<job>/08-master-plan.review.json",
+      "work/jobs/<job>/09-render/render.review.json",
+      "work/jobs/<job>/14-estimate.review.json",
+      "framework/artifacts.json"
+    ],
+    "write": [
+      "logs/verdicts.jsonl",
+      "logs/evals/report.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Cost caps"
+  ],
+  "principles": [
+    7
+  ],
+  "example_artifact": "logs/verdicts.jsonl",
+  "build_recipe": [
+    "Create an agent named \"eval-agent\" in your harness; use agents/eval-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/logs/run-log.jsonl, work/jobs/<job>/08-master-plan.review.json, work/jobs/<job>/09-render/render.review.json, work/jobs/<job>/14-estimate.review.json, framework/artifacts.json.",
+    "Grant write access only to: logs/verdicts.jsonl, logs/evals/report.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs eval-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/eval-agent/spec.json example_artifact."
+  ]
+}

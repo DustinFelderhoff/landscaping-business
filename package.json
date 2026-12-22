@@ -1,0 +1,18 @@
+{
+  "name": "silverscapes-agent-framework-demo",
+  "private": true,
+  "type": "module",
+  "description": "Portable multi-agent design-to-price framework demo for SilverScapes Landscaping (synthetic data).",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "demo": "node scripts/run-demo.mjs",
+    "validate": "node scripts/validate-framework.mjs",
+    "gates": "node scripts/gate.mjs --all --write",
+    "harness": "node scripts/adapt-harness.mjs",
+    "portal": "node scripts/build-portal.mjs",
+    "qa": "node scripts/web-qa.mjs",
+    "test": "node --test \"scripts/lib/*.test.mjs\"",
+    "serve": "npx --yes serve site"
+  }
+}
