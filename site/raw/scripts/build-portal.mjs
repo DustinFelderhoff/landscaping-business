@@ -39,7 +39,7 @@ const decisions = rj(`${jobDir}/08-design-decisions.json`); const tiers = ['good
 const tierBlurb = { good: 'Patio, lawn, east and west planting beds, rotor and drip irrigation; removes the heaved back-door pad and the dead tree, and re-hangs one fence panel for access.', better: 'Adds the stepping path, slope planting beds, boulder terrace, and path lighting.', best: 'Adds the pergola, fire pit, tree uplighting, and extra color drifts. The old east pad is still kept; its removal is an optional alternate.' };
 const bySpecs = Object.values(specs); const verdictBy = (id, gate) => verdicts.find((v) => v.agent === id && v.gate === gate);
 const producerOf = (a) => reg.artifacts.find((x) => x.id === a)?.producer;
-const NAV = [{ id: 'home', label: 'Overview', href: 'index.html' }, { id: 'agents', label: 'Agents', href: 'agents/index.html' }, { id: 'demo', label: 'Demo job', href: 'demo/index.html' }, ...(liveExists ? [{ id: 'walkthrough', label: 'Walkthrough', href: 'walkthrough/index.html' }] : []), { id: 'pricing', label: 'Pricing', href: 'pricing/index.html' }, { id: 'artifacts', label: 'Artifacts', href: 'artifacts/index.html' }, { id: 'design', label: 'Design system', href: 'design-system/index.html' }, { id: 'build', label: 'Build & portability', href: 'build/index.html' }, { id: 'eval', label: 'Evaluation', href: 'eval/index.html' }];
+const NAV = [{ id: 'home', label: 'Overview', href: 'index.html' }, { id: 'agents', label: 'Agents', href: 'agents/index.html' }, { id: 'demo', label: 'Demo job', href: 'demo/index.html' }, ...(liveExists ? [{ id: 'walkthrough', label: 'Walkthrough', href: 'walkthrough/index.html' }] : []), { id: 'status', label: 'Status', href: 'status/index.html' }, { id: 'process', label: 'Process map', href: 'process/index.html' }, { id: 'pricing', label: 'Pricing', href: 'pricing/index.html' }, { id: 'artifacts', label: 'Artifacts', href: 'artifacts/index.html' }, { id: 'design', label: 'Design system', href: 'design-system/index.html' }, { id: 'build', label: 'Build & portability', href: 'build/index.html' }, { id: 'eval', label: 'Evaluation', href: 'eval/index.html' }];
 const pages = []; const addPage = (rel, depth, title) => pages.push({ path: rel, depth, title });
 const page = (rel, depth, title, active, desc, body) => { const base = '../'.repeat(rel.split('/').length - 1); addPage(rel, depth, title); W(rel, C.shell({ title, desc, base, active, nav: NAV, body })); };
 const aHref = (base, id) => `${base}artifacts/${id}.html`; const agHref = (base, id) => `${base}agents/${id}.html`;
@@ -59,7 +59,7 @@ W('assets/tokens.css', tokenCss); W('assets/styles.css', rd('portal/src/styles.c
 const published = [];
 const copyRaw = (rel) => { const src = join(root, rel); if (!existsSync(src)) return; const st = statSync(src); if (st.isDirectory()) { for (const e of readdirSync(src).sort()) { if (e === 'owner-inbox') continue; copyRaw(`${rel}/${e}`.replace(/\\/g, '/')); } } else { mkdirSync(dirname(join(out, 'raw', rel)), { recursive: true }); cpSync(src, join(out, 'raw', rel)); published.push(rel); } };
 for (const d of ['agents', 'knowledge', 'framework', jobDir, ...(liveExists ? [liveJobDir] : []), 'logs', 'memory', 'portal/src', 'scripts/lib', 'harness/generic']) copyRaw(d);
-for (const f of ['harness/README.md', 'harness/model-map.example.json', 'scripts/validate-framework.mjs', 'scripts/gate.mjs', 'scripts/run-demo.mjs', 'scripts/adapt-harness.mjs', 'scripts/build-portal.mjs', 'docs/specs/silverscapes-demo.md']) copyRaw(f);
+for (const f of ['harness/README.md', 'harness/model-map.example.json', 'scripts/validate-framework.mjs', 'scripts/gate.mjs', 'scripts/run-demo.mjs', 'scripts/adapt-harness.mjs', 'scripts/build-portal.mjs', 'docs/specs/silverscapes-demo.md', 'docs/BUILD-LOG.md', 'docs/ARCHITECTURE.md']) copyRaw(f);
 const rawHref = (base, rel) => (rel.startsWith('site/') ? base + rel.slice(5) : `${base}raw/${rel}`);
 const rawLink = (base, rel, label) => `<a href="${rawHref(base, rel)}">${esc(label ?? rel)}</a>`;
 
@@ -342,6 +342,56 @@ ${section({ title: 'Output', alt: !gateTable, body: previewHtml + pager })}
 ${section({ title: 'About this walkthrough', alt: true, body: `<p>Live public-data test for <strong>230 S Beverly St, Casper, WY 82601</strong> (parcel ${esc(lpublic.data.parcel?.value?.attributes?.parcelnb ?? '[CONFIRM]')}). No client contact, no photos, no site visit, and no Google Maps or Street View data. <a href="index.html">Back to all outputs</a>.</p>` })}`;
     page(`walkthrough/${o.slug}.html`, 2, `${o.label} · 230 S Beverly St walkthrough`, 'walkthrough', o.desc, body);
   }
+}
+
+// ================= STATUS: what is built and what is not =================
+{
+  const T = evalReport?.totals; const demoStages = runLog.length;
+  const sk = has(`${liveJobDir}/sketch/existing.svg`);
+  const rows = [
+    ['Agent definitions (portable specs, instructions, gates, permissions)', 'built', `${ids.length} agents in ${squads.length} squads; every spec validates (check A-L in <a href="../eval/index.html">Evaluation</a>)`],
+    ['Artifact registry and dependency graph', 'built', `${reg.artifacts.length} artifacts, one producer each, no cycles (<a href="../artifacts/index.html">Artifacts</a>)`],
+    ['Automated gates', 'built', T ? `${T.pass} pass, ${T.fail} fail, ${T.judged} judged (needs a reviewer)` : 'not run'],
+    ['Pricing engine (takeoff, labor, equipment, markup, tax, alternates)', 'built', 'scripts/lib/price-plan.mjs, unit tested. Material prices are online references; labor, markup, tax and production rates are assumptions'],
+    ['Demolition and keep-vs-remove pricing', 'built', 'Everything defaults to retain; required removals in every tier, optional removals priced as alternates'],
+    ['Synthetic demo job (brief to client sheet)', 'built', `${demoStages} stages seeded by scripts, plus an as-is drawing and verification gate (<a href="../demo/index.html">Demo job</a>)`],
+    ['Live public-data fetcher', 'built', 'Census, Wyoming parcels, 3DEP, SSURGO, FEMA, OpenStreetMap, NAIP; Overpass is intermittently unavailable and recorded as an error'],
+    ['Live walkthrough: 230 S Beverly St', 'partly built', 'Public data, site shell, constraints, access, preliminary as-is drawing. Blocked at the as-is gate (no photos, no site visit) (<a href="../walkthrough/index.html">Walkthrough</a>)'],
+    ['Schematic existing sketch and options A/B/C', sk ? 'partly built' : 'not built', 'Schematic plan diagrams only; garage, driveway, door and trees are approximate and unsourced. Reviewer failed them; not priced'],
+    ['Artistic colored-pencil rendering', 'not built', 'Procedural renderer draws flat shapes. Image generation was attempted and failed (API key expired)'],
+    ['Agents running live (model calls)', 'not built', 'The 61 portable agents have never run as agents. Every artifact is script-seeded. Two OpenCode subagents (reviewer, designer) did one review and one critique of the walkthrough'],
+    ['Independent review of the sketches', 'partly built', 'Reviewer verdict: fail. Designer critique saved. Both unverified by the router (grader dispatch failed)'],
+    ['Client photos, site visit, verified as-is plan', 'not built', 'Needs the client and an estimator on site'],
+    ['Real SilverScapes costs, labor rates, markup, tax', 'not built', 'Owner inputs are still [CONFIRM]; none supplied'],
+    ['Sourcing, scheduling and project management for live jobs', 'not built', 'Agents exist only for the Greenline showcase pipeline'],
+    ['Sun, grading, irrigation and lighting design for the real lot', 'not built', 'Needs verified as-is data first'],
+    ['A/B trials of the framework', 'not built', 'Three are planned in the Evaluation page; none has run'],
+  ];
+  const tone = { built: 'ok', 'partly built': 'warn', 'not built': 'bad' };
+  const count = (s) => rows.filter((r) => r[1] === s).length;
+  const body = `${hero({ eyebrow: 'Status', title: 'What is built and what is not', lead: 'An honest inventory. "Built" means a file or script exists and its checks pass; it does not mean an AI agent has run it live.' })}
+${section({ title: 'Summary', body: `${stats([stat('built', count('built')), stat('partly built', count('partly built')), stat('not built', count('not built')), stat('agents run live', 0, 'all artifacts are script-seeded')])}${callout({ tone: 'warn', title: 'Read this first', body: '<p>The framework is real and checked, but the work is done by deterministic scripts standing in for the agents. The sketches are schematic diagrams, not artistic drawings. Prices are references and assumptions, not SilverScapes costs.</p>' })}` })}
+${section({ title: 'Built, partly built, not built', alt: true, body: table({ head: ['Area', 'State', 'Evidence and limits'], rows: rows.map((r) => tr([esc(r[0]), badge(r[1], tone[r[1]]), r[2]])), caption: 'Status by area' }) })}
+${section({ title: 'Where to look', body: `<ul><li><a href="../process/index.html">Process map</a>: every agent with its inputs and outputs.</li><li><a href="../eval/index.html">Evaluation</a>: gate results and limitations.</li><li><a href="../walkthrough/index.html">Walkthrough</a>: the real property and where it stopped.</li><li>${rawLink('../', 'docs/BUILD-LOG.md', 'docs/BUILD-LOG.md')} and ${rawLink('../', 'docs/ARCHITECTURE.md', 'docs/ARCHITECTURE.md')}</li></ul>` , alt: true })}`;
+  page('status/index.html', 1, 'Status', 'status', 'What is built, partly built, and not built in the SilverScapes framework demo.', body);
+}
+
+// ================= PROCESS MAP: every agent, inputs, outputs =================
+{
+  const demoBy = {}; for (const r of runLog) (demoBy[r.agent] ??= []).push(r);
+  const liveBy = {}; for (const r of liveRunLog) (liveBy[r.agent] ??= []).push(r);
+  const verdictOf = (list) => { if (!list) return '<span class="meta">not in this run</span>'; const f = list.filter((x) => x.verdict === 'fail').length, p = list.filter((x) => x.verdict === 'pass').length; return f ? badge(`${f} fail`, 'bad') : p ? badge(`${p} pass`, 'ok') : badge(list[0].verdict, 'neutral'); };
+  const order = [...new Set([...runLog.map((r) => r.agent)])];
+  const stageFlow = runLog.map((r) => ({ label: specs[r.agent]?.name ?? r.agent, sub: r.artifact, href: `../agents/${r.agent}.html`, tone: r.verdict === 'skipped' ? 'warn' : r.verdict === 'pass' ? 'ok' : 'neutral' }));
+  const squadSections = squads.map((s, i) => { const as = ids.filter((id) => specs[id].squad === s.id);
+    const rowsHtml = as.map((id) => { const a = specs[id]; return tr([`<a href="../agents/${id}.html">${esc(a.name)}</a><br><span class="meta">${esc(a.summary)}</span>`, badge(a.model_class, 'model'), chips(a.consumes.map((c) => chip(c, `../artifacts/${c}.html`))), chips(a.produces.map((c) => chip(c, `../artifacts/${c}.html`))), verdictOf(demoBy[id]), verdictOf(liveBy[id])]); });
+    return section({ id: `s-${s.id}`, title: `${s.name} (${as.length} agents)`, alt: i % 2 === 0, lead: esc(s.description), body: table({ head: ['Agent', 'Model class', 'Reads', 'Writes', 'Demo run', 'Live walkthrough run'], rows: rowsHtml, caption: `${s.name}: inputs and outputs` }) }); }).join('');
+  const body = `${hero({ eyebrow: 'Process map', title: 'Every agent, what it reads, what it writes', lead: `${ids.length} agents in ${squads.length} squads. Each reads artifacts and writes artifacts; a stage is done only when its gate passes. The right-hand columns show the real gate verdict from the synthetic demo job and from the live walkthrough. "Not in this run" means that agent did not run for that job (for example knowledge, platform and web agents produce shared files, not job stages).` })}
+${section({ title: 'The demo job in order', body: `<p>Each box is one stage in the synthetic demo run (agent, then the artifact it wrote). Green passed its gates; amber was skipped as out of scope.</p>${flow(stageFlow)}` })}
+${section({ title: 'Squads', alt: true, body: grid(squads.map((s) => card({ title: s.name, href: `#s-${s.id}`, body: `<p>${esc(s.description)}</p>`, meta: `${ids.filter((id) => specs[id].squad === s.id).length} agents` }))) })}
+${squadSections}
+${section({ title: 'How to read this', body: '<p>Click an agent for its procedure, gates, permissions and build recipe in any harness, or click an artifact for its producer, readers and an example. See <a href="../status/index.html">Status</a> for what has and has not actually run.</p>' })}`;
+  page('process/index.html', 1, 'Process map', 'process', 'Every agent in the SilverScapes framework with its inputs, outputs, and real gate verdicts.', body);
 }
 
 // ---------------- data + ia ----------------

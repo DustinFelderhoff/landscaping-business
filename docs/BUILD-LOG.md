@@ -143,3 +143,20 @@ No claims without a file behind them.
 - These are schematic concepts, not verified as-is: garage, driveway, door/step, and tree positions are approximate; trees are ungraded (`[CONFIRM: species, trunk, grade, ownership]`); back door location unknown.
 - No quantities or prices were computed; the walkthrough remains blocked at `02f-existing-verified` until owner/estimator photos and field measurements arrive.
 - Reference screenshots are not stored in the repo; sketches contain original geometry only.
+
+---
+
+## 2026-12-23 — Review of the sketches, Status and Process map pages, handoff
+
+**Why:** The owner said the sketches looked like sprinkler drawings, not the advertised artistic pencil sketches, and asked whether the agents were used. Honest answer: no agents ran; every artifact is script-seeded.
+
+**Done**
+
+- Dispatched two OpenCode subagents: `reviewer` (verdict **fail**, `work/jobs/live-230-s-beverly-st/sketch.review.md`) and `designer` (critique; its write was denied, so the orchestrator saved `sketch/design-notes.md`). The router marked both `UNVERIFIABLE` (grader dispatch failed). Findings are listed in `docs/HANDOFF.md` section 5.
+- Image-generation of artistic renderings failed on all four jobs: API key expired. Nothing was generated.
+- Portal: new `status/index.html` (17 areas as built / partly built / not built) and `process/index.html` (44-stage pipeline strip, one table per squad with every agent's reads and writes and real gate verdicts from the demo and live runs); both linked in the nav; `docs/BUILD-LOG.md` and `docs/ARCHITECTURE.md` published under `site/raw/docs/`.
+- Archived the agent and knowledge generators into `docs/generators-archive/` (they only existed in a temp folder). Added `docs/HANDOFF.md` for restarting the conversation.
+
+**Evidence:** `node scripts/build-all.mjs` exit 0; web-qa 200 pages, 0 broken links, 0 issues; `verify-project.ps1` PASS.
+
+**Open:** renderer is still schematic; findings 1-7 in `docs/HANDOFF.md` are unaddressed; agents have never run live; image key must be renewed.

@@ -6,7 +6,7 @@
   "counts": {
     "agents": 61,
     "artifacts": 100,
-    "pages": 198
+    "pages": 200
   },
   "agents": [
     {
@@ -1420,6 +1420,7 @@
     "work/jobs/live-230-s-beverly-st/WALKTHROUGH.md",
     "work/jobs/live-230-s-beverly-st/logs/run-log.jsonl",
     "work/jobs/live-230-s-beverly-st/sketch/OPTIONS.md",
+    "work/jobs/live-230-s-beverly-st/sketch/design-notes.md",
     "work/jobs/live-230-s-beverly-st/sketch/existing.json",
     "work/jobs/live-230-s-beverly-st/sketch/existing.svg",
     "work/jobs/live-230-s-beverly-st/sketch/option-a.json",
@@ -1429,6 +1430,7 @@
     "work/jobs/live-230-s-beverly-st/sketch/option-c.json",
     "work/jobs/live-230-s-beverly-st/sketch/option-c.svg",
     "work/jobs/live-230-s-beverly-st/sketch/sketch.json",
+    "work/jobs/live-230-s-beverly-st/sketch.review.md",
     "logs/README.md",
     "logs/deploy-report.json",
     "logs/errors.jsonl",
@@ -1461,6 +1463,8 @@
     "scripts/run-demo.mjs",
     "scripts/adapt-harness.mjs",
     "scripts/build-portal.mjs",
-    "docs/specs/silverscapes-demo.md"
+    "docs/specs/silverscapes-demo.md",
+    "docs/BUILD-LOG.md",
+    "docs/ARCHITECTURE.md"
   ]
 }

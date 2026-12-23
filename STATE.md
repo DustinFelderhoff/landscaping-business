@@ -27,6 +27,7 @@ decisions:
   - "2026-12-22 owner: pick a residential suburban house near the company address for a live public-data walkthrough and publish an HTML page for each output"
   - "2026-12-22 builder: live walkthrough property = 230 S Beverly St, Casper WY 82601 (residential, ~0.8 mi SE of 308 N McKinley; parcel 33791011500500; 157.4 x 50 ft, 7,870 sq ft; OSM house 1,175.6 sq ft); 6/11 stages gate-pass, blocked at existing-verified; no owner personal fields, no Google data"
   - "2026-12-22 owner: move forward as a test; provide a pencil sketch of the existing and some options (reference views not stored in the repo)"
+  - "2026-12-23 owner: wanted status and process-map pages and md files to restart; built site/status, site/process, docs/HANDOFF.md (read it first); reviewer failed the sketches; image key expired; agents have not run live"
   - "2026-12-22 builder: schematic sketches built (existing + Option A/B/C) with garage, driveway, step, door, and T1-T4 tree positions labeled approximate; lot = tax-map parcel, house = OSM footprint; concepts not priced; as-is gate remains blocked"
 ---
 

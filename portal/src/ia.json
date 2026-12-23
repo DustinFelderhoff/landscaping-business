@@ -998,6 +998,16 @@
       "path": "walkthrough/walkthrough.html",
       "title": "Walkthrough summary · 230 S Beverly St walkthrough",
       "depth": 2
+    },
+    {
+      "path": "status/index.html",
+      "title": "Status",
+      "depth": 1
+    },
+    {
+      "path": "process/index.html",
+      "title": "Process map",
+      "depth": 1
     }
   ]
 }
