@@ -43,6 +43,7 @@ Designs zones, heads, valves, and routes. Lawn on rotors, beds on drip, trees on
 | `materials` | `knowledge/materials.csv` | Catalog of installable materials with units, labor assembly, waste class. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
 | `constraints` | `work/jobs/<job>/03-constraints.json` | Setbacks, utilities, permits, HOA, access. Unknowns flagged [CONFIRM]. |
+| `existing-plan` | `work/jobs/<job>/02d-existing-plan.json` | The as-is plan: site, house, and every existing object with provenance and tolerance. |
 
 ## Produces
 
@@ -95,7 +96,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "irrigation-designer" in your harness; use agents/irrigation-designer/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/02-site.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json.
+3. Grant read access to: work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/02-site.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json, work/jobs/<job>/02d-existing-plan.json.
 4. Grant write access only to: work/jobs/<job>/07-irrigation.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs irrigation-designer --job demo-casper-001`; the stage is done only if the gate passes.

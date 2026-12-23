@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "produced_by": "access-context-analyst",
+  "artifact": "access-context",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data"
+  ],
+  "flags": [
+    "[CONFIRM: east side-yard width]"
+  ],
+  "access": {
+    "routes": [
+      {
+        "name": "south alley gate",
+        "kind": "gate",
+        "narrowest_ft": 3,
+        "measured": true
+      },
+      {
+        "name": "east side yard",
+        "kind": "side yard",
+        "narrowest_ft": "[CONFIRM]",
+        "measured": false
+      }
+    ],
+    "machine_access": {
+      "verdict": "temporary fence-panel removal (one 8 ft panel at the south fence)",
+      "alternative": "hand-carry through the 3 ft gate: slower and costs more labor",
+      "priced_as": "ASM-FENCE-PANEL x 1 (ex-fence-panel)"
+    },
+    "staging": "alley outside the south fence; dump-trailer delivery",
+    "overhead": "[CONFIRM: service lines near the NE corner]"
+  },
+  "context": {
+    "north": {
+      "type": "house",
+      "note": "back door opens to the planned patio"
+    },
+    "south": {
+      "type": "alley",
+      "width_ft": 14,
+      "exposure": "public alley, open view south (Casper Mountain) [CONFIRM]",
+      "fence": "6 ft privacy (synthetic)"
+    },
+    "east": {
+      "type": "neighbor",
+      "fence": "4 ft chain link",
+      "privacy": "low: open to the neighbor yard"
+    },
+    "west": {
+      "type": "neighbor",
+      "fence": "6 ft wood privacy",
+      "privacy": "high"
+    }
+  },
+  "design_implications": [
+    "Keep the south view open at the slope; screen the east side with planting.",
+    "Material staging in the alley saves hand-carrying but requires the panel removal line.",
+    "Alley frontage means the south fence is the security and privacy line."
+  ]
+}

@@ -11,7 +11,9 @@
     "markup",
     "contingency",
     "tax",
-    "capabilities"
+    "capabilities",
+    "appetite",
+    "removal-candidates"
   ],
   "flags": [],
   "basis": "REFERENCE ESTIMATE for a SYNTHETIC job. Material prices are online reference prices, not SilverScapes costs. Labor, equipment, markup, contingency and tax are labeled assumptions awaiting owner input.",
@@ -21,28 +23,47 @@
       "tier": "good",
       "risk_class": "medium",
       "labor_rate_usd_hr": 27.23,
-      "phases": 3,
+      "phases": 4,
       "lines": [
         {
           "line_id": "L002",
           "kind": "fee",
-          "item_id": "FEE-TIPPING",
-          "qty": 15.053,
+          "item_id": "FEE-CONC-TIPPING",
+          "qty": 2.222,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
-            "hs-patio"
+            "ex-slab-1"
           ],
-          "name": "Tipping fee (spoils)",
-          "unit_cost": 12,
-          "amount": 180.64,
+          "name": "Tipping fee (broken concrete)",
+          "unit_cost": 25,
+          "amount": 55.55,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
           "line_id": "L004",
+          "kind": "fee",
+          "item_id": "FEE-TIPPING",
+          "qty": 18.053,
+          "unit": "cuyd",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2",
+            "hs-patio"
+          ],
+          "name": "Tipping fee (spoils)",
+          "unit_cost": 12,
+          "amount": 216.64,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L006",
           "kind": "labor",
           "item_id": "ASM-BASE-PREP",
           "qty": 11.87,
@@ -64,7 +85,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L007",
+          "line_id": "L009",
+          "kind": "labor",
+          "item_id": "ASM-CONC-DEMO",
+          "qty": 120,
+          "unit": "sqft",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-slab-1"
+          ],
+          "name": "ASM-CONC-DEMO",
+          "hours": 6,
+          "rate": 27.23,
+          "amount": 163.38,
+          "equipment": "EQP-SKID",
+          "equipment_hours": 2.4,
+          "equipment_amount": 228,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L011",
           "kind": "labor",
           "item_id": "ASM-EDGE-SET",
           "qty": 121.337,
@@ -88,7 +131,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L009",
+          "line_id": "L013",
           "kind": "labor",
           "item_id": "ASM-EXCAVATE",
           "qty": 557.375,
@@ -110,7 +153,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L013",
+          "line_id": "L015",
+          "kind": "labor",
+          "item_id": "ASM-FENCE-PANEL",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-fence-panel"
+          ],
+          "name": "ASM-FENCE-PANEL",
+          "hours": 0.75,
+          "rate": 27.23,
+          "amount": 20.42,
+          "equipment": null,
+          "equipment_hours": 0,
+          "equipment_amount": 0,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L018",
           "kind": "labor",
           "item_id": "ASM-FLG-SET",
           "qty": 557.375,
@@ -132,32 +197,34 @@
           "status": "assumed"
         },
         {
-          "line_id": "L015",
+          "line_id": "L021",
           "kind": "labor",
           "item_id": "ASM-HAULOFF",
-          "qty": 15.053,
+          "qty": 20.275,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
+            "ex-slab-1",
+            "ex-tree-2",
             "hs-patio"
           ],
           "name": "ASM-HAULOFF",
-          "hours": 5.269,
+          "hours": 7.096,
           "rate": 27.23,
-          "amount": 143.47,
+          "amount": 193.22,
           "equipment": "EQP-DUMP",
-          "equipment_hours": 3.011,
-          "equipment_amount": 135.5,
+          "equipment_hours": 4.055,
+          "equipment_amount": 182.48,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
-          "line_id": "L017",
+          "line_id": "L023",
           "kind": "labor",
           "item_id": "ASM-IRR-DRIP",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -166,9 +233,9 @@
             "ir-drip-B"
           ],
           "name": "ASM-IRR-DRIP",
-          "hours": 5.037,
+          "hours": 4.929,
           "rate": 27.23,
-          "amount": 137.16,
+          "amount": 134.22,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -177,7 +244,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L018",
+          "line_id": "L024",
           "kind": "labor",
           "item_id": "ASM-IRR-HEAD",
           "qty": 5,
@@ -203,7 +270,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L020",
+          "line_id": "L026",
           "kind": "labor",
           "item_id": "ASM-IRR-PIPE",
           "qty": 184.129,
@@ -231,7 +298,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L022",
+          "line_id": "L028",
           "kind": "labor",
           "item_id": "ASM-IRR-VALVE",
           "qty": 4,
@@ -256,10 +323,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L029",
+          "line_id": "L036",
           "kind": "labor",
           "item_id": "ASM-MULCH",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -268,9 +335,9 @@
             "bed-B"
           ],
           "name": "ASM-MULCH",
-          "hours": 6.996,
+          "hours": 6.845,
           "rate": 27.23,
-          "amount": 190.5,
+          "amount": 186.39,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -279,7 +346,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L032",
+          "line_id": "L039",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 43,
@@ -343,7 +410,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L034",
+          "line_id": "L041",
           "kind": "labor",
           "item_id": "ASM-PLANT-5GAL",
           "qty": 11,
@@ -375,7 +442,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L036",
+          "line_id": "L043",
           "kind": "labor",
           "item_id": "ASM-PLANT-TREE",
           "qty": 2,
@@ -398,7 +465,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L039",
+          "line_id": "L046",
           "kind": "labor",
           "item_id": "ASM-SOD-LAY",
           "qty": 492.25,
@@ -420,10 +487,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L041",
+          "line_id": "L049",
           "kind": "labor",
           "item_id": "ASM-SOIL-AMEND",
-          "qty": 9.74,
+          "qty": 9.629,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -433,9 +500,9 @@
             "bed-B"
           ],
           "name": "ASM-SOIL-AMEND",
-          "hours": 7.792,
+          "hours": 7.703,
           "rate": 27.23,
-          "amount": 212.18,
+          "amount": 209.75,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -444,7 +511,51 @@
           "status": "assumed"
         },
         {
-          "line_id": "L043",
+          "line_id": "L050",
+          "kind": "labor",
+          "item_id": "ASM-STUMP",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-STUMP",
+          "hours": 1.5,
+          "rate": 27.23,
+          "amount": 40.85,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 0.5,
+          "equipment_amount": 22.5,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L051",
+          "kind": "labor",
+          "item_id": "ASM-TREE-REMOVE-S",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-TREE-REMOVE-S",
+          "hours": 3,
+          "rate": 27.23,
+          "amount": 81.69,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 1,
+          "equipment_amount": 45,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L053",
           "kind": "material",
           "item_id": "MAT-BASE-001",
           "qty": 9.634,
@@ -464,10 +575,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L046",
+          "line_id": "L057",
           "kind": "material",
           "item_id": "MAT-CMP-001",
-          "qty": 2.591,
+          "qty": 2.535,
           "unit": "ton",
           "tier": "good",
           "group": "softscape",
@@ -477,15 +588,15 @@
           ],
           "name": "Compost",
           "waste_pct": 5,
-          "gross_qty": 2.72,
+          "gross_qty": 2.66,
           "unit_cost": 16,
-          "amount": 43.52,
+          "amount": 42.56,
           "basis": "estimator-range",
           "confidence": "low",
           "status": "proposed"
         },
         {
-          "line_id": "L049",
+          "line_id": "L060",
           "kind": "material",
           "item_id": "MAT-EDG-001",
           "qty": 121.337,
@@ -507,7 +618,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L051",
+          "line_id": "L062",
           "kind": "material",
           "item_id": "MAT-FAB-001",
           "qty": 557.375,
@@ -527,7 +638,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L054",
+          "line_id": "L065",
           "kind": "material",
           "item_id": "MAT-FLG-001",
           "qty": 8.575,
@@ -547,7 +658,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L055",
+          "line_id": "L066",
           "kind": "material",
           "item_id": "MAT-IRR-001",
           "qty": 5,
@@ -571,7 +682,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L057",
+          "line_id": "L068",
           "kind": "material",
           "item_id": "MAT-IRR-002",
           "qty": 184.129,
@@ -597,10 +708,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L059",
+          "line_id": "L070",
           "kind": "material",
           "item_id": "MAT-IRR-003",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -610,15 +721,15 @@
           ],
           "name": "Poly drip distribution tubing, 1/2 in, 500 ft",
           "waste_pct": 5,
-          "gross_qty": 440.73,
+          "gross_qty": 431.28,
           "unit_cost": 0.118,
-          "amount": 52.01,
+          "amount": 50.89,
           "basis": "retail-shelf",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L061",
+          "line_id": "L072",
           "kind": "material",
           "item_id": "MAT-IRR-004",
           "qty": 2,
@@ -639,7 +750,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L062",
+          "line_id": "L073",
           "kind": "material",
           "item_id": "MAT-IRR-005",
           "qty": 1,
@@ -659,7 +770,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L065",
+          "line_id": "L076",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 56,
@@ -734,7 +845,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L066",
+          "line_id": "L077",
           "kind": "material",
           "item_id": "MAT-IRR-007",
           "qty": 1,
@@ -754,7 +865,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L068",
+          "line_id": "L079",
           "kind": "material",
           "item_id": "MAT-IRR-008",
           "qty": 2,
@@ -775,10 +886,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L077",
+          "line_id": "L089",
           "kind": "material",
           "item_id": "MAT-MLC-001",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -788,15 +899,15 @@
           ],
           "name": "Bark mulch, dark brown fines",
           "waste_pct": 5,
-          "gross_qty": 8.16,
+          "gross_qty": 7.99,
           "unit_cost": 35,
-          "amount": 285.6,
+          "amount": 279.65,
           "basis": "estimator-range",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L082",
+          "line_id": "L094",
           "kind": "material",
           "item_id": "MAT-SND-001",
           "qty": 2.236,
@@ -816,7 +927,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L083",
+          "line_id": "L095",
           "kind": "material",
           "item_id": "MAT-SOD-001",
           "qty": 492.25,
@@ -836,7 +947,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L084",
+          "line_id": "L096",
           "kind": "material",
           "item_id": "MAT-SOL-001",
           "qty": 4.558,
@@ -856,7 +967,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L087",
+          "line_id": "L099",
           "kind": "material",
           "item_id": "PLT-GRS-002",
           "qty": 3,
@@ -878,7 +989,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L090",
+          "line_id": "L102",
           "kind": "material",
           "item_id": "PLT-PER-001",
           "qty": 5,
@@ -902,7 +1013,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L091",
+          "line_id": "L103",
           "kind": "material",
           "item_id": "PLT-PER-002",
           "qty": 5,
@@ -926,7 +1037,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L093",
+          "line_id": "L105",
           "kind": "material",
           "item_id": "PLT-PER-003",
           "qty": 5,
@@ -950,7 +1061,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L095",
+          "line_id": "L107",
           "kind": "material",
           "item_id": "PLT-PER-005",
           "qty": 10,
@@ -979,7 +1090,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L097",
+          "line_id": "L109",
           "kind": "material",
           "item_id": "PLT-PER-006",
           "qty": 5,
@@ -1003,7 +1114,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L101",
+          "line_id": "L113",
           "kind": "material",
           "item_id": "PLT-PER-009",
           "qty": 5,
@@ -1027,7 +1138,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L102",
+          "line_id": "L114",
           "kind": "material",
           "item_id": "PLT-PER-010",
           "qty": 5,
@@ -1051,7 +1162,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L103",
+          "line_id": "L115",
           "kind": "material",
           "item_id": "PLT-SHR-001",
           "qty": 3,
@@ -1073,7 +1184,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L104",
+          "line_id": "L116",
           "kind": "material",
           "item_id": "PLT-SHR-002",
           "qty": 2,
@@ -1094,7 +1205,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L107",
+          "line_id": "L119",
           "kind": "material",
           "item_id": "PLT-SHR-004",
           "qty": 1,
@@ -1114,7 +1225,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L109",
+          "line_id": "L121",
           "kind": "material",
           "item_id": "PLT-SHR-005",
           "qty": 1,
@@ -1134,7 +1245,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L110",
+          "line_id": "L122",
           "kind": "material",
           "item_id": "PLT-SHR-006",
           "qty": 2,
@@ -1155,7 +1266,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L111",
+          "line_id": "L123",
           "kind": "material",
           "item_id": "PLT-SHR-007",
           "qty": 2,
@@ -1176,7 +1287,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L112",
+          "line_id": "L124",
           "kind": "material",
           "item_id": "PLT-TRE-001",
           "qty": 1,
@@ -1196,7 +1307,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L113",
+          "line_id": "L125",
           "kind": "material",
           "item_id": "PLT-TRE-002",
           "qty": 1,
@@ -1217,23 +1328,23 @@
         }
       ],
       "totals": {
-        "materials": 9324.37,
-        "labor": 7691.3,
-        "equipment": 442.36,
-        "fees": 180.64,
-        "mobilization": 755,
-        "markup_materials": 1398.66,
-        "markup_labor": 2691.96,
-        "markup_equipment": 66.35,
-        "subtotal_after_markup": 22550.64,
+        "materials": 9316.34,
+        "labor": 8037.91,
+        "equipment": 784.84,
+        "fees": 272.19,
+        "mobilization": 840,
+        "markup_materials": 1397.45,
+        "markup_labor": 2813.27,
+        "markup_equipment": 117.73,
+        "subtotal_after_markup": 23579.73,
         "contingency_pct": 8,
-        "contingency": 1804.05,
+        "contingency": 1886.38,
         "tax_rate_pct": 5,
-        "tax_base": 10723.03,
-        "tax": 536.15,
-        "total": 24890.84,
-        "labor_hours": 282.46,
-        "equipment_hours": 8.27
+        "tax_base": 10713.79,
+        "tax": 535.69,
+        "total": 26001.8,
+        "labor_hours": 295.19,
+        "equipment_hours": 13.21
       },
       "flags": [],
       "unpriced": []
@@ -1242,10 +1353,28 @@
       "tier": "better",
       "risk_class": "medium",
       "labor_rate_usd_hr": 27.23,
-      "phases": 4,
+      "phases": 5,
       "lines": [
         {
-          "line_id": "L001",
+          "line_id": "L002",
+          "kind": "fee",
+          "item_id": "FEE-CONC-TIPPING",
+          "qty": 2.222,
+          "unit": "cuyd",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-slab-1"
+          ],
+          "name": "Tipping fee (broken concrete)",
+          "unit_cost": 25,
+          "amount": 55.55,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L003",
           "kind": "fee",
           "item_id": "FEE-TIPPING",
           "qty": 5.031,
@@ -1264,25 +1393,26 @@
           "status": "assumed"
         },
         {
-          "line_id": "L002",
+          "line_id": "L004",
           "kind": "fee",
           "item_id": "FEE-TIPPING",
-          "qty": 15.053,
+          "qty": 18.053,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
+            "ex-tree-2",
             "hs-patio"
           ],
           "name": "Tipping fee (spoils)",
           "unit_cost": 12,
-          "amount": 180.64,
+          "amount": 216.64,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
-          "line_id": "L003",
+          "line_id": "L005",
           "kind": "labor",
           "item_id": "ASM-BASE-PREP",
           "qty": 3.352,
@@ -1305,7 +1435,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L004",
+          "line_id": "L006",
           "kind": "labor",
           "item_id": "ASM-BASE-PREP",
           "qty": 11.87,
@@ -1327,7 +1457,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L005",
+          "line_id": "L007",
           "kind": "labor",
           "item_id": "ASM-BLD-SET",
           "qty": 3.56,
@@ -1357,7 +1487,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L006",
+          "line_id": "L009",
+          "kind": "labor",
+          "item_id": "ASM-CONC-DEMO",
+          "qty": 120,
+          "unit": "sqft",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-slab-1"
+          ],
+          "name": "ASM-CONC-DEMO",
+          "hours": 6,
+          "rate": 27.23,
+          "amount": 163.38,
+          "equipment": "EQP-SKID",
+          "equipment_hours": 2.4,
+          "equipment_amount": 228,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L010",
           "kind": "labor",
           "item_id": "ASM-EDGE-SET",
           "qty": 30.231,
@@ -1379,7 +1531,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L007",
+          "line_id": "L011",
           "kind": "labor",
           "item_id": "ASM-EDGE-SET",
           "qty": 121.337,
@@ -1403,7 +1555,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L008",
+          "line_id": "L012",
           "kind": "labor",
           "item_id": "ASM-EXCAVATE",
           "qty": 159.23,
@@ -1426,7 +1578,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L009",
+          "line_id": "L013",
           "kind": "labor",
           "item_id": "ASM-EXCAVATE",
           "qty": 557.375,
@@ -1448,7 +1600,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L010",
+          "line_id": "L014",
           "kind": "labor",
           "item_id": "ASM-FABRIC",
           "qty": 217.25,
@@ -1470,7 +1622,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L012",
+          "line_id": "L015",
+          "kind": "labor",
+          "item_id": "ASM-FENCE-PANEL",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-fence-panel"
+          ],
+          "name": "ASM-FENCE-PANEL",
+          "hours": 0.75,
+          "rate": 27.23,
+          "amount": 20.42,
+          "equipment": null,
+          "equipment_hours": 0,
+          "equipment_amount": 0,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L017",
           "kind": "labor",
           "item_id": "ASM-FLG-SET",
           "qty": 60.677,
@@ -1492,7 +1666,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L013",
+          "line_id": "L018",
           "kind": "labor",
           "item_id": "ASM-FLG-SET",
           "qty": 557.375,
@@ -1514,7 +1688,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L014",
+          "line_id": "L020",
           "kind": "labor",
           "item_id": "ASM-HAULOFF",
           "qty": 5.031,
@@ -1537,29 +1711,31 @@
           "status": "assumed"
         },
         {
-          "line_id": "L015",
+          "line_id": "L021",
           "kind": "labor",
           "item_id": "ASM-HAULOFF",
-          "qty": 15.053,
+          "qty": 20.275,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
+            "ex-slab-1",
+            "ex-tree-2",
             "hs-patio"
           ],
           "name": "ASM-HAULOFF",
-          "hours": 5.269,
+          "hours": 7.096,
           "rate": 27.23,
-          "amount": 143.47,
+          "amount": 193.22,
           "equipment": "EQP-DUMP",
-          "equipment_hours": 3.011,
-          "equipment_amount": 135.5,
+          "equipment_hours": 4.055,
+          "equipment_amount": 182.48,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
-          "line_id": "L016",
+          "line_id": "L022",
           "kind": "labor",
           "item_id": "ASM-IRR-DRIP",
           "qty": 211.458,
@@ -1582,10 +1758,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L017",
+          "line_id": "L023",
           "kind": "labor",
           "item_id": "ASM-IRR-DRIP",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -1594,9 +1770,9 @@
             "ir-drip-B"
           ],
           "name": "ASM-IRR-DRIP",
-          "hours": 5.037,
+          "hours": 4.929,
           "rate": 27.23,
-          "amount": 137.16,
+          "amount": 134.22,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -1605,7 +1781,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L018",
+          "line_id": "L024",
           "kind": "labor",
           "item_id": "ASM-IRR-HEAD",
           "qty": 5,
@@ -1631,7 +1807,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L019",
+          "line_id": "L025",
           "kind": "labor",
           "item_id": "ASM-IRR-PIPE",
           "qty": 69.384,
@@ -1653,7 +1829,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L020",
+          "line_id": "L026",
           "kind": "labor",
           "item_id": "ASM-IRR-PIPE",
           "qty": 184.129,
@@ -1681,7 +1857,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L021",
+          "line_id": "L027",
           "kind": "labor",
           "item_id": "ASM-IRR-VALVE",
           "qty": 1,
@@ -1703,7 +1879,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L022",
+          "line_id": "L028",
           "kind": "labor",
           "item_id": "ASM-IRR-VALVE",
           "qty": 4,
@@ -1728,7 +1904,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L024",
+          "line_id": "L030",
           "kind": "labor",
           "item_id": "ASM-LGT-CABLE",
           "qty": 59.177,
@@ -1750,7 +1926,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L026",
+          "line_id": "L032",
           "kind": "labor",
           "item_id": "ASM-LGT-FIX",
           "qty": 6,
@@ -1777,7 +1953,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L027",
+          "line_id": "L033",
           "kind": "labor",
           "item_id": "ASM-LGT-XFMR",
           "qty": 1,
@@ -1799,7 +1975,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L028",
+          "line_id": "L035",
           "kind": "labor",
           "item_id": "ASM-MULCH",
           "qty": 1.904,
@@ -1821,10 +1997,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L029",
+          "line_id": "L036",
           "kind": "labor",
           "item_id": "ASM-MULCH",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -1833,9 +2009,9 @@
             "bed-B"
           ],
           "name": "ASM-MULCH",
-          "hours": 6.996,
+          "hours": 6.845,
           "rate": 27.23,
-          "amount": 190.5,
+          "amount": 186.39,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -1844,7 +2020,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L031",
+          "line_id": "L038",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 29,
@@ -1894,7 +2070,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L032",
+          "line_id": "L039",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 43,
@@ -1958,7 +2134,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L033",
+          "line_id": "L040",
           "kind": "labor",
           "item_id": "ASM-PLANT-5GAL",
           "qty": 7,
@@ -1986,7 +2162,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L034",
+          "line_id": "L041",
           "kind": "labor",
           "item_id": "ASM-PLANT-5GAL",
           "qty": 11,
@@ -2018,7 +2194,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L035",
+          "line_id": "L042",
           "kind": "labor",
           "item_id": "ASM-PLANT-TREE",
           "qty": 1,
@@ -2040,7 +2216,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L036",
+          "line_id": "L043",
           "kind": "labor",
           "item_id": "ASM-PLANT-TREE",
           "qty": 2,
@@ -2063,7 +2239,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L038",
+          "line_id": "L045",
           "kind": "labor",
           "item_id": "ASM-ROCK-SPREAD",
           "qty": 1.81,
@@ -2085,7 +2261,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L039",
+          "line_id": "L046",
           "kind": "labor",
           "item_id": "ASM-SOD-LAY",
           "qty": 492.25,
@@ -2107,7 +2283,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L040",
+          "line_id": "L048",
           "kind": "labor",
           "item_id": "ASM-SOIL-AMEND",
           "qty": 1.27,
@@ -2129,10 +2305,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L041",
+          "line_id": "L049",
           "kind": "labor",
           "item_id": "ASM-SOIL-AMEND",
-          "qty": 9.74,
+          "qty": 9.629,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -2142,9 +2318,9 @@
             "bed-B"
           ],
           "name": "ASM-SOIL-AMEND",
-          "hours": 7.792,
+          "hours": 7.703,
           "rate": 27.23,
-          "amount": 212.18,
+          "amount": 209.75,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -2153,7 +2329,51 @@
           "status": "assumed"
         },
         {
-          "line_id": "L042",
+          "line_id": "L050",
+          "kind": "labor",
+          "item_id": "ASM-STUMP",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-STUMP",
+          "hours": 1.5,
+          "rate": 27.23,
+          "amount": 40.85,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 0.5,
+          "equipment_amount": 22.5,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L051",
+          "kind": "labor",
+          "item_id": "ASM-TREE-REMOVE-S",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-TREE-REMOVE-S",
+          "hours": 3,
+          "rate": 27.23,
+          "amount": 81.69,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 1,
+          "equipment_amount": 45,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L052",
           "kind": "material",
           "item_id": "MAT-BASE-001",
           "qty": 3.005,
@@ -2174,7 +2394,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L043",
+          "line_id": "L053",
           "kind": "material",
           "item_id": "MAT-BASE-001",
           "qty": 9.634,
@@ -2194,7 +2414,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L044",
+          "line_id": "L054",
           "kind": "material",
           "item_id": "MAT-BLD-001",
           "qty": 3.56,
@@ -2222,7 +2442,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L045",
+          "line_id": "L056",
           "kind": "material",
           "item_id": "MAT-CMP-001",
           "qty": 0.635,
@@ -2242,10 +2462,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L046",
+          "line_id": "L057",
           "kind": "material",
           "item_id": "MAT-CMP-001",
-          "qty": 2.591,
+          "qty": 2.535,
           "unit": "ton",
           "tier": "good",
           "group": "softscape",
@@ -2255,15 +2475,15 @@
           ],
           "name": "Compost",
           "waste_pct": 5,
-          "gross_qty": 2.72,
+          "gross_qty": 2.66,
           "unit_cost": 16,
-          "amount": 43.52,
+          "amount": 42.56,
           "basis": "estimator-range",
           "confidence": "low",
           "status": "proposed"
         },
         {
-          "line_id": "L048",
+          "line_id": "L059",
           "kind": "material",
           "item_id": "MAT-EDG-001",
           "qty": 30.231,
@@ -2283,7 +2503,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L049",
+          "line_id": "L060",
           "kind": "material",
           "item_id": "MAT-EDG-001",
           "qty": 121.337,
@@ -2305,7 +2525,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L050",
+          "line_id": "L061",
           "kind": "material",
           "item_id": "MAT-FAB-001",
           "qty": 376.48,
@@ -2327,7 +2547,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L051",
+          "line_id": "L062",
           "kind": "material",
           "item_id": "MAT-FAB-001",
           "qty": 557.375,
@@ -2347,7 +2567,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L053",
+          "line_id": "L064",
           "kind": "material",
           "item_id": "MAT-FLG-001",
           "qty": 0.933,
@@ -2367,7 +2587,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L054",
+          "line_id": "L065",
           "kind": "material",
           "item_id": "MAT-FLG-001",
           "qty": 8.575,
@@ -2387,7 +2607,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L055",
+          "line_id": "L066",
           "kind": "material",
           "item_id": "MAT-IRR-001",
           "qty": 5,
@@ -2411,7 +2631,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L056",
+          "line_id": "L067",
           "kind": "material",
           "item_id": "MAT-IRR-002",
           "qty": 69.384,
@@ -2431,7 +2651,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L057",
+          "line_id": "L068",
           "kind": "material",
           "item_id": "MAT-IRR-002",
           "qty": 184.129,
@@ -2457,7 +2677,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L058",
+          "line_id": "L069",
           "kind": "material",
           "item_id": "MAT-IRR-003",
           "qty": 211.458,
@@ -2478,10 +2698,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L059",
+          "line_id": "L070",
           "kind": "material",
           "item_id": "MAT-IRR-003",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -2491,15 +2711,15 @@
           ],
           "name": "Poly drip distribution tubing, 1/2 in, 500 ft",
           "waste_pct": 5,
-          "gross_qty": 440.73,
+          "gross_qty": 431.28,
           "unit_cost": 0.118,
-          "amount": 52.01,
+          "amount": 50.89,
           "basis": "retail-shelf",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L060",
+          "line_id": "L071",
           "kind": "material",
           "item_id": "MAT-IRR-004",
           "qty": 1,
@@ -2519,7 +2739,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L061",
+          "line_id": "L072",
           "kind": "material",
           "item_id": "MAT-IRR-004",
           "qty": 2,
@@ -2540,7 +2760,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L062",
+          "line_id": "L073",
           "kind": "material",
           "item_id": "MAT-IRR-005",
           "qty": 1,
@@ -2560,7 +2780,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L064",
+          "line_id": "L075",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 37,
@@ -2616,7 +2836,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L065",
+          "line_id": "L076",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 56,
@@ -2691,7 +2911,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L066",
+          "line_id": "L077",
           "kind": "material",
           "item_id": "MAT-IRR-007",
           "qty": 1,
@@ -2711,7 +2931,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L067",
+          "line_id": "L078",
           "kind": "material",
           "item_id": "MAT-IRR-008",
           "qty": 1,
@@ -2731,7 +2951,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L068",
+          "line_id": "L079",
           "kind": "material",
           "item_id": "MAT-IRR-008",
           "qty": 2,
@@ -2752,7 +2972,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L069",
+          "line_id": "L080",
           "kind": "material",
           "item_id": "MAT-LGT-001",
           "qty": 6,
@@ -2777,7 +2997,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L071",
+          "line_id": "L082",
           "kind": "material",
           "item_id": "MAT-LGT-003",
           "qty": 1,
@@ -2797,7 +3017,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L073",
+          "line_id": "L084",
           "kind": "material",
           "item_id": "MAT-LGT-004",
           "qty": 59.177,
@@ -2817,7 +3037,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L075",
+          "line_id": "L086",
           "kind": "material",
           "item_id": "MAT-LGT-005",
           "qty": 12,
@@ -2842,7 +3062,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L076",
+          "line_id": "L088",
           "kind": "material",
           "item_id": "MAT-MLC-001",
           "qty": 1.904,
@@ -2862,10 +3082,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L077",
+          "line_id": "L089",
           "kind": "material",
           "item_id": "MAT-MLC-001",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -2875,15 +3095,15 @@
           ],
           "name": "Bark mulch, dark brown fines",
           "waste_pct": 5,
-          "gross_qty": 8.16,
+          "gross_qty": 7.99,
           "unit_cost": 35,
-          "amount": 285.6,
+          "amount": 279.65,
           "basis": "estimator-range",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L079",
+          "line_id": "L091",
           "kind": "material",
           "item_id": "MAT-RCK-001",
           "qty": 1.81,
@@ -2903,7 +3123,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L081",
+          "line_id": "L093",
           "kind": "material",
           "item_id": "MAT-SND-001",
           "qty": 0.348,
@@ -2923,7 +3143,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L082",
+          "line_id": "L094",
           "kind": "material",
           "item_id": "MAT-SND-001",
           "qty": 2.236,
@@ -2943,7 +3163,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L083",
+          "line_id": "L095",
           "kind": "material",
           "item_id": "MAT-SOD-001",
           "qty": 492.25,
@@ -2963,7 +3183,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L084",
+          "line_id": "L096",
           "kind": "material",
           "item_id": "MAT-SOL-001",
           "qty": 4.558,
@@ -2983,7 +3203,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L085",
+          "line_id": "L097",
           "kind": "material",
           "item_id": "PLT-GRS-001",
           "qty": 3,
@@ -3005,7 +3225,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L087",
+          "line_id": "L099",
           "kind": "material",
           "item_id": "PLT-GRS-002",
           "qty": 3,
@@ -3027,7 +3247,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L088",
+          "line_id": "L100",
           "kind": "material",
           "item_id": "PLT-GRS-003",
           "qty": 3,
@@ -3049,7 +3269,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L089",
+          "line_id": "L101",
           "kind": "material",
           "item_id": "PLT-GRS-004",
           "qty": 3,
@@ -3071,7 +3291,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L090",
+          "line_id": "L102",
           "kind": "material",
           "item_id": "PLT-PER-001",
           "qty": 5,
@@ -3095,7 +3315,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L091",
+          "line_id": "L103",
           "kind": "material",
           "item_id": "PLT-PER-002",
           "qty": 5,
@@ -3119,7 +3339,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L092",
+          "line_id": "L104",
           "kind": "material",
           "item_id": "PLT-PER-003",
           "qty": 5,
@@ -3143,7 +3363,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L093",
+          "line_id": "L105",
           "kind": "material",
           "item_id": "PLT-PER-003",
           "qty": 5,
@@ -3167,7 +3387,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L095",
+          "line_id": "L107",
           "kind": "material",
           "item_id": "PLT-PER-005",
           "qty": 10,
@@ -3196,7 +3416,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L096",
+          "line_id": "L108",
           "kind": "material",
           "item_id": "PLT-PER-006",
           "qty": 5,
@@ -3220,7 +3440,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L097",
+          "line_id": "L109",
           "kind": "material",
           "item_id": "PLT-PER-006",
           "qty": 5,
@@ -3244,7 +3464,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L099",
+          "line_id": "L111",
           "kind": "material",
           "item_id": "PLT-PER-007",
           "qty": 5,
@@ -3268,7 +3488,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L100",
+          "line_id": "L112",
           "kind": "material",
           "item_id": "PLT-PER-008",
           "qty": 5,
@@ -3292,7 +3512,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L101",
+          "line_id": "L113",
           "kind": "material",
           "item_id": "PLT-PER-009",
           "qty": 5,
@@ -3316,7 +3536,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L102",
+          "line_id": "L114",
           "kind": "material",
           "item_id": "PLT-PER-010",
           "qty": 5,
@@ -3340,7 +3560,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L103",
+          "line_id": "L115",
           "kind": "material",
           "item_id": "PLT-SHR-001",
           "qty": 3,
@@ -3362,7 +3582,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L104",
+          "line_id": "L116",
           "kind": "material",
           "item_id": "PLT-SHR-002",
           "qty": 2,
@@ -3383,7 +3603,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L105",
+          "line_id": "L117",
           "kind": "material",
           "item_id": "PLT-SHR-003",
           "qty": 2,
@@ -3404,7 +3624,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L106",
+          "line_id": "L118",
           "kind": "material",
           "item_id": "PLT-SHR-004",
           "qty": 3,
@@ -3426,7 +3646,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L107",
+          "line_id": "L119",
           "kind": "material",
           "item_id": "PLT-SHR-004",
           "qty": 1,
@@ -3446,7 +3666,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L108",
+          "line_id": "L120",
           "kind": "material",
           "item_id": "PLT-SHR-005",
           "qty": 2,
@@ -3467,7 +3687,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L109",
+          "line_id": "L121",
           "kind": "material",
           "item_id": "PLT-SHR-005",
           "qty": 1,
@@ -3487,7 +3707,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L110",
+          "line_id": "L122",
           "kind": "material",
           "item_id": "PLT-SHR-006",
           "qty": 2,
@@ -3508,7 +3728,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L111",
+          "line_id": "L123",
           "kind": "material",
           "item_id": "PLT-SHR-007",
           "qty": 2,
@@ -3529,7 +3749,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L112",
+          "line_id": "L124",
           "kind": "material",
           "item_id": "PLT-TRE-001",
           "qty": 1,
@@ -3549,7 +3769,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L113",
+          "line_id": "L125",
           "kind": "material",
           "item_id": "PLT-TRE-002",
           "qty": 1,
@@ -3569,7 +3789,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L114",
+          "line_id": "L126",
           "kind": "material",
           "item_id": "PLT-TRE-004",
           "qty": 1,
@@ -3590,23 +3810,23 @@
         }
       ],
       "totals": {
-        "materials": 13719.26,
-        "labor": 9214.42,
-        "equipment": 726.15,
-        "fees": 241.01,
-        "mobilization": 840,
-        "markup_materials": 2057.89,
-        "markup_labor": 3225.05,
-        "markup_equipment": 108.92,
-        "subtotal_after_markup": 30132.7,
+        "materials": 13711.23,
+        "labor": 9561.03,
+        "equipment": 1068.63,
+        "fees": 332.56,
+        "mobilization": 925,
+        "markup_materials": 2056.68,
+        "markup_labor": 3346.36,
+        "markup_equipment": 160.29,
+        "subtotal_after_markup": 31161.78,
         "contingency_pct": 8,
-        "contingency": 2410.62,
+        "contingency": 2492.94,
         "tax_rate_pct": 5,
-        "tax_base": 15777.15,
-        "tax": 788.86,
-        "total": 33332.18,
-        "labor_hours": 338.39,
-        "equipment_hours": 12.46
+        "tax_base": 15767.91,
+        "tax": 788.4,
+        "total": 34443.12,
+        "labor_hours": 351.12,
+        "equipment_hours": 17.4
       },
       "flags": [],
       "unpriced": []
@@ -3615,10 +3835,28 @@
       "tier": "best",
       "risk_class": "medium",
       "labor_rate_usd_hr": 27.23,
-      "phases": 6,
+      "phases": 7,
       "lines": [
         {
-          "line_id": "L001",
+          "line_id": "L002",
+          "kind": "fee",
+          "item_id": "FEE-CONC-TIPPING",
+          "qty": 2.222,
+          "unit": "cuyd",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-slab-1"
+          ],
+          "name": "Tipping fee (broken concrete)",
+          "unit_cost": 25,
+          "amount": 55.55,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L003",
           "kind": "fee",
           "item_id": "FEE-TIPPING",
           "qty": 5.031,
@@ -3637,25 +3875,26 @@
           "status": "assumed"
         },
         {
-          "line_id": "L002",
+          "line_id": "L004",
           "kind": "fee",
           "item_id": "FEE-TIPPING",
-          "qty": 15.053,
+          "qty": 18.053,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
+            "ex-tree-2",
             "hs-patio"
           ],
           "name": "Tipping fee (spoils)",
           "unit_cost": 12,
-          "amount": 180.64,
+          "amount": 216.64,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
-          "line_id": "L003",
+          "line_id": "L005",
           "kind": "labor",
           "item_id": "ASM-BASE-PREP",
           "qty": 3.352,
@@ -3678,7 +3917,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L004",
+          "line_id": "L006",
           "kind": "labor",
           "item_id": "ASM-BASE-PREP",
           "qty": 11.87,
@@ -3700,7 +3939,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L005",
+          "line_id": "L007",
           "kind": "labor",
           "item_id": "ASM-BLD-SET",
           "qty": 3.56,
@@ -3730,7 +3969,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L006",
+          "line_id": "L009",
+          "kind": "labor",
+          "item_id": "ASM-CONC-DEMO",
+          "qty": 120,
+          "unit": "sqft",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-slab-1"
+          ],
+          "name": "ASM-CONC-DEMO",
+          "hours": 6,
+          "rate": 27.23,
+          "amount": 163.38,
+          "equipment": "EQP-SKID",
+          "equipment_hours": 2.4,
+          "equipment_amount": 228,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L010",
           "kind": "labor",
           "item_id": "ASM-EDGE-SET",
           "qty": 30.231,
@@ -3752,7 +4013,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L007",
+          "line_id": "L011",
           "kind": "labor",
           "item_id": "ASM-EDGE-SET",
           "qty": 121.337,
@@ -3776,7 +4037,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L008",
+          "line_id": "L012",
           "kind": "labor",
           "item_id": "ASM-EXCAVATE",
           "qty": 159.23,
@@ -3799,7 +4060,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L009",
+          "line_id": "L013",
           "kind": "labor",
           "item_id": "ASM-EXCAVATE",
           "qty": 557.375,
@@ -3821,7 +4082,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L010",
+          "line_id": "L014",
           "kind": "labor",
           "item_id": "ASM-FABRIC",
           "qty": 217.25,
@@ -3843,7 +4104,29 @@
           "status": "assumed"
         },
         {
-          "line_id": "L011",
+          "line_id": "L015",
+          "kind": "labor",
+          "item_id": "ASM-FENCE-PANEL",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-fence-panel"
+          ],
+          "name": "ASM-FENCE-PANEL",
+          "hours": 0.75,
+          "rate": 27.23,
+          "amount": 20.42,
+          "equipment": null,
+          "equipment_hours": 0,
+          "equipment_amount": 0,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L016",
           "kind": "labor",
           "item_id": "ASM-FIRE-SET",
           "qty": 1,
@@ -3865,7 +4148,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L012",
+          "line_id": "L017",
           "kind": "labor",
           "item_id": "ASM-FLG-SET",
           "qty": 60.677,
@@ -3887,7 +4170,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L013",
+          "line_id": "L018",
           "kind": "labor",
           "item_id": "ASM-FLG-SET",
           "qty": 557.375,
@@ -3909,7 +4192,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L014",
+          "line_id": "L020",
           "kind": "labor",
           "item_id": "ASM-HAULOFF",
           "qty": 5.031,
@@ -3932,29 +4215,31 @@
           "status": "assumed"
         },
         {
-          "line_id": "L015",
+          "line_id": "L021",
           "kind": "labor",
           "item_id": "ASM-HAULOFF",
-          "qty": 15.053,
+          "qty": 20.275,
           "unit": "cuyd",
           "tier": "good",
-          "group": "hardscape",
+          "group": "site",
           "objects": [
+            "ex-slab-1",
+            "ex-tree-2",
             "hs-patio"
           ],
           "name": "ASM-HAULOFF",
-          "hours": 5.269,
+          "hours": 7.096,
           "rate": 27.23,
-          "amount": 143.47,
+          "amount": 193.22,
           "equipment": "EQP-DUMP",
-          "equipment_hours": 3.011,
-          "equipment_amount": 135.5,
+          "equipment_hours": 4.055,
+          "equipment_amount": 182.48,
           "basis": "assumed",
           "confidence": "low",
           "status": "assumed"
         },
         {
-          "line_id": "L016",
+          "line_id": "L022",
           "kind": "labor",
           "item_id": "ASM-IRR-DRIP",
           "qty": 211.458,
@@ -3977,10 +4262,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L017",
+          "line_id": "L023",
           "kind": "labor",
           "item_id": "ASM-IRR-DRIP",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -3989,9 +4274,9 @@
             "ir-drip-B"
           ],
           "name": "ASM-IRR-DRIP",
-          "hours": 5.037,
+          "hours": 4.929,
           "rate": 27.23,
-          "amount": 137.16,
+          "amount": 134.22,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -4000,7 +4285,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L018",
+          "line_id": "L024",
           "kind": "labor",
           "item_id": "ASM-IRR-HEAD",
           "qty": 5,
@@ -4026,7 +4311,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L019",
+          "line_id": "L025",
           "kind": "labor",
           "item_id": "ASM-IRR-PIPE",
           "qty": 69.384,
@@ -4048,7 +4333,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L020",
+          "line_id": "L026",
           "kind": "labor",
           "item_id": "ASM-IRR-PIPE",
           "qty": 184.129,
@@ -4076,7 +4361,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L021",
+          "line_id": "L027",
           "kind": "labor",
           "item_id": "ASM-IRR-VALVE",
           "qty": 1,
@@ -4098,7 +4383,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L022",
+          "line_id": "L028",
           "kind": "labor",
           "item_id": "ASM-IRR-VALVE",
           "qty": 4,
@@ -4123,7 +4408,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L023",
+          "line_id": "L029",
           "kind": "labor",
           "item_id": "ASM-LGT-CABLE",
           "qty": 89.059,
@@ -4146,7 +4431,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L024",
+          "line_id": "L030",
           "kind": "labor",
           "item_id": "ASM-LGT-CABLE",
           "qty": 59.177,
@@ -4168,7 +4453,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L025",
+          "line_id": "L031",
           "kind": "labor",
           "item_id": "ASM-LGT-FIX",
           "qty": 3,
@@ -4192,7 +4477,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L026",
+          "line_id": "L032",
           "kind": "labor",
           "item_id": "ASM-LGT-FIX",
           "qty": 6,
@@ -4219,7 +4504,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L027",
+          "line_id": "L033",
           "kind": "labor",
           "item_id": "ASM-LGT-XFMR",
           "qty": 1,
@@ -4241,7 +4526,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L028",
+          "line_id": "L035",
           "kind": "labor",
           "item_id": "ASM-MULCH",
           "qty": 1.904,
@@ -4263,10 +4548,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L029",
+          "line_id": "L036",
           "kind": "labor",
           "item_id": "ASM-MULCH",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -4275,9 +4560,9 @@
             "bed-B"
           ],
           "name": "ASM-MULCH",
-          "hours": 6.996,
+          "hours": 6.845,
           "rate": 27.23,
-          "amount": 190.5,
+          "amount": 186.39,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -4286,7 +4571,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L030",
+          "line_id": "L037",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 13,
@@ -4320,7 +4605,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L031",
+          "line_id": "L038",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 29,
@@ -4370,7 +4655,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L032",
+          "line_id": "L039",
           "kind": "labor",
           "item_id": "ASM-PLANT-1GAL",
           "qty": 43,
@@ -4434,7 +4719,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L033",
+          "line_id": "L040",
           "kind": "labor",
           "item_id": "ASM-PLANT-5GAL",
           "qty": 7,
@@ -4462,7 +4747,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L034",
+          "line_id": "L041",
           "kind": "labor",
           "item_id": "ASM-PLANT-5GAL",
           "qty": 11,
@@ -4494,7 +4779,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L035",
+          "line_id": "L042",
           "kind": "labor",
           "item_id": "ASM-PLANT-TREE",
           "qty": 1,
@@ -4516,7 +4801,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L036",
+          "line_id": "L043",
           "kind": "labor",
           "item_id": "ASM-PLANT-TREE",
           "qty": 2,
@@ -4539,7 +4824,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L037",
+          "line_id": "L044",
           "kind": "labor",
           "item_id": "ASM-PRG-ERECT",
           "qty": 1,
@@ -4561,7 +4846,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L038",
+          "line_id": "L045",
           "kind": "labor",
           "item_id": "ASM-ROCK-SPREAD",
           "qty": 1.81,
@@ -4583,7 +4868,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L039",
+          "line_id": "L046",
           "kind": "labor",
           "item_id": "ASM-SOD-LAY",
           "qty": 492.25,
@@ -4605,7 +4890,7 @@
           "status": "assumed"
         },
         {
-          "line_id": "L040",
+          "line_id": "L048",
           "kind": "labor",
           "item_id": "ASM-SOIL-AMEND",
           "qty": 1.27,
@@ -4627,10 +4912,10 @@
           "status": "assumed"
         },
         {
-          "line_id": "L041",
+          "line_id": "L049",
           "kind": "labor",
           "item_id": "ASM-SOIL-AMEND",
-          "qty": 9.74,
+          "qty": 9.629,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -4640,9 +4925,9 @@
             "bed-B"
           ],
           "name": "ASM-SOIL-AMEND",
-          "hours": 7.792,
+          "hours": 7.703,
           "rate": 27.23,
-          "amount": 212.18,
+          "amount": 209.75,
           "equipment": null,
           "equipment_hours": 0,
           "equipment_amount": 0,
@@ -4651,7 +4936,51 @@
           "status": "assumed"
         },
         {
-          "line_id": "L042",
+          "line_id": "L050",
+          "kind": "labor",
+          "item_id": "ASM-STUMP",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-STUMP",
+          "hours": 1.5,
+          "rate": 27.23,
+          "amount": 40.85,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 0.5,
+          "equipment_amount": 22.5,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L051",
+          "kind": "labor",
+          "item_id": "ASM-TREE-REMOVE-S",
+          "qty": 1,
+          "unit": "each",
+          "tier": "good",
+          "group": "site",
+          "objects": [
+            "ex-tree-2"
+          ],
+          "name": "ASM-TREE-REMOVE-S",
+          "hours": 3,
+          "rate": 27.23,
+          "amount": 81.69,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 1,
+          "equipment_amount": 45,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L052",
           "kind": "material",
           "item_id": "MAT-BASE-001",
           "qty": 3.005,
@@ -4672,7 +5001,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L043",
+          "line_id": "L053",
           "kind": "material",
           "item_id": "MAT-BASE-001",
           "qty": 9.634,
@@ -4692,7 +5021,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L044",
+          "line_id": "L054",
           "kind": "material",
           "item_id": "MAT-BLD-001",
           "qty": 3.56,
@@ -4720,7 +5049,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L045",
+          "line_id": "L056",
           "kind": "material",
           "item_id": "MAT-CMP-001",
           "qty": 0.635,
@@ -4740,10 +5069,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L046",
+          "line_id": "L057",
           "kind": "material",
           "item_id": "MAT-CMP-001",
-          "qty": 2.591,
+          "qty": 2.535,
           "unit": "ton",
           "tier": "good",
           "group": "softscape",
@@ -4753,15 +5082,15 @@
           ],
           "name": "Compost",
           "waste_pct": 5,
-          "gross_qty": 2.72,
+          "gross_qty": 2.66,
           "unit_cost": 16,
-          "amount": 43.52,
+          "amount": 42.56,
           "basis": "estimator-range",
           "confidence": "low",
           "status": "proposed"
         },
         {
-          "line_id": "L047",
+          "line_id": "L058",
           "kind": "material",
           "item_id": "MAT-CON-001",
           "qty": 24,
@@ -4781,7 +5110,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L048",
+          "line_id": "L059",
           "kind": "material",
           "item_id": "MAT-EDG-001",
           "qty": 30.231,
@@ -4801,7 +5130,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L049",
+          "line_id": "L060",
           "kind": "material",
           "item_id": "MAT-EDG-001",
           "qty": 121.337,
@@ -4823,7 +5152,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L050",
+          "line_id": "L061",
           "kind": "material",
           "item_id": "MAT-FAB-001",
           "qty": 376.48,
@@ -4845,7 +5174,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L051",
+          "line_id": "L062",
           "kind": "material",
           "item_id": "MAT-FAB-001",
           "qty": 557.375,
@@ -4865,7 +5194,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L052",
+          "line_id": "L063",
           "kind": "material",
           "item_id": "MAT-FIR-001",
           "qty": 1,
@@ -4885,7 +5214,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L053",
+          "line_id": "L064",
           "kind": "material",
           "item_id": "MAT-FLG-001",
           "qty": 0.933,
@@ -4905,7 +5234,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L054",
+          "line_id": "L065",
           "kind": "material",
           "item_id": "MAT-FLG-001",
           "qty": 8.575,
@@ -4925,7 +5254,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L055",
+          "line_id": "L066",
           "kind": "material",
           "item_id": "MAT-IRR-001",
           "qty": 5,
@@ -4949,7 +5278,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L056",
+          "line_id": "L067",
           "kind": "material",
           "item_id": "MAT-IRR-002",
           "qty": 69.384,
@@ -4969,7 +5298,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L057",
+          "line_id": "L068",
           "kind": "material",
           "item_id": "MAT-IRR-002",
           "qty": 184.129,
@@ -4995,7 +5324,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L058",
+          "line_id": "L069",
           "kind": "material",
           "item_id": "MAT-IRR-003",
           "qty": 211.458,
@@ -5016,10 +5345,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L059",
+          "line_id": "L070",
           "kind": "material",
           "item_id": "MAT-IRR-003",
-          "qty": 419.745,
+          "qty": 410.745,
           "unit": "lf",
           "tier": "good",
           "group": "irrigation",
@@ -5029,15 +5358,15 @@
           ],
           "name": "Poly drip distribution tubing, 1/2 in, 500 ft",
           "waste_pct": 5,
-          "gross_qty": 440.73,
+          "gross_qty": 431.28,
           "unit_cost": 0.118,
-          "amount": 52.01,
+          "amount": 50.89,
           "basis": "retail-shelf",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L060",
+          "line_id": "L071",
           "kind": "material",
           "item_id": "MAT-IRR-004",
           "qty": 1,
@@ -5057,7 +5386,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L061",
+          "line_id": "L072",
           "kind": "material",
           "item_id": "MAT-IRR-004",
           "qty": 2,
@@ -5078,7 +5407,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L062",
+          "line_id": "L073",
           "kind": "material",
           "item_id": "MAT-IRR-005",
           "qty": 1,
@@ -5098,7 +5427,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L063",
+          "line_id": "L074",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 13,
@@ -5130,7 +5459,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L064",
+          "line_id": "L075",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 37,
@@ -5186,7 +5515,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L065",
+          "line_id": "L076",
           "kind": "material",
           "item_id": "MAT-IRR-006",
           "qty": 56,
@@ -5261,7 +5590,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L066",
+          "line_id": "L077",
           "kind": "material",
           "item_id": "MAT-IRR-007",
           "qty": 1,
@@ -5281,7 +5610,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L067",
+          "line_id": "L078",
           "kind": "material",
           "item_id": "MAT-IRR-008",
           "qty": 1,
@@ -5301,7 +5630,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L068",
+          "line_id": "L079",
           "kind": "material",
           "item_id": "MAT-IRR-008",
           "qty": 2,
@@ -5322,7 +5651,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L069",
+          "line_id": "L080",
           "kind": "material",
           "item_id": "MAT-LGT-001",
           "qty": 6,
@@ -5347,7 +5676,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L070",
+          "line_id": "L081",
           "kind": "material",
           "item_id": "MAT-LGT-002",
           "qty": 3,
@@ -5369,7 +5698,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L071",
+          "line_id": "L082",
           "kind": "material",
           "item_id": "MAT-LGT-003",
           "qty": 1,
@@ -5389,7 +5718,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L072",
+          "line_id": "L083",
           "kind": "material",
           "item_id": "MAT-LGT-004",
           "qty": 89.059,
@@ -5410,7 +5739,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L073",
+          "line_id": "L084",
           "kind": "material",
           "item_id": "MAT-LGT-004",
           "qty": 59.177,
@@ -5430,7 +5759,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L074",
+          "line_id": "L085",
           "kind": "material",
           "item_id": "MAT-LGT-005",
           "qty": 6,
@@ -5452,7 +5781,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L075",
+          "line_id": "L086",
           "kind": "material",
           "item_id": "MAT-LGT-005",
           "qty": 12,
@@ -5477,7 +5806,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L076",
+          "line_id": "L088",
           "kind": "material",
           "item_id": "MAT-MLC-001",
           "qty": 1.904,
@@ -5497,10 +5826,10 @@
           "status": "proposed"
         },
         {
-          "line_id": "L077",
+          "line_id": "L089",
           "kind": "material",
           "item_id": "MAT-MLC-001",
-          "qty": 7.773,
+          "qty": 7.606,
           "unit": "cuyd",
           "tier": "good",
           "group": "softscape",
@@ -5510,15 +5839,15 @@
           ],
           "name": "Bark mulch, dark brown fines",
           "waste_pct": 5,
-          "gross_qty": 8.16,
+          "gross_qty": 7.99,
           "unit_cost": 35,
-          "amount": 285.6,
+          "amount": 279.65,
           "basis": "estimator-range",
           "confidence": "medium",
           "status": "proposed"
         },
         {
-          "line_id": "L078",
+          "line_id": "L090",
           "kind": "material",
           "item_id": "MAT-PRG-001",
           "qty": 1,
@@ -5538,7 +5867,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L079",
+          "line_id": "L091",
           "kind": "material",
           "item_id": "MAT-RCK-001",
           "qty": 1.81,
@@ -5558,7 +5887,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L080",
+          "line_id": "L092",
           "kind": "material",
           "item_id": "MAT-RWB-001",
           "qty": 51,
@@ -5578,7 +5907,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L081",
+          "line_id": "L093",
           "kind": "material",
           "item_id": "MAT-SND-001",
           "qty": 0.348,
@@ -5598,7 +5927,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L082",
+          "line_id": "L094",
           "kind": "material",
           "item_id": "MAT-SND-001",
           "qty": 2.236,
@@ -5618,7 +5947,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L083",
+          "line_id": "L095",
           "kind": "material",
           "item_id": "MAT-SOD-001",
           "qty": 492.25,
@@ -5638,7 +5967,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L084",
+          "line_id": "L096",
           "kind": "material",
           "item_id": "MAT-SOL-001",
           "qty": 4.558,
@@ -5658,7 +5987,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L085",
+          "line_id": "L097",
           "kind": "material",
           "item_id": "PLT-GRS-001",
           "qty": 3,
@@ -5680,7 +6009,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L086",
+          "line_id": "L098",
           "kind": "material",
           "item_id": "PLT-GRS-002",
           "qty": 3,
@@ -5702,7 +6031,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L087",
+          "line_id": "L099",
           "kind": "material",
           "item_id": "PLT-GRS-002",
           "qty": 3,
@@ -5724,7 +6053,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L088",
+          "line_id": "L100",
           "kind": "material",
           "item_id": "PLT-GRS-003",
           "qty": 3,
@@ -5746,7 +6075,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L089",
+          "line_id": "L101",
           "kind": "material",
           "item_id": "PLT-GRS-004",
           "qty": 3,
@@ -5768,7 +6097,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L090",
+          "line_id": "L102",
           "kind": "material",
           "item_id": "PLT-PER-001",
           "qty": 5,
@@ -5792,7 +6121,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L091",
+          "line_id": "L103",
           "kind": "material",
           "item_id": "PLT-PER-002",
           "qty": 5,
@@ -5816,7 +6145,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L092",
+          "line_id": "L104",
           "kind": "material",
           "item_id": "PLT-PER-003",
           "qty": 5,
@@ -5840,7 +6169,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L093",
+          "line_id": "L105",
           "kind": "material",
           "item_id": "PLT-PER-003",
           "qty": 5,
@@ -5864,7 +6193,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L094",
+          "line_id": "L106",
           "kind": "material",
           "item_id": "PLT-PER-004",
           "qty": 5,
@@ -5888,7 +6217,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L095",
+          "line_id": "L107",
           "kind": "material",
           "item_id": "PLT-PER-005",
           "qty": 10,
@@ -5917,7 +6246,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L096",
+          "line_id": "L108",
           "kind": "material",
           "item_id": "PLT-PER-006",
           "qty": 5,
@@ -5941,7 +6270,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L097",
+          "line_id": "L109",
           "kind": "material",
           "item_id": "PLT-PER-006",
           "qty": 5,
@@ -5965,7 +6294,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L098",
+          "line_id": "L110",
           "kind": "material",
           "item_id": "PLT-PER-007",
           "qty": 5,
@@ -5989,7 +6318,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L099",
+          "line_id": "L111",
           "kind": "material",
           "item_id": "PLT-PER-007",
           "qty": 5,
@@ -6013,7 +6342,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L100",
+          "line_id": "L112",
           "kind": "material",
           "item_id": "PLT-PER-008",
           "qty": 5,
@@ -6037,7 +6366,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L101",
+          "line_id": "L113",
           "kind": "material",
           "item_id": "PLT-PER-009",
           "qty": 5,
@@ -6061,7 +6390,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L102",
+          "line_id": "L114",
           "kind": "material",
           "item_id": "PLT-PER-010",
           "qty": 5,
@@ -6085,7 +6414,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L103",
+          "line_id": "L115",
           "kind": "material",
           "item_id": "PLT-SHR-001",
           "qty": 3,
@@ -6107,7 +6436,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L104",
+          "line_id": "L116",
           "kind": "material",
           "item_id": "PLT-SHR-002",
           "qty": 2,
@@ -6128,7 +6457,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L105",
+          "line_id": "L117",
           "kind": "material",
           "item_id": "PLT-SHR-003",
           "qty": 2,
@@ -6149,7 +6478,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L106",
+          "line_id": "L118",
           "kind": "material",
           "item_id": "PLT-SHR-004",
           "qty": 3,
@@ -6171,7 +6500,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L107",
+          "line_id": "L119",
           "kind": "material",
           "item_id": "PLT-SHR-004",
           "qty": 1,
@@ -6191,7 +6520,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L108",
+          "line_id": "L120",
           "kind": "material",
           "item_id": "PLT-SHR-005",
           "qty": 2,
@@ -6212,7 +6541,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L109",
+          "line_id": "L121",
           "kind": "material",
           "item_id": "PLT-SHR-005",
           "qty": 1,
@@ -6232,7 +6561,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L110",
+          "line_id": "L122",
           "kind": "material",
           "item_id": "PLT-SHR-006",
           "qty": 2,
@@ -6253,7 +6582,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L111",
+          "line_id": "L123",
           "kind": "material",
           "item_id": "PLT-SHR-007",
           "qty": 2,
@@ -6274,7 +6603,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L112",
+          "line_id": "L124",
           "kind": "material",
           "item_id": "PLT-TRE-001",
           "qty": 1,
@@ -6294,7 +6623,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L113",
+          "line_id": "L125",
           "kind": "material",
           "item_id": "PLT-TRE-002",
           "qty": 1,
@@ -6314,7 +6643,7 @@
           "status": "proposed"
         },
         {
-          "line_id": "L114",
+          "line_id": "L126",
           "kind": "material",
           "item_id": "PLT-TRE-004",
           "qty": 1,
@@ -6335,23 +6664,23 @@
         }
       ],
       "totals": {
-        "materials": 18695.13,
-        "labor": 10103.51,
-        "equipment": 726.15,
-        "fees": 241.01,
-        "mobilization": 1010,
-        "markup_materials": 2804.27,
-        "markup_labor": 3536.23,
-        "markup_equipment": 108.92,
-        "subtotal_after_markup": 37225.22,
+        "materials": 18687.1,
+        "labor": 10450.12,
+        "equipment": 1068.63,
+        "fees": 332.56,
+        "mobilization": 1095,
+        "markup_materials": 2803.07,
+        "markup_labor": 3657.54,
+        "markup_equipment": 160.29,
+        "subtotal_after_markup": 38254.31,
         "contingency_pct": 8,
-        "contingency": 2978.02,
+        "contingency": 3060.34,
         "tax_rate_pct": 5,
-        "tax_base": 21499.4,
-        "tax": 1074.97,
-        "total": 41278.21,
-        "labor_hours": 371.04,
-        "equipment_hours": 12.46
+        "tax_base": 21490.17,
+        "tax": 1074.51,
+        "total": 42389.16,
+        "labor_hours": 383.77,
+        "equipment_hours": 17.4
       },
       "flags": [],
       "unpriced": []
@@ -6379,6 +6708,182 @@
     "better": "medium",
     "best": "medium"
   },
+  "alternates": [
+    {
+      "id": "ex-slab-2",
+      "label": "Remove the old east concrete pad and plant the area",
+      "delta_total": 298.12,
+      "totals": {
+        "materials": 7.26,
+        "labor": 34.2,
+        "equipment": 37.22,
+        "fees": 8.33,
+        "mobilization": 170,
+        "markup_materials": 1.09,
+        "markup_labor": 11.97,
+        "markup_equipment": 5.58,
+        "subtotal_after_markup": 275.65,
+        "contingency_pct": 8,
+        "contingency": 22.05,
+        "tax_rate_pct": 5,
+        "tax_base": 8.35,
+        "tax": 0.42,
+        "total": 298.12,
+        "labor_hours": 1.26,
+        "equipment_hours": 0.43
+      },
+      "lines": [
+        {
+          "line_id": "L001",
+          "kind": "fee",
+          "item_id": "FEE-CONC-TIPPING",
+          "qty": 0.333,
+          "unit": "cuyd",
+          "tier": "alt:ex-slab-2",
+          "group": "site",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "Tipping fee (broken concrete)",
+          "unit_cost": 25,
+          "amount": 8.33,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L008",
+          "kind": "labor",
+          "item_id": "ASM-CONC-DEMO",
+          "qty": 18,
+          "unit": "sqft",
+          "tier": "alt:ex-slab-2",
+          "group": "site",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "ASM-CONC-DEMO",
+          "hours": 0.9,
+          "rate": 27.23,
+          "amount": 24.51,
+          "equipment": "EQP-SKID",
+          "equipment_hours": 0.36,
+          "equipment_amount": 34.2,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L019",
+          "kind": "labor",
+          "item_id": "ASM-HAULOFF",
+          "qty": 0.333,
+          "unit": "cuyd",
+          "tier": "alt:ex-slab-2",
+          "group": "site",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "ASM-HAULOFF",
+          "hours": 0.117,
+          "rate": 27.23,
+          "amount": 3.19,
+          "equipment": "EQP-DUMP",
+          "equipment_hours": 0.067,
+          "equipment_amount": 3.02,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L034",
+          "kind": "labor",
+          "item_id": "ASM-MULCH",
+          "qty": 0.167,
+          "unit": "cuyd",
+          "tier": "alt:ex-slab-2",
+          "group": "softscape",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "ASM-MULCH",
+          "hours": 0.15,
+          "rate": 27.23,
+          "amount": 4.08,
+          "equipment": null,
+          "equipment_hours": 0,
+          "equipment_amount": 0,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L047",
+          "kind": "labor",
+          "item_id": "ASM-SOIL-AMEND",
+          "qty": 0.111,
+          "unit": "cuyd",
+          "tier": "alt:ex-slab-2",
+          "group": "softscape",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "ASM-SOIL-AMEND",
+          "hours": 0.089,
+          "rate": 27.23,
+          "amount": 2.42,
+          "equipment": null,
+          "equipment_hours": 0,
+          "equipment_amount": 0,
+          "basis": "assumed",
+          "confidence": "low",
+          "status": "assumed"
+        },
+        {
+          "line_id": "L055",
+          "kind": "material",
+          "item_id": "MAT-CMP-001",
+          "qty": 0.056,
+          "unit": "ton",
+          "tier": "alt:ex-slab-2",
+          "group": "softscape",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "Compost",
+          "waste_pct": 5,
+          "gross_qty": 0.06,
+          "unit_cost": 16,
+          "amount": 0.96,
+          "basis": "estimator-range",
+          "confidence": "low",
+          "status": "proposed"
+        },
+        {
+          "line_id": "L087",
+          "kind": "material",
+          "item_id": "MAT-MLC-001",
+          "qty": 0.167,
+          "unit": "cuyd",
+          "tier": "alt:ex-slab-2",
+          "group": "softscape",
+          "objects": [
+            "ex-slab-2"
+          ],
+          "name": "Bark mulch, dark brown fines",
+          "waste_pct": 5,
+          "gross_qty": 0.18,
+          "unit_cost": 35,
+          "amount": 6.3,
+          "basis": "estimator-range",
+          "confidence": "medium",
+          "status": "proposed"
+        }
+      ],
+      "flags": [],
+      "note": "Optional add-on priced on top of any tier; not included in any tier total."
+    }
+  ],
   "assumptions": {
     "markup": "assumed",
     "labor_rates": "assumed",

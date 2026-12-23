@@ -1,0 +1,70 @@
+{
+  "id": "client-appetite-agent",
+  "name": "Client Appetite Agent",
+  "squad": "existing",
+  "summary": "Captures how much change the client will take on: budget ceiling, must-keep list, willing-to-remove list, disruption tolerance, timeline. Maps it to the option tiers so scope follows appetite and price.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "brief",
+    "ext-client-answers",
+    "existing-verified",
+    "capabilities",
+    "owner-decisions"
+  ],
+  "produces": [
+    "appetite"
+  ],
+  "procedure": [
+    "Record the client's answers verbatim with [CONFIRM] for anything missing.",
+    "Turn must-keep and willing-to-remove into constraints on dispositions.",
+    "Map appetite to the option tiers (keep-and-enhance, refresh, transform) using the capabilities.",
+    "Flag conflicts (e.g. low budget but wants a full rebuild)."
+  ],
+  "gate": [
+    {
+      "id": "GATE-APP-1",
+      "text": "budget ceiling or [CONFIRM], must-keep and willing-to-remove lists are present",
+      "automated": true
+    },
+    {
+      "id": "GATE-APP-2",
+      "text": "every tier maps to a scope statement",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "client questionnaire and confirmations",
+      "work/jobs/<job>/02f-existing-verified.json",
+      "knowledge/capabilities.json",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "work/jobs/<job>/03a-client-appetite.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Questionnaire wording",
+    "How to word budget questions"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/03a-client-appetite.json",
+  "build_recipe": [
+    "Create an agent named \"client-appetite-agent\" in your harness; use agents/client-appetite-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, client questionnaire and confirmations, work/jobs/<job>/02f-existing-verified.json, knowledge/capabilities.json, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: work/jobs/<job>/03a-client-appetite.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs client-appetite-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/client-appetite-agent/spec.json example_artifact."
+  ]
+}

@@ -37,6 +37,7 @@
       "type": "string",
       "enum": [
         "intake",
+        "existing",
         "knowledge",
         "design",
         "render",

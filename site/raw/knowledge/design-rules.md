@@ -55,3 +55,13 @@ Produced by `design-rules-agent` (assisted). Status: **proposed**. Rules are com
 ## Presentation — `pencil-renderer`, `presentation-agent`
 - **DR-PRS-01** Every drawing shows north arrow, scale bar, legend, plant schedule keys, and a flagged note for anything `[CONFIRM]`.
 - **DR-PRS-02** Draw only objects present in the master plan; quantities on the drawing must equal the takeoff.
+
+## Existing conditions — `existing-trees-agent`, `existing-hardscape-agent`, `access-context-analyst`, `demolition-decision-agent`
+- **DR-EXIST-01** Default disposition for every existing element is **retain**. New work must not overlap a retained slab or sit on a retained tree trunk.
+- **DR-EXIST-02** No pipe or cable trench, and no excavation, inside a retained tree's root protection zone (about 1 ft of radius per inch of trunk diameter) unless an arborist approves. [CONFIRM threshold with the owner]
+- **DR-EXIST-03** Removal needs a condition grade D, or grade C with a design conflict or client request; evidence (photos or measurements); confirmed ownership (trees); client approval; and a priced alternate showing the cost delta. Cost alone never triggers removal.
+- **DR-EXIST-04** Concrete has six options, not two: retain, repair, resurface/overlay, remove and replace, remove and landscape, remove and reuse crushed as base.
+- **DR-EXIST-05** Slab thickness and reinforcement are unknown unless a broken edge shows; price removal with an explicit assumption and keep `[CONFIRM: thickness]`.
+- **DR-ACC-01** Record the narrowest ingress width (gate, side yard, steps) with a measurement or `[CONFIRM]`; below about 4 ft means hand work unless a fence panel can come out.
+- **DR-ACC-02** Every side of the lot is classified (alley, street, neighbor, open view) with fence height and privacy; design uses it for screening and sight lines.
+- **DR-PRV-01** Every fact in the as-is plan carries how it was obtained (method) and its tolerance; facts from methods above 0.5 ft tolerance cannot appear in a firm quote.

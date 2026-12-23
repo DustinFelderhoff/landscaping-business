@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "produced_by": "material-pricing-agent",
+  "produced_by": "cost-build-agent",
   "artifact": "material-costs-job",
   "status": "complete",
   "generated": "2026-12-22T15:00:00.000Z",
@@ -15,7 +15,7 @@
   "basis": "REFERENCE prices found online (see knowledge/online-prices.csv); not SilverScapes costs",
   "lines": [
     {
-      "line_id": "L042",
+      "line_id": "L052",
       "kind": "material",
       "item_id": "MAT-BASE-001",
       "qty": 3.005,
@@ -36,7 +36,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L043",
+      "line_id": "L053",
       "kind": "material",
       "item_id": "MAT-BASE-001",
       "qty": 9.634,
@@ -56,7 +56,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L044",
+      "line_id": "L054",
       "kind": "material",
       "item_id": "MAT-BLD-001",
       "qty": 3.56,
@@ -84,7 +84,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L045",
+      "line_id": "L056",
       "kind": "material",
       "item_id": "MAT-CMP-001",
       "qty": 0.635,
@@ -104,10 +104,10 @@
       "status": "proposed"
     },
     {
-      "line_id": "L046",
+      "line_id": "L057",
       "kind": "material",
       "item_id": "MAT-CMP-001",
-      "qty": 2.591,
+      "qty": 2.535,
       "unit": "ton",
       "tier": "good",
       "group": "softscape",
@@ -117,15 +117,15 @@
       ],
       "name": "Compost",
       "waste_pct": 5,
-      "gross_qty": 2.72,
+      "gross_qty": 2.66,
       "unit_cost": 16,
-      "amount": 43.52,
+      "amount": 42.56,
       "basis": "estimator-range",
       "confidence": "low",
       "status": "proposed"
     },
     {
-      "line_id": "L047",
+      "line_id": "L058",
       "kind": "material",
       "item_id": "MAT-CON-001",
       "qty": 24,
@@ -145,7 +145,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L048",
+      "line_id": "L059",
       "kind": "material",
       "item_id": "MAT-EDG-001",
       "qty": 30.231,
@@ -165,7 +165,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L049",
+      "line_id": "L060",
       "kind": "material",
       "item_id": "MAT-EDG-001",
       "qty": 121.337,
@@ -187,7 +187,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L050",
+      "line_id": "L061",
       "kind": "material",
       "item_id": "MAT-FAB-001",
       "qty": 376.48,
@@ -209,7 +209,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L051",
+      "line_id": "L062",
       "kind": "material",
       "item_id": "MAT-FAB-001",
       "qty": 557.375,
@@ -229,7 +229,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L052",
+      "line_id": "L063",
       "kind": "material",
       "item_id": "MAT-FIR-001",
       "qty": 1,
@@ -249,7 +249,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L053",
+      "line_id": "L064",
       "kind": "material",
       "item_id": "MAT-FLG-001",
       "qty": 0.933,
@@ -269,7 +269,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L054",
+      "line_id": "L065",
       "kind": "material",
       "item_id": "MAT-FLG-001",
       "qty": 8.575,
@@ -289,7 +289,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L055",
+      "line_id": "L066",
       "kind": "material",
       "item_id": "MAT-IRR-001",
       "qty": 5,
@@ -313,7 +313,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L056",
+      "line_id": "L067",
       "kind": "material",
       "item_id": "MAT-IRR-002",
       "qty": 69.384,
@@ -333,7 +333,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L057",
+      "line_id": "L068",
       "kind": "material",
       "item_id": "MAT-IRR-002",
       "qty": 184.129,
@@ -359,7 +359,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L058",
+      "line_id": "L069",
       "kind": "material",
       "item_id": "MAT-IRR-003",
       "qty": 211.458,
@@ -380,10 +380,10 @@
       "status": "proposed"
     },
     {
-      "line_id": "L059",
+      "line_id": "L070",
       "kind": "material",
       "item_id": "MAT-IRR-003",
-      "qty": 419.745,
+      "qty": 410.745,
       "unit": "lf",
       "tier": "good",
       "group": "irrigation",
@@ -393,15 +393,15 @@
       ],
       "name": "Poly drip distribution tubing, 1/2 in, 500 ft",
       "waste_pct": 5,
-      "gross_qty": 440.73,
+      "gross_qty": 431.28,
       "unit_cost": 0.118,
-      "amount": 52.01,
+      "amount": 50.89,
       "basis": "retail-shelf",
       "confidence": "medium",
       "status": "proposed"
     },
     {
-      "line_id": "L060",
+      "line_id": "L071",
       "kind": "material",
       "item_id": "MAT-IRR-004",
       "qty": 1,
@@ -421,7 +421,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L061",
+      "line_id": "L072",
       "kind": "material",
       "item_id": "MAT-IRR-004",
       "qty": 2,
@@ -442,7 +442,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L062",
+      "line_id": "L073",
       "kind": "material",
       "item_id": "MAT-IRR-005",
       "qty": 1,
@@ -462,7 +462,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L063",
+      "line_id": "L074",
       "kind": "material",
       "item_id": "MAT-IRR-006",
       "qty": 13,
@@ -494,7 +494,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L064",
+      "line_id": "L075",
       "kind": "material",
       "item_id": "MAT-IRR-006",
       "qty": 37,
@@ -550,7 +550,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L065",
+      "line_id": "L076",
       "kind": "material",
       "item_id": "MAT-IRR-006",
       "qty": 56,
@@ -625,7 +625,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L066",
+      "line_id": "L077",
       "kind": "material",
       "item_id": "MAT-IRR-007",
       "qty": 1,
@@ -645,7 +645,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L067",
+      "line_id": "L078",
       "kind": "material",
       "item_id": "MAT-IRR-008",
       "qty": 1,
@@ -665,7 +665,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L068",
+      "line_id": "L079",
       "kind": "material",
       "item_id": "MAT-IRR-008",
       "qty": 2,
@@ -686,7 +686,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L069",
+      "line_id": "L080",
       "kind": "material",
       "item_id": "MAT-LGT-001",
       "qty": 6,
@@ -711,7 +711,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L070",
+      "line_id": "L081",
       "kind": "material",
       "item_id": "MAT-LGT-002",
       "qty": 3,
@@ -733,7 +733,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L071",
+      "line_id": "L082",
       "kind": "material",
       "item_id": "MAT-LGT-003",
       "qty": 1,
@@ -753,7 +753,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L072",
+      "line_id": "L083",
       "kind": "material",
       "item_id": "MAT-LGT-004",
       "qty": 89.059,
@@ -774,7 +774,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L073",
+      "line_id": "L084",
       "kind": "material",
       "item_id": "MAT-LGT-004",
       "qty": 59.177,
@@ -794,7 +794,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L074",
+      "line_id": "L085",
       "kind": "material",
       "item_id": "MAT-LGT-005",
       "qty": 6,
@@ -816,7 +816,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L075",
+      "line_id": "L086",
       "kind": "material",
       "item_id": "MAT-LGT-005",
       "qty": 12,
@@ -841,7 +841,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L076",
+      "line_id": "L088",
       "kind": "material",
       "item_id": "MAT-MLC-001",
       "qty": 1.904,
@@ -861,10 +861,10 @@
       "status": "proposed"
     },
     {
-      "line_id": "L077",
+      "line_id": "L089",
       "kind": "material",
       "item_id": "MAT-MLC-001",
-      "qty": 7.773,
+      "qty": 7.606,
       "unit": "cuyd",
       "tier": "good",
       "group": "softscape",
@@ -874,15 +874,15 @@
       ],
       "name": "Bark mulch, dark brown fines",
       "waste_pct": 5,
-      "gross_qty": 8.16,
+      "gross_qty": 7.99,
       "unit_cost": 35,
-      "amount": 285.6,
+      "amount": 279.65,
       "basis": "estimator-range",
       "confidence": "medium",
       "status": "proposed"
     },
     {
-      "line_id": "L078",
+      "line_id": "L090",
       "kind": "material",
       "item_id": "MAT-PRG-001",
       "qty": 1,
@@ -902,7 +902,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L079",
+      "line_id": "L091",
       "kind": "material",
       "item_id": "MAT-RCK-001",
       "qty": 1.81,
@@ -922,7 +922,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L080",
+      "line_id": "L092",
       "kind": "material",
       "item_id": "MAT-RWB-001",
       "qty": 51,
@@ -942,7 +942,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L081",
+      "line_id": "L093",
       "kind": "material",
       "item_id": "MAT-SND-001",
       "qty": 0.348,
@@ -962,7 +962,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L082",
+      "line_id": "L094",
       "kind": "material",
       "item_id": "MAT-SND-001",
       "qty": 2.236,
@@ -982,7 +982,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L083",
+      "line_id": "L095",
       "kind": "material",
       "item_id": "MAT-SOD-001",
       "qty": 492.25,
@@ -1002,7 +1002,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L084",
+      "line_id": "L096",
       "kind": "material",
       "item_id": "MAT-SOL-001",
       "qty": 4.558,
@@ -1022,7 +1022,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L085",
+      "line_id": "L097",
       "kind": "material",
       "item_id": "PLT-GRS-001",
       "qty": 3,
@@ -1044,7 +1044,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L086",
+      "line_id": "L098",
       "kind": "material",
       "item_id": "PLT-GRS-002",
       "qty": 3,
@@ -1066,7 +1066,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L087",
+      "line_id": "L099",
       "kind": "material",
       "item_id": "PLT-GRS-002",
       "qty": 3,
@@ -1088,7 +1088,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L088",
+      "line_id": "L100",
       "kind": "material",
       "item_id": "PLT-GRS-003",
       "qty": 3,
@@ -1110,7 +1110,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L089",
+      "line_id": "L101",
       "kind": "material",
       "item_id": "PLT-GRS-004",
       "qty": 3,
@@ -1132,7 +1132,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L090",
+      "line_id": "L102",
       "kind": "material",
       "item_id": "PLT-PER-001",
       "qty": 5,
@@ -1156,7 +1156,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L091",
+      "line_id": "L103",
       "kind": "material",
       "item_id": "PLT-PER-002",
       "qty": 5,
@@ -1180,7 +1180,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L092",
+      "line_id": "L104",
       "kind": "material",
       "item_id": "PLT-PER-003",
       "qty": 5,
@@ -1204,7 +1204,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L093",
+      "line_id": "L105",
       "kind": "material",
       "item_id": "PLT-PER-003",
       "qty": 5,
@@ -1228,7 +1228,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L094",
+      "line_id": "L106",
       "kind": "material",
       "item_id": "PLT-PER-004",
       "qty": 5,
@@ -1252,7 +1252,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L095",
+      "line_id": "L107",
       "kind": "material",
       "item_id": "PLT-PER-005",
       "qty": 10,
@@ -1281,7 +1281,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L096",
+      "line_id": "L108",
       "kind": "material",
       "item_id": "PLT-PER-006",
       "qty": 5,
@@ -1305,7 +1305,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L097",
+      "line_id": "L109",
       "kind": "material",
       "item_id": "PLT-PER-006",
       "qty": 5,
@@ -1329,7 +1329,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L098",
+      "line_id": "L110",
       "kind": "material",
       "item_id": "PLT-PER-007",
       "qty": 5,
@@ -1353,7 +1353,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L099",
+      "line_id": "L111",
       "kind": "material",
       "item_id": "PLT-PER-007",
       "qty": 5,
@@ -1377,7 +1377,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L100",
+      "line_id": "L112",
       "kind": "material",
       "item_id": "PLT-PER-008",
       "qty": 5,
@@ -1401,7 +1401,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L101",
+      "line_id": "L113",
       "kind": "material",
       "item_id": "PLT-PER-009",
       "qty": 5,
@@ -1425,7 +1425,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L102",
+      "line_id": "L114",
       "kind": "material",
       "item_id": "PLT-PER-010",
       "qty": 5,
@@ -1449,7 +1449,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L103",
+      "line_id": "L115",
       "kind": "material",
       "item_id": "PLT-SHR-001",
       "qty": 3,
@@ -1471,7 +1471,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L104",
+      "line_id": "L116",
       "kind": "material",
       "item_id": "PLT-SHR-002",
       "qty": 2,
@@ -1492,7 +1492,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L105",
+      "line_id": "L117",
       "kind": "material",
       "item_id": "PLT-SHR-003",
       "qty": 2,
@@ -1513,7 +1513,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L106",
+      "line_id": "L118",
       "kind": "material",
       "item_id": "PLT-SHR-004",
       "qty": 3,
@@ -1535,7 +1535,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L107",
+      "line_id": "L119",
       "kind": "material",
       "item_id": "PLT-SHR-004",
       "qty": 1,
@@ -1555,7 +1555,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L108",
+      "line_id": "L120",
       "kind": "material",
       "item_id": "PLT-SHR-005",
       "qty": 2,
@@ -1576,7 +1576,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L109",
+      "line_id": "L121",
       "kind": "material",
       "item_id": "PLT-SHR-005",
       "qty": 1,
@@ -1596,7 +1596,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L110",
+      "line_id": "L122",
       "kind": "material",
       "item_id": "PLT-SHR-006",
       "qty": 2,
@@ -1617,7 +1617,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L111",
+      "line_id": "L123",
       "kind": "material",
       "item_id": "PLT-SHR-007",
       "qty": 2,
@@ -1638,7 +1638,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L112",
+      "line_id": "L124",
       "kind": "material",
       "item_id": "PLT-TRE-001",
       "qty": 1,
@@ -1658,7 +1658,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L113",
+      "line_id": "L125",
       "kind": "material",
       "item_id": "PLT-TRE-002",
       "qty": 1,
@@ -1678,7 +1678,7 @@
       "status": "proposed"
     },
     {
-      "line_id": "L114",
+      "line_id": "L126",
       "kind": "material",
       "item_id": "PLT-TRE-004",
       "qty": 1,
@@ -1696,12 +1696,58 @@
       "basis": "assumed",
       "confidence": "low",
       "status": "proposed"
+    },
+    {
+      "line_id": "L055",
+      "kind": "material",
+      "item_id": "MAT-CMP-001",
+      "qty": 0.056,
+      "unit": "ton",
+      "tier": "alt:ex-slab-2",
+      "group": "softscape",
+      "objects": [
+        "ex-slab-2"
+      ],
+      "name": "Compost",
+      "waste_pct": 5,
+      "gross_qty": 0.06,
+      "unit_cost": 16,
+      "amount": 0.96,
+      "basis": "estimator-range",
+      "confidence": "low",
+      "status": "proposed"
+    },
+    {
+      "line_id": "L087",
+      "kind": "material",
+      "item_id": "MAT-MLC-001",
+      "qty": 0.167,
+      "unit": "cuyd",
+      "tier": "alt:ex-slab-2",
+      "group": "softscape",
+      "objects": [
+        "ex-slab-2"
+      ],
+      "name": "Bark mulch, dark brown fines",
+      "waste_pct": 5,
+      "gross_qty": 0.18,
+      "unit_cost": 35,
+      "amount": 6.3,
+      "basis": "estimator-range",
+      "confidence": "medium",
+      "status": "proposed"
     }
   ],
   "by_tier": {
-    "good": 9324.37,
-    "better": 13719.26,
-    "best": 18695.13
+    "good": 9316.34,
+    "better": 13711.23,
+    "best": 18687.1
   },
+  "alternates": [
+    {
+      "id": "ex-slab-2",
+      "materials": 7.26
+    }
+  ],
   "unpriced": []
 }

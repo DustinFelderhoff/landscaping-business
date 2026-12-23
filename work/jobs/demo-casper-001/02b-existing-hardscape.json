@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "produced_by": "existing-hardscape-agent",
+  "artifact": "existing-hardscape",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "concrete-rubric",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: slab thickness (no broken edge shows it)]"
+  ],
+  "rubric": "knowledge/concrete-rubric.json",
+  "elements": [
+    {
+      "id": "ex-slab-1",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            33,
+            10
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            45,
+            20
+          ],
+          [
+            33,
+            20
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing concrete pad",
+        "grade": "D",
+        "evidence": [
+          "P02-a",
+          "P02-b"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "heaved, 3/4 in offset at the door threshold, ponds toward the house",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "design-conflict + hazard: new flagstone patio replaces it; offset is a trip hazard"
+      }
+    },
+    {
+      "id": "ex-slab-2",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            53.5,
+            37
+          ],
+          [
+            58,
+            37
+          ],
+          [
+            58,
+            41
+          ],
+          [
+            53.5,
+            41
+          ]
+        ]
+      },
+      "props": {
+        "label": "old concrete pad",
+        "grade": "C",
+        "evidence": [
+          "P02-c"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "cracked, 1/4 in wide, drains toward the east bed, no offset",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "retain",
+        "alternate_remove": {
+          "reason": "cracked pad sits inside the planting bed; client may prefer it gone",
+          "add_planting": true
+        }
+      }
+    },
+    {
+      "id": "ex-fence",
+      "type": "existing-fence",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            52
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            64,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing fence",
+        "grade": "B",
+        "evidence": [
+          "P06-a"
+        ],
+        "condition": "wood privacy west and south, chain link east (synthetic)",
+        "provenance": {
+          "method": "naip-trace",
+          "tolerance_ft": 2
+        },
+        "disposition": "retain"
+      }
+    }
+  ],
+  "temporary_works": [
+    {
+      "id": "ex-fence-panel",
+      "type": "fence-panel-temp",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            44,
+            52
+          ],
+          [
+            52,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "temporary panel removal for machine access",
+        "panels": 1,
+        "reason": "south gate is 3 ft wide; machine access needs one 8 ft panel out and re-hung",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1
+        },
+        "disposition": "temporary"
+      }
+    }
+  ],
+  "notes": [
+    "Default disposition is retain. The back-door pad is removed only because the new patio replaces it and the offset is a trip hazard.",
+    "The old east pad is kept; removal is priced as an alternate."
+  ]
+}

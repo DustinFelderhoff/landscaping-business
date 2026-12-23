@@ -26,6 +26,7 @@ Independent checker of the master plan against rules, catalog, and suitability. 
 | `materials` | `knowledge/materials.csv` | Catalog of installable materials with units, labor assembly, waste class. |
 | `constraints` | `work/jobs/<job>/03-constraints.json` | Setbacks, utilities, permits, HOA, access. Unknowns flagged [CONFIRM]. |
 | `climate` | `work/jobs/<job>/05-climate.json` | Climate analysis: zone, wind, snow, season, plant implications. |
+| `existing-plan` | `work/jobs/<job>/02d-existing-plan.json` | The as-is plan: site, house, and every existing object with provenance and tolerance. |
 
 ## Produces
 
@@ -48,6 +49,7 @@ Independent checker of the master plan against rules, catalog, and suitability. 
 
 - `GATE-DRV-1` review lists every check with pass/fail and object ids *(automated in scripts/lib/gates.mjs)*
 - `GATE-DRV-2` reviewer model class differs from writer *(automated in scripts/lib/gates.mjs)*
+- `GATE-DRV-3` no new object overlaps a retained existing object; every removal has a reason *(automated in scripts/lib/gates.mjs)*
 
 ## Rules
 
@@ -76,7 +78,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "design-reviewer" in your harness; use agents/design-reviewer/instructions.md as its system prompt.
 2. Set model class "different-from-writer" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/08-master-plan.json, work/jobs/<job>/08-design-decisions.json, knowledge/design-rules.md, knowledge/plants.csv, knowledge/materials.csv, work/jobs/<job>/03-constraints.json, work/jobs/<job>/05-climate.json.
+3. Grant read access to: work/jobs/<job>/08-master-plan.json, work/jobs/<job>/08-design-decisions.json, knowledge/design-rules.md, knowledge/plants.csv, knowledge/materials.csv, work/jobs/<job>/03-constraints.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/02d-existing-plan.json.
 4. Grant write access only to: work/jobs/<job>/08-master-plan.review.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs design-reviewer --job demo-casper-001`; the stage is done only if the gate passes.

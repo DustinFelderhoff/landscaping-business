@@ -1,0 +1,110 @@
+{
+  "id": "climate-microclimate-analyst",
+  "name": "Climate & Microclimate Analyst",
+  "squad": "design",
+  "summary": "Turns Casper climate and the real site into design limits: hardiness zone, wind, snow, frost, plus sun hours, reflected heat, and shade cast by the house and existing trees.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "site",
+    "ext-gov-data",
+    "design-rules",
+    "ext-site-data",
+    "public-site",
+    "existing-trees"
+  ],
+  "produces": [
+    "climate",
+    "sun"
+  ],
+  "stages": [
+    {
+      "name": "climate-zone-advisor",
+      "consumes": [
+        "site",
+        "ext-gov-data",
+        "design-rules",
+        "public-site"
+      ],
+      "produces": [
+        "climate"
+      ]
+    },
+    {
+      "name": "sun-microclimate-analyst",
+      "consumes": [
+        "site",
+        "ext-site-data",
+        "public-site",
+        "existing-trees"
+      ],
+      "produces": [
+        "sun"
+      ]
+    }
+  ],
+  "procedure": [
+    "Record zone, last/first frost windows, prevailing wind, snow load notes with sources.",
+    "State plant implications (zone ceiling, drought tolerance, wind tolerance).",
+    "State install-window implications for frozen ground.",
+    "Assign each yard area a sun class (full/part/shade) from orientation and obstructions.",
+    "Note reflected-heat and wind-pocket areas.",
+    "Output a list of areas with polygon, class, and notes."
+  ],
+  "expertise": [
+    "Casper sits near zone 4b-5a with strong wind and dry, alkaline conditions.",
+    "Wind drives plant choice, pergola anchoring, and fire-pit placement.",
+    "Frozen ground limits planting, sod, and trenching windows.",
+    "Sun classes: full >= 6 h, part 3-6 h, shade < 3 h.",
+    "South-facing house-side paving gets reflected heat and wind eddies.",
+    "Afternoon (west) sun matters most for seating."
+  ],
+  "gate": [
+    {
+      "id": "GATE-CLM-1",
+      "text": "zone and wind fields present with sources or [CONFIRM]",
+      "automated": true
+    },
+    {
+      "id": "GATE-SUN-1",
+      "text": "every sun area has class and polygon inside the lot",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02-site.json",
+      "public government/extension data",
+      "knowledge/design-rules.md",
+      "site photos, measurements, survey",
+      "work/jobs/<job>/01a-public-site.json",
+      "work/jobs/<job>/02a-existing-trees.json"
+    ],
+    "write": [
+      "work/jobs/<job>/05-climate.json",
+      "work/jobs/<job>/05-sun.json"
+    ]
+  },
+  "escalation": "If a rule conflict or missing input blocks the layer, return NEED MORE: <missing> to lead-designer; never contradict the selected concept.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Owner knowledge of local microclimates",
+    "Observed sun patterns"
+  ],
+  "principles": [
+    1,
+    2
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/05-climate.json",
+  "build_recipe": [
+    "Create an agent named \"climate-microclimate-analyst\" in your harness; use agents/climate-microclimate-analyst/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02-site.json, public government/extension data, knowledge/design-rules.md, site photos, measurements, survey, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/02a-existing-trees.json.",
+    "Grant write access only to: work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs climate-microclimate-analyst --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/climate-microclimate-analyst/spec.json example_artifact."
+  ]
+}

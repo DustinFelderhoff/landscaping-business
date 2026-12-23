@@ -11,7 +11,8 @@
     "plants",
     "materials",
     "constraints",
-    "climate"
+    "climate",
+    "existing-plan"
   ],
   "flags": [],
   "reviewer_model_class": "different-from-writer",
@@ -159,6 +160,27 @@
       "rule": "DR-IRR-01",
       "pass": true,
       "detail": "rotors lie only in the lawn; beds are drip (zones separate)",
+      "objects": []
+    },
+    {
+      "id": "CHK-EXIST",
+      "rule": "DR-EXIST-01",
+      "pass": true,
+      "detail": "no new object overlaps a retained slab or sits on a retained tree: none",
+      "objects": []
+    },
+    {
+      "id": "CHK-ROOTZONE",
+      "rule": "DR-EXIST-02",
+      "pass": true,
+      "detail": "no pipe or cable trench enters a retained tree's root protection zone: none",
+      "objects": []
+    },
+    {
+      "id": "CHK-REMOVE",
+      "rule": "DR-EXIST-03",
+      "pass": true,
+      "detail": "every removal is grade D or a design conflict, with a stated reason (default is retain)",
       "objects": []
     },
     {

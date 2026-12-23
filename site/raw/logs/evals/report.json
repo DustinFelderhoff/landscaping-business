@@ -4,28 +4,34 @@
   "generated": "2026-12-22T16:00:00.000Z",
   "job": "demo-casper-001",
   "totals": {
-    "agents": 64,
-    "gates_total": 88,
-    "pass": 87,
+    "agents": 61,
+    "gates_total": 112,
+    "pass": 111,
     "fail": 0,
     "judged": 1,
     "not_run": 0
   },
   "by_squad": {
-    "web": {
-      "pass": 8,
+    "existing": {
+      "pass": 17,
       "fail": 0,
       "judged": 0,
       "not_run": 0
     },
     "knowledge": {
-      "pass": 19,
+      "pass": 20,
       "fail": 0,
       "judged": 0,
       "not_run": 0
     },
     "design": {
-      "pass": 32,
+      "pass": 33,
+      "fail": 0,
+      "judged": 0,
+      "not_run": 0
+    },
+    "web": {
+      "pass": 8,
       "fail": 0,
       "judged": 0,
       "not_run": 0
@@ -37,7 +43,7 @@
       "not_run": 0
     },
     "estimate": {
-      "pass": 9,
+      "pass": 11,
       "fail": 0,
       "judged": 0,
       "not_run": 0
@@ -49,27 +55,27 @@
       "not_run": 0
     },
     "render": {
-      "pass": 8,
+      "pass": 11,
       "fail": 0,
       "judged": 0,
       "not_run": 0
     }
   },
   "by_model_class": {
-    "fast": {
-      "pass": 24,
-      "fail": 0,
-      "judged": 1,
-      "not_run": 0
-    },
     "medium": {
-      "pass": 47,
+      "pass": 70,
       "fail": 0,
       "judged": 0,
       "not_run": 0
     },
+    "fast": {
+      "pass": 21,
+      "fail": 0,
+      "judged": 1,
+      "not_run": 0
+    },
     "different-from-writer": {
-      "pass": 7,
+      "pass": 11,
       "fail": 0,
       "judged": 0,
       "not_run": 0
@@ -85,7 +91,7 @@
     {
       "artifact": "design-review",
       "verdict": "pass",
-      "checks": 19,
+      "checks": 22,
       "failed": 0
     },
     {

@@ -38,6 +38,7 @@ Places trees and shrubs by catalog id with spacing, size, and wind/zone checks.
 | `sun` | `work/jobs/<job>/05-sun.json` | Sun and microclimate map by area. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
 | `constraints` | `work/jobs/<job>/03-constraints.json` | Setbacks, utilities, permits, HOA, access. Unknowns flagged [CONFIRM]. |
+| `existing-trees` | `work/jobs/<job>/02a-existing-trees.json` | Inventory of existing trees: position, species, trunk, health grade, ownership, protection zone, default disposition. |
 
 ## Produces
 
@@ -90,7 +91,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "tree-shrub-specialist" in your harness; use agents/tree-shrub-specialist/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/07-planting.json, knowledge/plants.csv, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json.
+3. Grant read access to: work/jobs/<job>/07-planting.json, knowledge/plants.csv, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json, work/jobs/<job>/02a-existing-trees.json.
 4. Grant write access only to: work/jobs/<job>/07-trees-shrubs.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs tree-shrub-specialist --job demo-casper-001`; the stage is done only if the gate passes.

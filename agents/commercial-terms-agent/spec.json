@@ -1,0 +1,108 @@
+{
+  "id": "commercial-terms-agent",
+  "name": "Commercial Terms Agent",
+  "squad": "knowledge",
+  "summary": "Holds the owner's commercial terms: markup by category, contingency by risk class, and the sales-tax rate and base (with source disagreement shown). Never sets margin on its own.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "owner-decisions",
+    "ext-gov-data"
+  ],
+  "produces": [
+    "markup",
+    "contingency",
+    "tax"
+  ],
+  "stages": [
+    {
+      "name": "markup",
+      "consumes": [
+        "owner-decisions"
+      ],
+      "produces": [
+        "markup"
+      ]
+    },
+    {
+      "name": "contingency",
+      "consumes": [
+        "owner-decisions"
+      ],
+      "produces": [
+        "contingency"
+      ]
+    },
+    {
+      "name": "tax",
+      "consumes": [
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "tax"
+      ]
+    }
+  ],
+  "procedure": [
+    "Record markup by category from owner decisions.",
+    "Mark placeholders as assumed until supplied.",
+    "Record percentages by risk class.",
+    "List risk drivers.",
+    "Record the rate with sources and any disagreement.",
+    "State the taxable base as assumed until the owner/CPA confirms."
+  ],
+  "gate": [
+    {
+      "id": "GATE-MRK-1",
+      "text": "materials, labor, equipment markups present with status",
+      "automated": true
+    },
+    {
+      "id": "GATE-CTG-1",
+      "text": "low/medium/high percentages present",
+      "automated": true
+    },
+    {
+      "id": "GATE-TAX-1",
+      "text": "rate has sources and [CONFIRM] note",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/owner-decisions.jsonl",
+      "public government/extension data"
+    ],
+    "write": [
+      "knowledge/markup.json",
+      "knowledge/contingency.json",
+      "knowledge/tax.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Target margin",
+    "Overhead recovery",
+    "Past overrun history",
+    "Tax treatment from CPA"
+  ],
+  "principles": [
+    2,
+    3,
+    6
+  ],
+  "example_artifact": "knowledge/markup.json",
+  "build_recipe": [
+    "Create an agent named \"commercial-terms-agent\" in your harness; use agents/commercial-terms-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/owner-decisions.jsonl, public government/extension data.",
+    "Grant write access only to: knowledge/markup.json, knowledge/contingency.json, knowledge/tax.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs commercial-terms-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/commercial-terms-agent/spec.json example_artifact."
+  ]
+}

@@ -14,7 +14,9 @@
     "master-plan",
     "brief",
     "design-tokens",
-    "render-review"
+    "render-review",
+    "existing-render",
+    "existing-verified"
   ],
   "produces": [
     "client-sheet"
@@ -48,7 +50,9 @@
       "work/jobs/<job>/08-master-plan.json",
       "work/jobs/<job>/01-brief.json",
       "knowledge/web/design-tokens.json",
-      "work/jobs/<job>/09-render/render.review.json"
+      "work/jobs/<job>/09-render/render.review.json",
+      "work/jobs/<job>/02e-existing/as-is.svg",
+      "work/jobs/<job>/02f-existing-verified.json"
     ],
     "write": [
       "work/jobs/<job>/16-client-sheet.html"
@@ -68,7 +72,7 @@
   "build_recipe": [
     "Create an agent named \"presentation-agent\" in your harness; use agents/presentation-agent/instructions.md as its system prompt.",
     "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/14-estimate.json, work/jobs/<job>/15-proposal.md, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/01-brief.json, knowledge/web/design-tokens.json, work/jobs/<job>/09-render/render.review.json.",
+    "Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/14-estimate.json, work/jobs/<job>/15-proposal.md, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/01-brief.json, knowledge/web/design-tokens.json, work/jobs/<job>/09-render/render.review.json, work/jobs/<job>/02e-existing/as-is.svg, work/jobs/<job>/02f-existing-verified.json.",
     "Grant write access only to: work/jobs/<job>/16-client-sheet.html. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs presentation-agent --job demo-casper-001`; the stage is done only if the gate passes.",

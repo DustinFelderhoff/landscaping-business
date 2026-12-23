@@ -1,0 +1,140 @@
+{
+  "id": "site-operations-cost-agent",
+  "name": "Site Operations Cost Agent",
+  "squad": "knowledge",
+  "summary": "Owns what it costs to run the job on site: equipment rates, haul-off and tipping, mobilization and minimums, and (new) demolition and removal production for concrete, trees, stumps and fence panels.",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "labor-production",
+    "owner-decisions",
+    "ext-gov-data",
+    "capabilities"
+  ],
+  "produces": [
+    "equipment",
+    "disposal",
+    "mobilization",
+    "demolition"
+  ],
+  "stages": [
+    {
+      "name": "equipment",
+      "consumes": [
+        "labor-production",
+        "owner-decisions"
+      ],
+      "produces": [
+        "equipment"
+      ]
+    },
+    {
+      "name": "disposal",
+      "consumes": [
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "disposal"
+      ]
+    },
+    {
+      "name": "mobilization",
+      "consumes": [
+        "capabilities",
+        "owner-decisions"
+      ],
+      "produces": [
+        "mobilization"
+      ]
+    },
+    {
+      "name": "demolition",
+      "consumes": [
+        "labor-production",
+        "equipment",
+        "disposal",
+        "ext-gov-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "demolition"
+      ]
+    }
+  ],
+  "procedure": [
+    "List machines and hourly rates (owned or rented).",
+    "Map assemblies to equipment hours.",
+    "Record spoils volume factor and tipping fee.",
+    "Flag unknown fees.",
+    "Record service area from capabilities.",
+    "DEMOLITION: define production, equipment, and haul/tipping for concrete, trees, stumps and fence panels; flag every unknown fee as assumed."
+  ],
+  "expertise": [
+    "Broken concrete bulks about 1.5x; haul volume must reflect that.",
+    "Tree removal over a size threshold goes to an arborist; mark it [CONFIRM].",
+    "Removal is priced only when an element is marked for removal."
+  ],
+  "gate": [
+    {
+      "id": "GATE-EQP-1",
+      "text": "every assembly equipment id exists in items",
+      "automated": true
+    },
+    {
+      "id": "GATE-DSP-1",
+      "text": "rules include tipping fee with status",
+      "automated": true
+    },
+    {
+      "id": "GATE-MOB-1",
+      "text": "minimum job and trip charges present with status",
+      "automated": true
+    },
+    {
+      "id": "GATE-DMO-1",
+      "text": "demolition assemblies each have production, status, and a disposal rule",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/labor-production.json",
+      "knowledge/owner-decisions.jsonl",
+      "public government/extension data",
+      "knowledge/capabilities.json"
+    ],
+    "write": [
+      "knowledge/equipment.json",
+      "knowledge/disposal.json",
+      "knowledge/mobilization.json",
+      "knowledge/demolition.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Owned vs rented",
+    "Internal rates",
+    "Landfill fees",
+    "Spoil reuse",
+    "Trip charges",
+    "Minimum job",
+    "Service radius"
+  ],
+  "principles": [
+    2
+  ],
+  "example_artifact": "knowledge/equipment.json",
+  "build_recipe": [
+    "Create an agent named \"site-operations-cost-agent\" in your harness; use agents/site-operations-cost-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/labor-production.json, knowledge/owner-decisions.jsonl, public government/extension data, knowledge/capabilities.json.",
+    "Grant write access only to: knowledge/equipment.json, knowledge/disposal.json, knowledge/mobilization.json, knowledge/demolition.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs site-operations-cost-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/site-operations-cost-agent/spec.json example_artifact."
+  ]
+}

@@ -7,7 +7,7 @@
   "remote": "origin (github.com/DustinFelderhoff/landscaping-business)",
   "qa_passed": true,
   "owner_approval_recorded": true,
-  "workflow_present": true,
+  "workflow_present": false,
   "published": false,
   "status": "ready-to-publish",
   "next_steps": [

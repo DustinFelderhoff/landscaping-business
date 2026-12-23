@@ -6,7 +6,10 @@
   "generated": "2026-12-22T15:00:00.000Z",
   "inputs": [
     "brief",
-    "ext-site-data"
+    "ext-site-data",
+    "public-site",
+    "photos",
+    "measurement-accuracy"
   ],
   "flags": [
     "[CONFIRM: field measurements replace this synthetic lot]"
@@ -116,15 +119,30 @@
     "note": "south edge falls about 3 ft toward the fence (synthetic)",
     "drop_ft": 3
   },
-  "existing": {
-    "surface": "bare soil with sparse weeds",
-    "irrigation": "none",
-    "trees": "none",
-    "removal": "none assumed",
-    "access": "[CONFIRM: gate width for machine access]"
+  "provenance": {
+    "lot_polygon": {
+      "method": "tape-measure",
+      "tolerance_ft": 0.1,
+      "note": "estimator taped the fence line (synthetic)"
+    },
+    "house": {
+      "method": "tape-measure",
+      "tolerance_ft": 0.1
+    },
+    "doors_gates": {
+      "method": "tape-measure",
+      "tolerance_ft": 0.1
+    },
+    "slope": {
+      "method": "3dep-1m",
+      "tolerance_ft": null,
+      "uncalibrated": true
+    }
   },
+  "surface": "bare soil with sparse weeds",
+  "existing_irrigation": "none seen [CONFIRM: photo P07 missing]",
+  "existing_items": "see 02a-02b: two trees, two concrete pads, fence",
   "unmeasured": [
-    "[CONFIRM: exact fence line and property corners]",
     "[CONFIRM: spot elevations on the south slope]",
     "[CONFIRM: location of hose bib, gas, electric, and buried utilities]"
   ]

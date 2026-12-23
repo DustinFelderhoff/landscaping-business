@@ -40,8 +40,12 @@ export function symbolFor(kind, cx, cy, size, color, id, st) {
 }
 
 export function renderPlan(master, style, opts = {}) {
-  const st = style; const O = master.objects; const by = (t) => O.filter((o) => o.type === t); const tierCls = (o) => `t-${o.tier}`;
-  const W = 112, H = 70, vb = `-4 -8 ${W} ${H}`;
+  const st = style; const O = master.objects; const asIs = opts.mode === 'as-is'; const by = (t) => O.filter((o) => o.type === t); const tierCls = (o) => `t-${o.tier}`;
+  // As-is drawings adapt to the real parcel size; the demo's 64 x 52 lot keeps the original 112 x 70 sheet exactly.
+  const lotObj = by('lot')[0]; const lotB = lotObj?.geometry?.points ? bbox(lotObj.geometry.points) : null;
+  const lotW = asIs ? (master.lot?.w ?? (lotB ? lotB.maxX : 64)) : 64; const lotH = asIs ? (master.lot?.h ?? (lotB ? lotB.maxY : 52)) : 52;
+  const W = asIs ? Math.max(112, lotW + 48) : 112; const H = Math.max(70, asIs ? lotH + 18 : 70); const vb = `-4 -8 ${W} ${H}`;
+  const LX = asIs ? lotW + 4 : 68;
   const parts = []; const push = (s) => parts.push(s);
   const el = (o, inner, extra = '') => `<g data-id="${esc(o.id)}" data-layer="${esc(o.layer)}" data-tier="${o.tier}" class="obj ${tierCls(o)}"${extra}>${inner}</g>`;
 
@@ -52,6 +56,7 @@ export function renderPlan(master, style, opts = {}) {
 <pattern id="hatch-lawn2" width="${st.hatch.lawn.spacingFt * 1.7}" height="${st.hatch.lawn.spacingFt * 1.7}" patternUnits="userSpaceOnUse" patternTransform="rotate(${st.hatch.lawn.angleDeg - 70})"><line x1="0" y1="0" x2="0" y2="${st.hatch.lawn.spacingFt * 1.7}" stroke="#6fa83a" stroke-width=".05" opacity=".6"/></pattern>
 <pattern id="mulch" width="1.4" height="1.4" patternUnits="userSpaceOnUse"><circle cx=".3" cy=".4" r=".07" fill="${st.hatch.mulch.speck}"/><circle cx=".95" cy=".2" r=".05" fill="${st.hatch.mulch.speck}"/><circle cx=".7" cy="1.05" r=".08" fill="${st.hatch.mulch.speck}"/><circle cx="1.2" cy="1.2" r=".05" fill="#9a7a4a"/></pattern>
 <pattern id="rock" width="1.6" height="1.6" patternUnits="userSpaceOnUse"><ellipse cx=".5" cy=".5" rx=".32" ry=".22" fill="#bdb29a" stroke="${st.hatch.gravel.speck}" stroke-width=".05"/><ellipse cx="1.2" cy="1.1" rx=".28" ry=".2" fill="#cdc3ad" stroke="${st.hatch.gravel.speck}" stroke-width=".05"/><ellipse cx="1.25" cy=".3" rx=".2" ry=".14" fill="#a89e87" stroke="${st.hatch.gravel.speck}" stroke-width=".04"/></pattern>
+<pattern id="hatch-remove" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="1" stroke="#b42222" stroke-width=".18"/></pattern>
 <pattern id="plank" width="2" height="0.7" patternUnits="userSpaceOnUse"><line x1="0" y1="0.35" x2="2" y2="0.35" stroke="#a97c4a" stroke-width=".05" opacity=".7"/></pattern>
 </defs>`;
   const css = `<style>
@@ -64,10 +69,11 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   push(`<g id="paper-grain"><rect x="-4" y="-8" width="${W}" height="${H}" filter="url(#grain)"/></g>`);
 
   // ---- site: house, fence ----
-  const house = by('house')[0]; const hg = house.geometry;
-  push(el(house, `<rect x="${hg.x1}" y="${hg.y1}" width="${hg.x2 - hg.x1}" height="${hg.y2 - hg.y1}" fill="#efe3c6" fill-opacity=".8"/>${pencilLine([[hg.x1, hg.y1], [hg.x2, hg.y1], [hg.x2, hg.y2], [hg.x1, hg.y2]], house.id, st, { w: 0.2 })}<text class="lbl" x="${(hg.x1 + hg.x2) / 2}" y="${hg.y2 - 3}" text-anchor="middle" letter-spacing=".3">HOUSE</text>`));
+  const house = by('house')[0];
+  if (house) { const hg = house.geometry; push(el(house, `<rect x="${hg.x1}" y="${hg.y1}" width="${hg.x2 - hg.x1}" height="${hg.y2 - hg.y1}" fill="#efe3c6" fill-opacity=".8"/>${pencilLine([[hg.x1, hg.y1], [hg.x2, hg.y1], [hg.x2, hg.y2], [hg.x1, hg.y2]], house.id, st, { w: 0.2 })}<text class="lbl" x="${(hg.x1 + hg.x2) / 2}" y="${hg.y2 - 3}" text-anchor="middle" letter-spacing=".3">HOUSE</text>`)); }
   const lot = by('lot')[0];
-  push(el(lot, `<path d="M0 10V52H64V10" fill="none" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="1.2 .5" opacity=".8"/><path d="M-0.01 0H64" fill="none" stroke="${st.line.graphite}" stroke-width=".1" opacity=".0"/>`));
+  if (asIs && lot?.geometry?.points) push(el(lot, `<path d="${pd(lot.geometry.points)}" fill="none" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="1.2 .5" opacity=".8"/>`));
+  else push(el(lot, `<path d="M0 10V52H64V10" fill="none" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="1.2 .5" opacity=".8"/><path d="M-0.01 0H64" fill="none" stroke="${st.line.graphite}" stroke-width=".1" opacity=".0"/>`));
 
   // ---- lawn ----
   for (const o of by('lawn')) push(el(o, `<path d="${pd(o.geometry.points)}" fill="${st.hatch.lawn.base}"/><path d="${pd(o.geometry.points)}" fill="url(#hatch-lawn)"/><path d="${pd(o.geometry.points)}" fill="url(#hatch-lawn2)"/>${pencilLine(o.geometry.points, o.id, st, { w: 0.14 })}`));
@@ -91,9 +97,30 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   for (const o of by('fire-pit')) { const g = o.geometry; push(el(o, `<circle cx="${g.cx}" cy="${g.cy}" r="${g.clear_r}" fill="none" stroke="#6b6355" stroke-width=".07" stroke-dasharray=".5 .5" opacity=".6"/><circle cx="${g.cx}" cy="${g.cy}" r="${g.r + 1}" fill="#a39a88" stroke="#3b3b3b" stroke-width=".18"/><circle cx="${g.cx}" cy="${g.cy}" r="${g.r}" fill="#3a3a3a" stroke="#1d1d1d" stroke-width=".12"/><path d="M${g.cx - 0.7} ${g.cy + 0.6}q.5 -1.6 .7 -.2q.3 -1.2 .8 .2" stroke="#f08a1c" stroke-width=".18" fill="none"/>`)); }
 
   for (const o of [...by('door'), ...by('gate')]) { const [a, b] = o.geometry.points; const door = o.type === 'door'; push(el(o, `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${door ? '#8a5a2b' : '#f1e7cf'}" stroke-width="${door ? 0.5 : 0.7}"/><text class="lbl-s" x="${(a[0] + b[0]) / 2}" y="${door ? a[1] + 1.3 : a[1] - 0.9}" text-anchor="middle">${esc(o.props.label)}</text>`)); }
+  // ---- existing concrete, fence, temporary panel ----
+  const GRADE_FILL = { A: '#cfd8c8', B: '#e0dccb', C: '#e8d2a6', D: '#e3b5ab' };
+  const dashFor = (o) => ((o.props.provenance?.tolerance_ft ?? 0) > 0.5 ? ' stroke-dasharray=".6 .4"' : '');
+  const gradeTag = (x, y, gr) => `<circle cx="${f(x)}" cy="${f(y)}" r=".9" fill="#fff" stroke="#3b3b3b" stroke-width=".1"/><text class="lbl-s" x="${f(x)}" y="${f(y + 0.35)}" text-anchor="middle" style="font-weight:700">${gr}</text>`;
+  for (const o of by('existing-concrete')) {
+    const P = o.props, pts = o.geometry.points; const c = centroid(pts); const removing = P.disposition === 'remove-required'; let inner;
+    if (asIs) inner = `<path d="${pd(pts)}" fill="${GRADE_FILL[P.grade]}" stroke="#3b3b3b" stroke-width=".18"${dashFor(o)}/>${gradeTag(c[0], c[1], P.grade)}<text class="lbl-s" x="${f(c[0])}" y="${f(c[1] + 2.4)}" text-anchor="middle">${esc(P.label)}</text>`;
+    else if (removing) inner = `<path d="${pd(pts)}" fill="url(#hatch-remove)" fill-opacity=".55" stroke="#b42222" stroke-width=".16" stroke-dasharray=".6 .4"/><text class="lbl-s" x="${f(c[0])}" y="${f(c[1] + 0.3)}" text-anchor="middle">remove first</text>`;
+    else inner = `<path d="${pd(pts)}" fill="#d9d4c7" fill-opacity=".85" stroke="#6b6355" stroke-width=".14"/><text class="lbl-s" x="${f(c[0])}" y="${f(c[1] + 0.3)}" text-anchor="middle">existing</text>`;
+    push(el(o, inner));
+  }
+  for (const o of by('fence-panel-temp')) { const [a, b] = o.geometry.points; push(el(o, `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#e0801a" stroke-width=".5" stroke-dasharray=".8 .4"/><text class="lbl-s" x="${(a[0] + b[0]) / 2}" y="${a[1] - 1}" text-anchor="middle">panel out for machine access</text>`)); }
+  for (const o of by('existing-fence')) push(el(o, `<path d="${pd(o.geometry.points, false)}" fill="none" stroke="#5b4a32" stroke-width=".28" stroke-dasharray=".9 .5"/>`));
   // ---- plants ----
   for (const o of by('plant')) { const g = o.geometry; const sp = o.props.symbol; const size = sp === 'tree-canopy' || sp === 'conifer' ? o.props.spread_ft * 0.42 : sp === 'round' || sp === 'mat' ? o.props.spread_ft * 0.7 : Math.max(1.4, o.props.spread_ft * 0.7); push(el(o, symbolFor(sp, g.x, g.y, size, o.props.color, o.id, st))); }
 
+  // ---- existing trees (above plants) ----
+  for (const o of by('existing-tree')) {
+    const g = o.geometry, P = o.props; const removing = P.disposition === 'remove-required';
+    const canopy = `<circle cx="${g.x}" cy="${g.y}" r="${P.canopy_r_ft}" fill="${removing ? '#bbbbbb' : '#8aa86a'}" fill-opacity=".26" stroke="${removing ? '#b42222' : '#5f7f3a'}" stroke-width=".16" stroke-dasharray=".6 .4"/>`;
+    const prot = P.protect_r_ft > 0 ? `<circle cx="${g.x}" cy="${g.y}" r="${P.protect_r_ft}" fill="none" stroke="#5f7f3a" stroke-width=".1" stroke-dasharray=".4 .3"/>` : '';
+    const x = removing && !asIs ? `<path d="M${g.x - 1.5} ${g.y - 1.5}L${g.x + 1.5} ${g.y + 1.5}M${g.x + 1.5} ${g.y - 1.5}L${g.x - 1.5} ${g.y + 1.5}" stroke="#b42222" stroke-width=".3"/>` : '';
+    push(el(o, `${canopy}${prot}<circle cx="${g.x}" cy="${g.y}" r=".5" fill="#5a4630"/>${x}${gradeTag(g.x, g.y - Math.min(P.canopy_r_ft + 1.2, 6), P.grade)}<text class="lbl-s" x="${g.x}" y="${f(g.y + P.canopy_r_ft + 1.4)}" text-anchor="middle">${esc(P.label)}${removing ? ' (remove)' : ''}</text>`));
+  }
   // ---- irrigation ----
   for (const o of by('pipe-route')) push(el(o, `<path d="${pd(o.geometry.points, false)}" fill="none" stroke="#3f7fc4" stroke-width=".12" stroke-dasharray=".9 .35" opacity=".75"/>`));
   for (const o of by('sprinkler-head')) { const g = o.geometry; push(el(o, `<circle cx="${g.x}" cy="${g.y}" r=".42" fill="#fff" stroke="#2f6fb0" stroke-width=".14"/><path d="M${g.x} ${g.y}L${f(g.x + 2.2)} ${f(g.y - 1.4)}M${g.x} ${g.y}L${f(g.x + 2.2)} ${f(g.y + 1.4)}" stroke="#2f6fb0" stroke-width=".07" opacity=".6"/>`)); }
@@ -112,17 +139,29 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   const lawn = by('lawn')[0]; if (lawn) { const c = centroid(lawn.geometry.points); labs.push(label('LAWN', c[0] - 1, c[1] + 4)); }
   const pat = by('flagstone-area').find((o) => o.props.detail === 'flagstone_patio'); if (pat) labs.push(label('FLAGSTONE PATIO', 40, 14.2, 'lbl'));
   for (const o of by('bed')) { const c = centroid(o.geometry.points); const bx = { 'bed-A': [57.5, 10.2 + 17.8], 'bed-B': [3.2, 13], 'bed-C': [21.5, 51.4], 'bed-D': [39, 38.8] }[o.id]; if (bx && false) labs.push(label(o.props.label.toUpperCase(), bx[0], bx[1], 'lbl-s')); void c; }
-  labs.push(label('East border bed', 61, 8.6, 'lbl-s')); labs.push(label('West bed', 3.2, 8.6, 'lbl-s')); labs.push(label('Boulder terrace', 21, 44, 'lbl-s')); labs.push(label('Stepping path', 43, 41.5, 'lbl-s', 'middle', 53));
+  if (!asIs) { labs.push(label('East border bed', 61, 8.6, 'lbl-s')); labs.push(label('West bed', 3.2, 8.6, 'lbl-s')); labs.push(label('Boulder terrace', 21, 44, 'lbl-s')); labs.push(label('Stepping path', 43, 41.5, 'lbl-s', 'middle', 53)); }
+  for (const c of master.context_labels ?? []) labs.push(label(c.text, c.x, c.y, 'lbl-s', 'middle', c.rot ?? 0));
   for (const o of by('pergola')) labs.push(label('PERGOLA', (o.geometry.x1 + o.geometry.x2) / 2, o.geometry.y2 + 1.2, 'lbl-s'));
   for (const o of by('fire-pit')) labs.push(label('FIRE PIT', o.geometry.cx, o.geometry.cy - 2.2, 'lbl-s'));
   push(`<g id="labels" data-layer="labels">${labs.join('')}</g>`);
 
   // ---- north arrow, scale, title ----
-  push(`<g id="north" data-layer="dimensions"><path d="M69.5 5.5L72 -1.5L74.5 5.5L72 4Z" fill="${st.line.graphite}" opacity=".85"/><text class="lbl" x="72" y="-2.4" text-anchor="middle">N</text></g>`);
-  push(`<g id="scalebar" data-layer="dimensions"><rect x="68" y="9" width="5" height=".7" fill="${st.line.graphite}"/><rect x="73" y="9" width="5" height=".7" fill="#fbf5e6" stroke="${st.line.graphite}" stroke-width=".1"/><text class="lbl-s" x="68" y="8.2">0</text><text class="lbl-s" x="73" y="8.2">5</text><text class="lbl-s" x="78" y="8.2">10 ft</text></g>`);
-  push(`<text class="ttl" x="0" y="-4.2">The SilverScape: backyard concept (SYNTHETIC DEMO)</text><text class="lbl-s" x="0" y="-2.3">Casper, WY lot 64 x 52 ft. Procedural colored-pencil plan drawn from master-plan.json. Not a survey.</text>`);
+  push(`<g id="north" data-layer="dimensions"><path d="M${f(LX + 1.5)} 5.5L${f(LX + 4)} -1.5L${f(LX + 6.5)} 5.5L${f(LX + 4)} 4Z" fill="${st.line.graphite}" opacity=".85"/><text class="lbl" x="${f(LX + 4)}" y="-2.4" text-anchor="middle">N</text></g>`);
+  push(`<g id="scalebar" data-layer="dimensions"><rect x="${f(LX)}" y="9" width="5" height=".7" fill="${st.line.graphite}"/><rect x="${f(LX + 5)}" y="9" width="5" height=".7" fill="#fbf5e6" stroke="${st.line.graphite}" stroke-width=".1"/><text class="lbl-s" x="${f(LX)}" y="8.2">0</text><text class="lbl-s" x="${f(LX + 5)}" y="8.2">5</text><text class="lbl-s" x="${f(LX + 10)}" y="8.2">10 ft</text></g>`);
+  const defTitle = asIs ? 'AS-IS: what exists today (SYNTHETIC DEMO)' : 'The SilverScape: backyard concept (SYNTHETIC DEMO)';
+  const defSub = asIs ? `Casper, WY lot ${lotW} x ${lotH} ft. Drawn from existing-plan.json. Dashed edges are approximate; please confirm or correct. Not a survey.` : 'Casper, WY lot 64 x 52 ft. Procedural colored-pencil plan drawn from master-plan.json. Not a survey.';
+  push(`<text class="ttl" x="0" y="-4.2">${esc(master.title ?? defTitle)}</text><text class="lbl-s" x="0" y="-2.3">${esc(master.subtitle ?? defSub)}</text>`);
 
   // ---- legend ----
+  if (asIs) {
+    const GRADE = { A: '#cfd8c8', B: '#e0dccb', C: '#e8d2a6', D: '#e3b5ab' }; const rows = [`<text class="lbl" x="${f(LX)}" y="12.5">LEGEND (condition)</text>`]; let yy = 14.5;
+    for (const [k, v] of Object.entries({ A: 'A sound', B: 'B fair', C: 'C poor', D: 'D failed / hazard' })) { rows.push(`<rect x="${f(LX)}" y="${yy - 1}" width="2.6" height="1.5" fill="${GRADE[k]}" stroke="#3b3b3b" stroke-width=".08"/><text class="lbl-s" x="${f(LX + 3.4)}" y="${yy + 0.2}">${v}</text>`); yy += 1.9; }
+    rows.push(`<line x1="${f(LX)}" y1="${yy - 0.3}" x2="${f(LX + 2.6)}" y2="${yy - 0.3}" stroke="#3b3b3b" stroke-width=".16"/><text class="lbl-s" x="${f(LX + 3.4)}" y="${yy + 0.1}">tape-measured edge</text>`); yy += 1.9;
+    rows.push(`<line x1="${f(LX)}" y1="${yy - 0.3}" x2="${f(LX + 2.6)}" y2="${yy - 0.3}" stroke="#3b3b3b" stroke-width=".16" stroke-dasharray=".5 .35"/><text class="lbl-s" x="${f(LX + 3.4)}" y="${yy + 0.1}">approximate edge (aerial/photo)</text>`); yy += 1.9;
+    rows.push(`<circle cx="${f(LX + 1.3)}" cy="${yy - 0.3}" r="1" fill="none" stroke="#5f7f3a" stroke-width=".12" stroke-dasharray=".4 .3"/><text class="lbl-s" x="${f(LX + 3.4)}" y="${yy + 0.1}">tree canopy; inner ring = root protection</text>`); yy += 2.6;
+    rows.push(`<text class="lbl-s" x="${f(LX)}" y="${yy}">Every item defaults to KEEP. Removal needs evidence,</text><text class="lbl-s" x="${f(LX)}" y="${yy + 1.4}">a grade, and client approval.</text>`);
+    push(`<g id="legend" data-layer="labels">${rows.join('')}</g>`);
+  } else {
   const counts = {}; for (const o of by('plant')) counts[o.catalog_id] = (counts[o.catalog_id] ?? 0) + 1;
   const seen = new Map(); for (const o of by('plant')) if (!seen.has(o.catalog_id)) seen.set(o.catalog_id, o);
   let ly = 12.5; const lg = [`<text class="lbl" x="68" y="${ly}">LEGEND</text>`]; ly += 1.6;
@@ -135,10 +174,13 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   ly = ly0 + half * 2.1;
   push(`<g id="legend" data-layer="labels">${lg.join('')}</g>`);
   push(`<text class="lbl-s" x="68" y="${f(Math.max(ly + 1, 55))}">Plants are drawn at about half mature size.</text><text class="lbl-s" x="68" y="${f(Math.max(ly + 2.4, 56.4))}">Items marked [CONFIRM] are open: see proposal.</text>`);
+  }
 
   const cls = `tier-${opts.tier ?? 'best'}`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="${vb}" role="img" aria-label="Colored-pencil style landscape plan of a synthetic Casper, Wyoming backyard" data-generated-by="scripts/lib/pencil-render.mjs">
-<title>Colored-pencil style landscape plan (synthetic demo)</title>${css}${defs}
+  const aria = master.aria_label ?? (asIs ? 'As-is landscape plan of existing conditions' : 'Colored-pencil style landscape plan of a synthetic Casper, Wyoming backyard');
+  const docTitle = master.doc_title ?? (asIs ? 'As-is existing conditions plan' : 'Colored-pencil style landscape plan (synthetic demo)');
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="${cls}" viewBox="${vb}" role="img" aria-label="${esc(aria)}" data-generated-by="scripts/lib/pencil-render.mjs">
+<title>${esc(docTitle)}</title>${css}${defs}
 <g filter="url(#wobble)">${parts.join('\n')}</g>
 </svg>
 `;

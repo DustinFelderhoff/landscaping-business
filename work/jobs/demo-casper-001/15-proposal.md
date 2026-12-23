@@ -10,19 +10,19 @@ Hi, we just bought a house in Casper and the back yard is bare dirt with a slope
 ## The plan
 See the colored-pencil plan (`09-render/plan.svg`). Three options, each including the one before it.
 
-### Good: $24,890.84
+### Good: $26,001.80
 
 Patio, lawn, east and west planting beds, rotor and drip irrigation.
 
 Includes: flagstone patio, steel edging, sod lawn, East border bed, West border bed, plantings, rotor irrigation, backflow preventer, irrigation controller, irrigation valves, irrigation piping, drip irrigation.
 
-### Better: $33,332.18
+### Better: $34,443.12
 
 Adds the stepping path, slope planting beds, boulder terrace, and path lighting.
 
 Includes: stepping path, steel edging, boulder terrace, boulders, Slope rock bed, Path-side bed, plantings, irrigation valves, irrigation piping, drip irrigation, lighting transformer, path lights, lighting cable.
 
-### Best: $41,278.21
+### Best: $42,389.16
 
 Adds the pergola, fire pit, tree uplighting, and extra color drifts.
 

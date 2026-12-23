@@ -4,50 +4,26 @@
   "generated": "2026-12-22",
   "job": "demo-casper-001",
   "counts": {
-    "agents": 64,
-    "artifacts": 81,
-    "pages": 160
+    "agents": 61,
+    "artifacts": 100,
+    "pages": 193
   },
   "agents": [
     {
-      "id": "artifact-publisher-agent",
-      "name": "Artifact Publisher Agent",
-      "squad": "web",
-      "model_class": "fast",
-      "autonomy": "autonomous",
-      "consumes": [
-        "ext-agent-specs",
-        "framework-contract",
-        "brief",
-        "master-plan",
-        "render",
-        "estimate",
-        "proposal",
-        "client-sheet",
-        "run-log",
-        "verdicts",
-        "eval-report",
-        "online-prices",
-        "material-costs"
-      ],
-      "produces": [
-        "site-data"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "base-prep-agent",
-      "name": "Base Prep Agent",
-      "squad": "knowledge",
+      "id": "access-context-analyst",
+      "name": "Access & Context Analyst",
+      "squad": "existing",
       "model_class": "medium",
       "autonomy": "assisted",
       "consumes": [
-        "materials",
-        "ext-gov-data",
-        "owner-decisions"
+        "brief",
+        "site",
+        "public-site",
+        "photos",
+        "ext-site-data"
       ],
       "produces": [
-        "base-prep"
+        "access-context"
       ],
       "conditional": false
     },
@@ -77,7 +53,9 @@
         "site",
         "zoning",
         "constraints",
-        "design-rules"
+        "design-rules",
+        "existing-plan",
+        "access-context"
       ],
       "produces": [
         "circulation"
@@ -85,18 +63,57 @@
       "conditional": false
     },
     {
-      "id": "climate-zone-advisor",
-      "name": "Climate & Zone Advisor",
+      "id": "client-appetite-agent",
+      "name": "Client Appetite Agent",
+      "squad": "existing",
+      "model_class": "medium",
+      "autonomy": "owner-led",
+      "consumes": [
+        "brief",
+        "ext-client-answers",
+        "existing-verified",
+        "capabilities",
+        "owner-decisions"
+      ],
+      "produces": [
+        "appetite"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "climate-microclimate-analyst",
+      "name": "Climate & Microclimate Analyst",
       "squad": "design",
       "model_class": "medium",
       "autonomy": "assisted",
       "consumes": [
         "site",
         "ext-gov-data",
-        "design-rules"
+        "design-rules",
+        "ext-site-data",
+        "public-site",
+        "existing-trees"
       ],
       "produces": [
-        "climate"
+        "climate",
+        "sun"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "commercial-terms-agent",
+      "name": "Commercial Terms Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "owner-decisions",
+        "ext-gov-data"
+      ],
+      "produces": [
+        "markup",
+        "contingency",
+        "tax"
       ],
       "conditional": false
     },
@@ -126,7 +143,8 @@
         "site",
         "ext-jurisdiction-rules",
         "design-rules",
-        "owner-decisions"
+        "owner-decisions",
+        "public-site"
       ],
       "produces": [
         "constraints"
@@ -134,16 +152,52 @@
       "conditional": false
     },
     {
-      "id": "contingency-agent",
-      "name": "Contingency Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
+      "id": "cost-build-agent",
+      "name": "Cost Build Agent",
+      "squad": "estimate",
+      "model_class": "medium",
+      "autonomy": "autonomous",
       "consumes": [
-        "owner-decisions"
+        "takeoff",
+        "material-costs",
+        "waste-factors",
+        "availability",
+        "suppliers",
+        "labor-rates",
+        "labor-production",
+        "equipment",
+        "base-prep",
+        "disposal",
+        "mobilization",
+        "site",
+        "constraints",
+        "demolition"
       ],
       "produces": [
-        "contingency"
+        "material-costs-job",
+        "labor-equipment"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "demolition-decision-agent",
+      "name": "Demolition Decision Agent",
+      "squad": "existing",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "existing-verified",
+        "existing-plan",
+        "existing-trees",
+        "existing-hardscape",
+        "appetite",
+        "demolition",
+        "concrete-rubric",
+        "tree-rubric",
+        "design-rules"
+      ],
+      "produces": [
+        "removal-candidates"
       ],
       "conditional": false
     },
@@ -175,7 +229,8 @@
         "plants",
         "materials",
         "constraints",
-        "climate"
+        "climate",
+        "existing-plan"
       ],
       "produces": [
         "design-review"
@@ -199,36 +254,6 @@
       "conditional": false
     },
     {
-      "id": "disposal-agent",
-      "name": "Disposal Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
-      "consumes": [
-        "ext-gov-data",
-        "owner-decisions"
-      ],
-      "produces": [
-        "disposal"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "equipment-agent",
-      "name": "Equipment Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
-      "consumes": [
-        "labor-production",
-        "owner-decisions"
-      ],
-      "produces": [
-        "equipment"
-      ],
-      "conditional": false
-    },
-    {
       "id": "estimate-agent",
       "name": "Estimate Agent",
       "squad": "estimate",
@@ -241,7 +266,9 @@
         "markup",
         "contingency",
         "tax",
-        "capabilities"
+        "capabilities",
+        "appetite",
+        "removal-candidates"
       ],
       "produces": [
         "estimate",
@@ -288,6 +315,46 @@
       "conditional": false
     },
     {
+      "id": "existing-hardscape-agent",
+      "name": "Existing Hardscape Agent",
+      "squad": "existing",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "site",
+        "public-site",
+        "photos",
+        "ext-site-data",
+        "owner-decisions",
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "concrete-rubric",
+        "existing-hardscape"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "existing-trees-agent",
+      "name": "Existing Trees Agent",
+      "squad": "existing",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "site",
+        "public-site",
+        "photos",
+        "ext-site-data",
+        "owner-decisions",
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "tree-rubric",
+        "existing-trees"
+      ],
+      "conditional": false
+    },
+    {
       "id": "hardscape-designer",
       "name": "Hardscape Designer",
       "squad": "design",
@@ -301,7 +368,8 @@
         "soil-grading",
         "materials",
         "design-rules",
-        "layout-patterns"
+        "layout-patterns",
+        "existing-plan"
       ],
       "produces": [
         "hardscape"
@@ -321,6 +389,23 @@
       ],
       "produces": [
         "harness-bundle"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "install-methods-agent",
+      "name": "Install Methods Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "owner-led",
+      "consumes": [
+        "materials",
+        "owner-decisions",
+        "ext-gov-data"
+      ],
+      "produces": [
+        "waste-factors",
+        "base-prep"
       ],
       "conditional": false
     },
@@ -355,7 +440,8 @@
         "site",
         "materials",
         "design-rules",
-        "constraints"
+        "constraints",
+        "existing-plan"
       ],
       "produces": [
         "irrigation"
@@ -379,55 +465,20 @@
       "conditional": false
     },
     {
-      "id": "labor-equipment-pricing-agent",
-      "name": "Labor & Equipment Pricing Agent",
-      "squad": "estimate",
-      "model_class": "medium",
-      "autonomy": "autonomous",
-      "consumes": [
-        "takeoff",
-        "labor-rates",
-        "labor-production",
-        "equipment",
-        "base-prep",
-        "disposal",
-        "mobilization",
-        "site",
-        "constraints"
-      ],
-      "produces": [
-        "labor-equipment"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "labor-production-agent",
-      "name": "Labor Production Agent",
+      "id": "labor-agent",
+      "name": "Labor Agent",
       "squad": "knowledge",
       "model_class": "medium",
-      "autonomy": "owner-led",
-      "consumes": [
-        "capabilities",
-        "materials",
-        "owner-decisions"
-      ],
-      "produces": [
-        "labor-production"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "labor-rate-agent",
-      "name": "Labor Rate Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
       "autonomy": "owner-led",
       "consumes": [
         "ext-gov-data",
-        "owner-decisions"
+        "owner-decisions",
+        "capabilities",
+        "materials"
       ],
       "produces": [
-        "labor-rates"
+        "labor-rates",
+        "labor-production"
       ],
       "conditional": false
     },
@@ -443,7 +494,8 @@
         "sun",
         "soil-grading",
         "materials",
-        "design-rules"
+        "design-rules",
+        "existing-trees"
       ],
       "produces": [
         "turf"
@@ -495,7 +547,12 @@
         "lighting",
         "water-fire",
         "structures",
-        "recreation"
+        "recreation",
+        "existing-verified",
+        "appetite",
+        "removal-candidates",
+        "existing-plan",
+        "access-context"
       ],
       "produces": [
         "program",
@@ -525,26 +582,16 @@
       "conditional": true
     },
     {
-      "id": "markup-agent",
-      "name": "Markup Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
-      "consumes": [
-        "owner-decisions"
-      ],
-      "produces": [
-        "markup"
-      ],
-      "conditional": false
-    },
-    {
       "id": "master-planner",
       "name": "Master Planner",
       "squad": "render",
       "model_class": "medium",
       "autonomy": "autonomous",
       "consumes": [
+        "site",
+        "existing-trees",
+        "existing-hardscape",
+        "access-context",
         "design-decisions",
         "hardscape",
         "retaining",
@@ -557,27 +604,12 @@
         "water-fire",
         "structures",
         "recreation",
-        "site",
-        "zoning"
+        "zoning",
+        "removal-candidates"
       ],
       "produces": [
+        "existing-plan",
         "master-plan"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "material-cost-agent",
-      "name": "Material Cost Agent",
-      "squad": "knowledge",
-      "model_class": "medium",
-      "autonomy": "owner-led",
-      "consumes": [
-        "online-prices",
-        "materials",
-        "owner-decisions"
-      ],
-      "produces": [
-        "material-costs"
       ],
       "conditional": false
     },
@@ -594,24 +626,6 @@
       ],
       "produces": [
         "materials"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "material-pricing-agent",
-      "name": "Material Pricing Agent",
-      "squad": "estimate",
-      "model_class": "fast",
-      "autonomy": "autonomous",
-      "consumes": [
-        "takeoff",
-        "material-costs",
-        "waste-factors",
-        "availability",
-        "suppliers"
-      ],
-      "produces": [
-        "material-costs-job"
       ],
       "conditional": false
     },
@@ -634,38 +648,6 @@
       "conditional": false
     },
     {
-      "id": "mobilization-agent",
-      "name": "Mobilization Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
-      "consumes": [
-        "capabilities",
-        "owner-decisions"
-      ],
-      "produces": [
-        "mobilization"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "online-price-research-agent",
-      "name": "Online Price Research Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "assisted",
-      "consumes": [
-        "materials",
-        "plants",
-        "suppliers",
-        "ext-supplier-pages"
-      ],
-      "produces": [
-        "online-prices"
-      ],
-      "conditional": false
-    },
-    {
       "id": "owner-input-agent",
       "name": "Owner Input Agent",
       "squad": "intake",
@@ -680,33 +662,18 @@
       "conditional": false
     },
     {
-      "id": "page-composer-agent",
-      "name": "Page Composer Agent",
-      "squad": "web",
-      "model_class": "medium",
-      "autonomy": "assisted",
-      "consumes": [
-        "components",
-        "portal-ia",
-        "site-data",
-        "design-tokens"
-      ],
-      "produces": [
-        "site-pages"
-      ],
-      "conditional": false
-    },
-    {
       "id": "pencil-renderer",
       "name": "Pencil Renderer",
       "squad": "render",
       "model_class": "medium",
       "autonomy": "autonomous",
       "consumes": [
+        "existing-plan",
         "master-plan",
         "style"
       ],
       "produces": [
+        "existing-render",
         "render"
       ],
       "conditional": false
@@ -726,6 +693,24 @@
       ],
       "produces": [
         "perennials"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "photo-intake-agent",
+      "name": "Photo Intake Agent",
+      "squad": "existing",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "brief",
+        "ext-client-photos",
+        "measurement-accuracy",
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "photo-shot-list",
+        "photos"
       ],
       "conditional": false
     },
@@ -760,7 +745,8 @@
         "palette",
         "plants",
         "design-rules",
-        "layout-patterns"
+        "layout-patterns",
+        "existing-trees"
       ],
       "produces": [
         "planting"
@@ -768,18 +754,36 @@
       "conditional": false
     },
     {
-      "id": "portal-information-architect",
-      "name": "Portal Information Architect",
+      "id": "portal-composer-agent",
+      "name": "Portal Composer Agent",
       "squad": "web",
       "model_class": "medium",
       "autonomy": "assisted",
       "consumes": [
         "framework-contract",
         "ext-agent-specs",
-        "components"
+        "components",
+        "brief",
+        "master-plan",
+        "render",
+        "estimate",
+        "proposal",
+        "client-sheet",
+        "run-log",
+        "verdicts",
+        "eval-report",
+        "online-prices",
+        "material-costs",
+        "design-tokens",
+        "existing-render",
+        "existing-verified",
+        "public-data-sources",
+        "removal-candidates"
       ],
       "produces": [
-        "portal-ia"
+        "portal-ia",
+        "site-data",
+        "site-pages"
       ],
       "conditional": false
     },
@@ -796,10 +800,31 @@
         "master-plan",
         "brief",
         "design-tokens",
-        "render-review"
+        "render-review",
+        "existing-render",
+        "existing-verified"
       ],
       "produces": [
         "client-sheet"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "price-book-agent",
+      "name": "Price Book Agent",
+      "squad": "knowledge",
+      "model_class": "medium",
+      "autonomy": "assisted",
+      "consumes": [
+        "materials",
+        "plants",
+        "suppliers",
+        "ext-supplier-pages",
+        "owner-decisions"
+      ],
+      "produces": [
+        "online-prices",
+        "material-costs"
       ],
       "conditional": false
     },
@@ -815,10 +840,29 @@
         "master-plan",
         "render",
         "brief",
-        "capabilities"
+        "capabilities",
+        "existing-verified",
+        "removal-candidates"
       ],
       "produces": [
         "proposal"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "public-site-data-agent",
+      "name": "Public Site Data Agent",
+      "squad": "existing",
+      "model_class": "fast",
+      "autonomy": "autonomous",
+      "consumes": [
+        "brief",
+        "ext-public-data",
+        "measurement-accuracy"
+      ],
+      "produces": [
+        "public-data-sources",
+        "public-site"
       ],
       "conditional": false
     },
@@ -886,7 +930,8 @@
         "palette",
         "materials",
         "design-rules",
-        "site"
+        "site",
+        "existing-plan"
       ],
       "produces": [
         "retaining"
@@ -915,10 +960,33 @@
       "autonomy": "assisted",
       "consumes": [
         "brief",
-        "ext-site-data"
+        "ext-site-data",
+        "public-site",
+        "photos",
+        "measurement-accuracy"
       ],
       "produces": [
         "site"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "site-operations-cost-agent",
+      "name": "Site Operations Cost Agent",
+      "squad": "knowledge",
+      "model_class": "fast",
+      "autonomy": "owner-led",
+      "consumes": [
+        "labor-production",
+        "owner-decisions",
+        "ext-gov-data",
+        "capabilities"
+      ],
+      "produces": [
+        "equipment",
+        "disposal",
+        "mobilization",
+        "demolition"
       ],
       "conditional": false
     },
@@ -932,7 +1000,8 @@
         "site",
         "climate",
         "ext-site-data",
-        "design-rules"
+        "design-rules",
+        "public-site"
       ],
       "produces": [
         "soil-grading"
@@ -951,7 +1020,9 @@
         "sun",
         "layout-patterns",
         "design-rules",
-        "constraints"
+        "constraints",
+        "existing-plan",
+        "access-context"
       ],
       "produces": [
         "zoning"
@@ -995,21 +1066,6 @@
       "conditional": false
     },
     {
-      "id": "sun-microclimate-analyst",
-      "name": "Sun & Microclimate Analyst",
-      "squad": "design",
-      "model_class": "medium",
-      "autonomy": "assisted",
-      "consumes": [
-        "site",
-        "ext-site-data"
-      ],
-      "produces": [
-        "sun"
-      ],
-      "conditional": false
-    },
-    {
       "id": "supplier-availability-agent",
       "name": "Supplier & Availability Agent",
       "squad": "knowledge",
@@ -1038,25 +1094,12 @@
         "plants",
         "waste-factors",
         "labor-production",
-        "base-prep"
+        "base-prep",
+        "demolition",
+        "removal-candidates"
       ],
       "produces": [
         "takeoff"
-      ],
-      "conditional": false
-    },
-    {
-      "id": "tax-agent",
-      "name": "Tax Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
-      "autonomy": "owner-led",
-      "consumes": [
-        "ext-gov-data",
-        "owner-decisions"
-      ],
-      "produces": [
-        "tax"
       ],
       "conditional": false
     },
@@ -1072,7 +1115,8 @@
         "climate",
         "sun",
         "design-rules",
-        "constraints"
+        "constraints",
+        "existing-trees"
       ],
       "produces": [
         "trees-shrubs"
@@ -1080,17 +1124,24 @@
       "conditional": false
     },
     {
-      "id": "waste-factor-agent",
-      "name": "Waste Factor Agent",
-      "squad": "knowledge",
-      "model_class": "fast",
+      "id": "verification-agent",
+      "name": "Verification Agent",
+      "squad": "existing",
+      "model_class": "different-from-writer",
       "autonomy": "owner-led",
       "consumes": [
-        "materials",
+        "existing-plan",
+        "existing-render",
+        "site",
+        "photos",
+        "public-site",
+        "ext-client-answers",
+        "ext-site-data",
         "owner-decisions"
       ],
       "produces": [
-        "waste-factors"
+        "measurement-accuracy",
+        "existing-verified"
       ],
       "conditional": false
     },
@@ -1147,54 +1198,56 @@
   ],
   "published": [
     "agents/README.md",
-    "agents/artifact-publisher-agent/instructions.md",
-    "agents/artifact-publisher-agent/spec.json",
-    "agents/base-prep-agent/instructions.md",
-    "agents/base-prep-agent/spec.json",
+    "agents/access-context-analyst/instructions.md",
+    "agents/access-context-analyst/spec.json",
     "agents/capability-agent/instructions.md",
     "agents/capability-agent/spec.json",
     "agents/circulation-agent/instructions.md",
     "agents/circulation-agent/spec.json",
-    "agents/climate-zone-advisor/instructions.md",
-    "agents/climate-zone-advisor/spec.json",
+    "agents/client-appetite-agent/instructions.md",
+    "agents/client-appetite-agent/spec.json",
+    "agents/climate-microclimate-analyst/instructions.md",
+    "agents/climate-microclimate-analyst/spec.json",
+    "agents/commercial-terms-agent/instructions.md",
+    "agents/commercial-terms-agent/spec.json",
     "agents/component-library-agent/instructions.md",
     "agents/component-library-agent/spec.json",
     "agents/constraints-agent/instructions.md",
     "agents/constraints-agent/spec.json",
-    "agents/contingency-agent/instructions.md",
-    "agents/contingency-agent/spec.json",
+    "agents/cost-build-agent/instructions.md",
+    "agents/cost-build-agent/spec.json",
+    "agents/demolition-decision-agent/instructions.md",
+    "agents/demolition-decision-agent/spec.json",
     "agents/deploy-agent/instructions.md",
     "agents/deploy-agent/spec.json",
     "agents/design-reviewer/instructions.md",
     "agents/design-reviewer/spec.json",
     "agents/design-rules-agent/instructions.md",
     "agents/design-rules-agent/spec.json",
-    "agents/disposal-agent/instructions.md",
-    "agents/disposal-agent/spec.json",
-    "agents/equipment-agent/instructions.md",
-    "agents/equipment-agent/spec.json",
     "agents/estimate-agent/instructions.md",
     "agents/estimate-agent/spec.json",
     "agents/estimate-reviewer/instructions.md",
     "agents/estimate-reviewer/spec.json",
     "agents/eval-agent/instructions.md",
     "agents/eval-agent/spec.json",
+    "agents/existing-hardscape-agent/instructions.md",
+    "agents/existing-hardscape-agent/spec.json",
+    "agents/existing-trees-agent/instructions.md",
+    "agents/existing-trees-agent/spec.json",
     "agents/hardscape-designer/instructions.md",
     "agents/hardscape-designer/spec.json",
     "agents/harness-adapter-agent/instructions.md",
     "agents/harness-adapter-agent/spec.json",
+    "agents/install-methods-agent/instructions.md",
+    "agents/install-methods-agent/spec.json",
     "agents/intake-agent/instructions.md",
     "agents/intake-agent/spec.json",
     "agents/irrigation-designer/instructions.md",
     "agents/irrigation-designer/spec.json",
     "agents/job-orchestrator/instructions.md",
     "agents/job-orchestrator/spec.json",
-    "agents/labor-equipment-pricing-agent/instructions.md",
-    "agents/labor-equipment-pricing-agent/spec.json",
-    "agents/labor-production-agent/instructions.md",
-    "agents/labor-production-agent/spec.json",
-    "agents/labor-rate-agent/instructions.md",
-    "agents/labor-rate-agent/spec.json",
+    "agents/labor-agent/instructions.md",
+    "agents/labor-agent/spec.json",
     "agents/lawn-turf-specialist/instructions.md",
     "agents/lawn-turf-specialist/spec.json",
     "agents/layout-pattern-agent/instructions.md",
@@ -1203,40 +1256,34 @@
     "agents/lead-designer/spec.json",
     "agents/lighting-designer/instructions.md",
     "agents/lighting-designer/spec.json",
-    "agents/markup-agent/instructions.md",
-    "agents/markup-agent/spec.json",
     "agents/master-planner/instructions.md",
     "agents/master-planner/spec.json",
-    "agents/material-cost-agent/instructions.md",
-    "agents/material-cost-agent/spec.json",
     "agents/material-list-agent/instructions.md",
     "agents/material-list-agent/spec.json",
-    "agents/material-pricing-agent/instructions.md",
-    "agents/material-pricing-agent/spec.json",
     "agents/materials-palette-agent/instructions.md",
     "agents/materials-palette-agent/spec.json",
-    "agents/mobilization-agent/instructions.md",
-    "agents/mobilization-agent/spec.json",
-    "agents/online-price-research-agent/instructions.md",
-    "agents/online-price-research-agent/spec.json",
     "agents/owner-input-agent/instructions.md",
     "agents/owner-input-agent/spec.json",
-    "agents/page-composer-agent/instructions.md",
-    "agents/page-composer-agent/spec.json",
     "agents/pencil-renderer/instructions.md",
     "agents/pencil-renderer/spec.json",
     "agents/perennial-color-specialist/instructions.md",
     "agents/perennial-color-specialist/spec.json",
+    "agents/photo-intake-agent/instructions.md",
+    "agents/photo-intake-agent/spec.json",
     "agents/plant-catalog-agent/instructions.md",
     "agents/plant-catalog-agent/spec.json",
     "agents/planting-designer/instructions.md",
     "agents/planting-designer/spec.json",
-    "agents/portal-information-architect/instructions.md",
-    "agents/portal-information-architect/spec.json",
+    "agents/portal-composer-agent/instructions.md",
+    "agents/portal-composer-agent/spec.json",
     "agents/presentation-agent/instructions.md",
     "agents/presentation-agent/spec.json",
+    "agents/price-book-agent/instructions.md",
+    "agents/price-book-agent/spec.json",
     "agents/proposal-agent/instructions.md",
     "agents/proposal-agent/spec.json",
+    "agents/public-site-data-agent/instructions.md",
+    "agents/public-site-data-agent/spec.json",
     "agents/recreation-areas-designer/instructions.md",
     "agents/recreation-areas-designer/spec.json",
     "agents/reflection-agent/instructions.md",
@@ -1249,6 +1296,8 @@
     "agents/schema-steward/spec.json",
     "agents/site-analyst/instructions.md",
     "agents/site-analyst/spec.json",
+    "agents/site-operations-cost-agent/instructions.md",
+    "agents/site-operations-cost-agent/spec.json",
     "agents/soil-grading-drainage-agent/instructions.md",
     "agents/soil-grading-drainage-agent/spec.json",
     "agents/spatial-zoning-agent/instructions.md",
@@ -1257,18 +1306,14 @@
     "agents/structures-designer/spec.json",
     "agents/style-reference-agent/instructions.md",
     "agents/style-reference-agent/spec.json",
-    "agents/sun-microclimate-analyst/instructions.md",
-    "agents/sun-microclimate-analyst/spec.json",
     "agents/supplier-availability-agent/instructions.md",
     "agents/supplier-availability-agent/spec.json",
     "agents/takeoff-agent/instructions.md",
     "agents/takeoff-agent/spec.json",
-    "agents/tax-agent/instructions.md",
-    "agents/tax-agent/spec.json",
     "agents/tree-shrub-specialist/instructions.md",
     "agents/tree-shrub-specialist/spec.json",
-    "agents/waste-factor-agent/instructions.md",
-    "agents/waste-factor-agent/spec.json",
+    "agents/verification-agent/instructions.md",
+    "agents/verification-agent/spec.json",
     "agents/water-feature-fire-pit-designer/instructions.md",
     "agents/water-feature-fire-pit-designer/spec.json",
     "agents/web-qa-agent/instructions.md",
@@ -1278,7 +1323,9 @@
     "knowledge/availability.json",
     "knowledge/base-prep.json",
     "knowledge/capabilities.json",
+    "knowledge/concrete-rubric.json",
     "knowledge/contingency.json",
+    "knowledge/demolition.json",
     "knowledge/design-rules.md",
     "knowledge/disposal.json",
     "knowledge/equipment.json",
@@ -1288,15 +1335,19 @@
     "knowledge/markup.json",
     "knowledge/material-costs.json",
     "knowledge/materials.csv",
+    "knowledge/measurement-accuracy.json",
     "knowledge/mobilization.json",
     "knowledge/online-prices.csv",
     "knowledge/online-prices.sources.json",
     "knowledge/owner-decisions.jsonl",
+    "knowledge/photo-shot-list.json",
     "knowledge/plants.csv",
+    "knowledge/public-data-sources.json",
     "knowledge/style/colored-pencil-style.json",
     "knowledge/style/style-references.json",
     "knowledge/suppliers.csv",
     "knowledge/tax.json",
+    "knowledge/tree-rubric.json",
     "knowledge/waste-factors.json",
     "knowledge/web/design-tokens.json",
     "knowledge/web/theme-audit.md",
@@ -1308,8 +1359,18 @@
     "framework/roster-ids.json",
     "framework/squads.json",
     "work/jobs/demo-casper-001/01-brief.json",
+    "work/jobs/demo-casper-001/01a-public-site.json",
+    "work/jobs/demo-casper-001/01b-photos.json",
     "work/jobs/demo-casper-001/02-site.json",
+    "work/jobs/demo-casper-001/02a-existing-trees.json",
+    "work/jobs/demo-casper-001/02b-existing-hardscape.json",
+    "work/jobs/demo-casper-001/02c-access-context.json",
+    "work/jobs/demo-casper-001/02d-existing-plan.json",
+    "work/jobs/demo-casper-001/02e-existing/as-is.svg",
+    "work/jobs/demo-casper-001/02f-existing-verified.json",
     "work/jobs/demo-casper-001/03-constraints.json",
+    "work/jobs/demo-casper-001/03a-client-appetite.json",
+    "work/jobs/demo-casper-001/03b-removal-candidates.json",
     "work/jobs/demo-casper-001/04-program.json",
     "work/jobs/demo-casper-001/05-circulation.json",
     "work/jobs/demo-casper-001/05-climate.json",
@@ -1343,6 +1404,21 @@
     "work/jobs/demo-casper-001/15-proposal.md",
     "work/jobs/demo-casper-001/16-client-sheet.html",
     "work/jobs/demo-casper-001/logs/run-log.jsonl",
+    "work/jobs/live-230-s-beverly-st/01-brief.json",
+    "work/jobs/live-230-s-beverly-st/01a-naip.jpg",
+    "work/jobs/live-230-s-beverly-st/01a-public-site.json",
+    "work/jobs/live-230-s-beverly-st/01b-photos.json",
+    "work/jobs/live-230-s-beverly-st/02-site.json",
+    "work/jobs/live-230-s-beverly-st/02a-existing-trees.json",
+    "work/jobs/live-230-s-beverly-st/02b-existing-hardscape.json",
+    "work/jobs/live-230-s-beverly-st/02c-access-context.json",
+    "work/jobs/live-230-s-beverly-st/02d-existing-plan.json",
+    "work/jobs/live-230-s-beverly-st/02e-existing/as-is.svg",
+    "work/jobs/live-230-s-beverly-st/02e-existing/render.review.json",
+    "work/jobs/live-230-s-beverly-st/02f-existing-verified.json",
+    "work/jobs/live-230-s-beverly-st/03-constraints.json",
+    "work/jobs/live-230-s-beverly-st/WALKTHROUGH.md",
+    "work/jobs/live-230-s-beverly-st/logs/run-log.jsonl",
     "logs/README.md",
     "logs/deploy-report.json",
     "logs/errors.jsonl",
@@ -1358,6 +1434,7 @@
     "portal/src/ia.json",
     "portal/src/styles.css",
     "scripts/lib/ctx.mjs",
+    "scripts/lib/fetch-public-site.test.mjs",
     "scripts/lib/gates.mjs",
     "scripts/lib/geometry.mjs",
     "scripts/lib/knowledge.mjs",

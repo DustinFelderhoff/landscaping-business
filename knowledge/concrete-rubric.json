@@ -1,0 +1,38 @@
+{
+  "$comment": "existing-hardscape-agent (rubric stage). Condition grades for existing concrete. Thresholds are common published guidance treated as ASSUMED until the owner sets SilverScapes standards.",
+  "schema": 1,
+  "status": "assumed",
+  "grades": {
+    "A": "sound: hairline cracks only, drains away from house, no trip hazard",
+    "B": "fair: minor cracking or scaling, cosmetic only",
+    "C": "poor: cracks wider than 1/4 in or offset, localized settlement, ponding",
+    "D": "failed: heaved, broken, or settled more than 1/2 in, active trip hazard"
+  },
+  "criteria": [
+    "crack width",
+    "vertical offset between slabs (trip hazard)",
+    "settlement or heave",
+    "spalling/scaling",
+    "drainage direction and ponding",
+    "thickness (unknown unless a broken edge is visible)"
+  ],
+  "default_disposition": "retain",
+  "removal_requires": [
+    "grade D, or grade C with a design conflict or client request",
+    "evidence: photos or measurements stored in photos artifact",
+    "client approval",
+    "priced delta shown as an alternate"
+  ],
+  "options": [
+    "retain",
+    "repair (patch, slab jack)",
+    "resurface or overlay",
+    "remove and replace",
+    "remove and landscape",
+    "remove and reuse crushed as base"
+  ],
+  "owner_inputs": [
+    "SilverScapes standard for when concrete is replaced vs overlaid",
+    "Whether crushed concrete is reused as base"
+  ]
+}

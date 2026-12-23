@@ -4,11 +4,17 @@
 
 | Tier | Materials | Labor | Equipment | Fees + mobilization | Markup | Contingency | Tax | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Good | $9,324.37 | $7,691.30 | $442.36 | $935.64 | $4,156.97 | $1,804.05 | $536.15 | **$24,890.84** |
-| Better | $13,719.26 | $9,214.42 | $726.15 | $1,081.01 | $5,391.86 | $2,410.62 | $788.86 | **$33,332.18** |
-| Best | $18,695.13 | $10,103.51 | $726.15 | $1,251.01 | $6,449.42 | $2,978.02 | $1,074.97 | **$41,278.21** |
+| Good | $9,316.34 | $8,037.91 | $784.84 | $1,112.19 | $4,328.45 | $1,886.38 | $535.69 | **$26,001.80** |
+| Better | $13,711.23 | $9,561.03 | $1,068.63 | $1,257.56 | $5,563.33 | $2,492.94 | $788.40 | **$34,443.12** |
+| Best | $18,687.10 | $10,450.12 | $1,068.63 | $1,427.56 | $6,620.90 | $3,060.34 | $1,074.51 | **$42,389.16** |
 
 Published SilverScapes bands for comparison (sanity only): small $1,500-$10,000; medium $10,000-$60,000; large $60,000+. Band check: Good: medium; Better: medium; Best: medium.
+
+## Optional alternates (not included in any tier)
+
+- **Remove the old east concrete pad and plant the area** (`ex-slab-2`): **+$298.12** adder on any tier (marginal: no base mobilization or haul). Priced as lines tagged `undefined`, excluded from tier totals.
+
+Existing elements default to KEEP. Required removals (back-door pad replaced by the new patio; dead tree, hazard) are inside every tier. Demolition production rates, concrete bulking, and break-out waste are assumed (knowledge/demolition.json, status assumed). Slab thickness and reinforcement are unknown [CONFIRM: thickness]; removal carries an explicit thickness assumption.
 
 ## What is in each tier
 

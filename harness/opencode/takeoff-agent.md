@@ -38,6 +38,8 @@ Turns the master plan into net quantities per catalog id, including base-prep ma
 | `waste-factors` | `knowledge/waste-factors.json` | Waste percentage by material class. |
 | `labor-production` | `knowledge/labor-production.json` | Crew-hours per unit for each install assembly. |
 | `base-prep` | `knowledge/base-prep.json` | Excavation and base cross-sections per surface type. |
+| `demolition` | `knowledge/demolition.json` | Removal and demolition production rates, equipment, and disposal for concrete, trees, stumps, fence panels. |
+| `removal-candidates` | `work/jobs/<job>/03b-removal-candidates.json` | Existing elements that could be removed, each defaulting to retain, with evidence needed and the priced delta shown as an alternate. |
 
 ## Produces
 
@@ -54,6 +56,7 @@ Turns the master plan into net quantities per catalog id, including base-prep ma
 ## Gate (the stage is done only when these pass)
 
 - `GATE-TKO-1` every line is a catalog id with qty > 0 and tier *(automated in scripts/lib/gates.mjs)*
+- `GATE-TKO-2` demolition lines exist only for existing objects marked remove or alternate *(automated in scripts/lib/gates.mjs)*
 
 ## Rules
 
@@ -82,7 +85,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "takeoff-agent" in your harness; use agents/takeoff-agent/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/08-master-plan.json, knowledge/materials.csv, knowledge/plants.csv, knowledge/waste-factors.json, knowledge/labor-production.json, knowledge/base-prep.json.
+3. Grant read access to: work/jobs/<job>/08-master-plan.json, knowledge/materials.csv, knowledge/plants.csv, knowledge/waste-factors.json, knowledge/labor-production.json, knowledge/base-prep.json, knowledge/demolition.json, work/jobs/<job>/03b-removal-candidates.json.
 4. Grant write access only to: work/jobs/<job>/11-takeoff.csv. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs takeoff-agent --job demo-casper-001`; the stage is done only if the gate passes.

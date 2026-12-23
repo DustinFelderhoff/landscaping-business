@@ -1,0 +1,98 @@
+{
+  "id": "public-site-data-agent",
+  "name": "Public Site Data Agent",
+  "squad": "existing",
+  "summary": "Pulls everything free and public for an address: parcel, building outline, aerial, terrain, soil, flood. Records each datum with source, date, method, and tolerance, and refuses sources whose terms forbid pipeline use (Google Maps content).",
+  "status": "designed",
+  "model_class": "fast",
+  "autonomy": "autonomous",
+  "autonomy_notes": "The agent may run without the owner when its gate passes. Changes append to a change log. Anything that changes a price or goes to a client raises a review flag unless the owner pre-authorized it.",
+  "consumes": [
+    "brief",
+    "ext-public-data",
+    "measurement-accuracy"
+  ],
+  "produces": [
+    "public-data-sources",
+    "public-site"
+  ],
+  "stages": [
+    {
+      "name": "catalog",
+      "consumes": [
+        "ext-public-data"
+      ],
+      "produces": [
+        "public-data-sources"
+      ]
+    },
+    {
+      "name": "fetch",
+      "consumes": [
+        "brief",
+        "ext-public-data",
+        "public-data-sources",
+        "measurement-accuracy"
+      ],
+      "produces": [
+        "public-site"
+      ]
+    }
+  ],
+  "procedure": [
+    "CATALOG: test each public source and record cost, accuracy, and what it can and cannot be used for.",
+    "GEOCODE the address, then query parcel, aerial, elevation, soil, flood, and building outline (scripts/fetch-public-site.mjs).",
+    "Convert to the local site frame (feet) and attach method and tolerance to each datum.",
+    "Reject any datum from a source marked not-allowed; list what could not be fetched."
+  ],
+  "expertise": [
+    "Parcel lines are tax-map, not a survey.",
+    "NAIP pixels are about 1-2 ft: good for house and canopy, useless for condition, fences, or steps.",
+    "Google Maps and Street View content is not a pipeline input under its terms."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PSD-1",
+      "text": "every datum has source, retrieved date, method, and tolerance or uncalibrated",
+      "automated": true
+    },
+    {
+      "id": "GATE-PSD-2",
+      "text": "no datum comes from a not-allowed source",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "public geodata services (parcel, NAIP, 3DEP, soils, flood, OSM)",
+      "knowledge/measurement-accuracy.json"
+    ],
+    "write": [
+      "knowledge/public-data-sources.json",
+      "work/jobs/<job>/01a-public-site.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Whether county/city 3-inch ortho and 1 ft contours may be used",
+    "Paid imagery subscription, if any"
+  ],
+  "principles": [
+    1,
+    2,
+    3,
+    7
+  ],
+  "example_artifact": "knowledge/public-data-sources.json",
+  "build_recipe": [
+    "Create an agent named \"public-site-data-agent\" in your harness; use agents/public-site-data-agent/instructions.md as its system prompt.",
+    "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, public geodata services (parcel, NAIP, 3DEP, soils, flood, OSM), knowledge/measurement-accuracy.json.",
+    "Grant write access only to: knowledge/public-data-sources.json, work/jobs/<job>/01a-public-site.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs public-site-data-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/public-site-data-agent/spec.json example_artifact."
+  ]
+}

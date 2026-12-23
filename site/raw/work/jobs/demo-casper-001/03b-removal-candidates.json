@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "produced_by": "demolition-decision-agent",
+  "artifact": "removal-candidates",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "existing-verified",
+    "existing-plan",
+    "existing-trees",
+    "existing-hardscape",
+    "appetite",
+    "demolition",
+    "concrete-rubric",
+    "tree-rubric",
+    "design-rules"
+  ],
+  "flags": [],
+  "rule": "Everything defaults to retain. Cost alone never triggers removal. A removal needs grade D, or grade C with a design conflict or client request, plus evidence and approval.",
+  "candidates": [
+    {
+      "object_id": "ex-slab-1",
+      "label": "existing concrete pad",
+      "grade": "D",
+      "default_disposition": "retain",
+      "evidence": [
+        "P02-a",
+        "P02-b"
+      ],
+      "approval_required": true,
+      "forced_by": "design conflict (the new patio covers it) and trip hazard",
+      "recommendation": "remove",
+      "included_in_price": "every tier",
+      "cost_delta_usd": 728.88,
+      "options": [
+        "retain (not possible: patio footprint)",
+        "repair or overlay (not viable: offset and ponding)",
+        "remove and reuse crushed concrete as base [CONFIRM owner policy]"
+      ],
+      "conditions_to_remove": [
+        "client approval of the patio plan",
+        "thickness confirmed when the edge is broken out"
+      ]
+    },
+    {
+      "object_id": "ex-tree-2",
+      "label": "dead tree",
+      "grade": "D",
+      "default_disposition": "retain",
+      "evidence": [
+        "P03-b"
+      ],
+      "approval_required": true,
+      "forced_by": "dead tree, hazard on the slope",
+      "recommendation": "remove",
+      "included_in_price": "every tier",
+      "cost_delta_usd": 468.41,
+      "options": [
+        "retain (hazard: not recommended)",
+        "remove and grind the stump"
+      ],
+      "conditions_to_remove": [
+        "ownership confirmed as the client's",
+        "local tree-removal rules checked [CONFIRM]",
+        "client approval"
+      ]
+    },
+    {
+      "object_id": "ex-slab-2",
+      "label": "old concrete pad",
+      "grade": "C",
+      "default_disposition": "retain",
+      "evidence": [
+        "P02-c"
+      ],
+      "approval_required": true,
+      "recommendation": "retain",
+      "alternate": {
+        "id": "ex-slab-2",
+        "label": "Remove the old east pad and plant the area",
+        "delta_total_usd": 298.12,
+        "priced_as": "optional alternate, not in any tier"
+      },
+      "options": [
+        "retain (default)",
+        "repair the cracks",
+        "remove and plant (alternate)"
+      ],
+      "conditions_to_remove": [
+        "client request or a design conflict",
+        "photo evidence on file (P02-c)",
+        "client approval"
+      ]
+    }
+  ],
+  "retained_without_question": [
+    {
+      "object_id": "ex-tree-1",
+      "why": "grade B, outside the work area, root zone protected"
+    },
+    {
+      "object_id": "ex-fence",
+      "why": "grade B, defines the lot; one panel is removed temporarily and re-hung"
+    }
+  ]
+}

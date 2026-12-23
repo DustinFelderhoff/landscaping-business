@@ -1,0 +1,371 @@
+{
+  "schema": 1,
+  "produced_by": "master-planner",
+  "artifact": "existing-plan",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "site",
+    "existing-trees",
+    "existing-hardscape",
+    "access-context"
+  ],
+  "flags": [
+    "[CONFIRM: slab thickness]",
+    "[CONFIRM: west tree species and ownership]",
+    "[CONFIRM: utilities and hose bib (photo P07 missing)]",
+    "[CONFIRM: field measurements replace this synthetic lot]"
+  ],
+  "units": "ft",
+  "coordinate_frame": "x east, y south, origin NW lot corner",
+  "synthetic": true,
+  "lot": {
+    "w": 64,
+    "h": 52
+  },
+  "objects": [
+    {
+      "id": "site-lot",
+      "type": "lot",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ]
+      },
+      "props": {},
+      "layer": "site"
+    },
+    {
+      "id": "site-house",
+      "type": "house",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 6,
+        "y1": 0,
+        "x2": 58,
+        "y2": 10,
+        "label": "HOUSE"
+      },
+      "props": {},
+      "layer": "site"
+    },
+    {
+      "id": "site-door",
+      "type": "door",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            33,
+            10
+          ],
+          [
+            37,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "back door"
+      },
+      "layer": "site"
+    },
+    {
+      "id": "site-gate",
+      "type": "gate",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            54.5,
+            52
+          ],
+          [
+            57.5,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "gate"
+      },
+      "layer": "site"
+    },
+    {
+      "id": "ex-slab-1",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            33,
+            10
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            45,
+            20
+          ],
+          [
+            33,
+            20
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing concrete pad",
+        "grade": "D",
+        "evidence": [
+          "P02-a",
+          "P02-b"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "heaved, 3/4 in offset at the door threshold, ponds toward the house",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "design-conflict + hazard: new flagstone patio replaces it; offset is a trip hazard"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-slab-2",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            53.5,
+            37
+          ],
+          [
+            58,
+            37
+          ],
+          [
+            58,
+            41
+          ],
+          [
+            53.5,
+            41
+          ]
+        ]
+      },
+      "props": {
+        "label": "old concrete pad",
+        "grade": "C",
+        "evidence": [
+          "P02-c"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "cracked, 1/4 in wide, drains toward the east bed, no offset",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "retain",
+        "alternate_remove": {
+          "reason": "cracked pad sits inside the planting bed; client may prefer it gone",
+          "add_planting": true
+        }
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-tree-1",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4,
+        "y": 5
+      },
+      "props": {
+        "label": "existing tree",
+        "species": "[CONFIRM: deciduous, elm or cottonwood likely]",
+        "trunk_in": 8,
+        "canopy_r_ft": 7,
+        "grade": "B",
+        "evidence": [
+          "P03-a"
+        ],
+        "ownership": "[CONFIRM: may straddle the west property line]",
+        "protect_r_ft": 8,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "retain"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-tree-2",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 38,
+        "y": 48
+      },
+      "props": {
+        "label": "dead tree",
+        "species": "[CONFIRM]",
+        "trunk_in": 7,
+        "canopy_r_ft": 5,
+        "grade": "D",
+        "evidence": [
+          "P03-b"
+        ],
+        "ownership": "client",
+        "protect_r_ft": 0,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "grade D (dead), hazard on the slope"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-fence",
+      "type": "existing-fence",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            52
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            64,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing fence",
+        "grade": "B",
+        "evidence": [
+          "P06-a"
+        ],
+        "condition": "wood privacy west and south, chain link east (synthetic)",
+        "provenance": {
+          "method": "naip-trace",
+          "tolerance_ft": 2
+        },
+        "disposition": "retain"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-fence-panel",
+      "type": "fence-panel-temp",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            44,
+            52
+          ],
+          [
+            52,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "temporary panel removal for machine access",
+        "panels": 1,
+        "reason": "south gate is 3 ft wide; machine access needs one 8 ft panel out and re-hung",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1
+        },
+        "disposition": "temporary"
+      },
+      "layer": "existing"
+    }
+  ],
+  "context_labels": [
+    {
+      "text": "ALLEY (public, about 14 ft wide)",
+      "x": 32,
+      "y": 55.2
+    },
+    {
+      "text": "open view south over the alley [CONFIRM]",
+      "x": 32,
+      "y": 57.2
+    },
+    {
+      "text": "neighbor: 6 ft wood privacy fence",
+      "x": -2.6,
+      "y": 31,
+      "rot": -90
+    },
+    {
+      "text": "neighbor: chain link, open",
+      "x": 66.6,
+      "y": 31,
+      "rot": 90
+    }
+  ],
+  "summary": {
+    "existing_objects": 6,
+    "concrete_sqft": 138,
+    "trees": 2,
+    "fence_lf": 148,
+    "weighting": "footprint area for concrete, canopy area for trees, length x 1 ft for fence",
+    "method_share_pct": {
+      "tape-measure": 27.7,
+      "client-photo-scaled": 44.2,
+      "naip-trace": 28.1
+    }
+  }
+}

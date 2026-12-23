@@ -6,17 +6,24 @@ active_item_id: null
 current_stage: idle
 current_subtask: null
 completed_artifacts:
-  - work/jobs/demo-casper-001/ (34 stage artifacts, run-log.jsonl)
-  - knowledge/ (capabilities, catalog, online price book, cost books, rules, layouts, style, web theme)
-  - agents/ (64 agent specs + instructions), framework/ (schema, 81 artifacts, squads, principles)
+  - work/jobs/demo-casper-001/ (44 stages: 43 pass, 1 skipped; run-log.jsonl; includes 01a-public-site, 01b-photos, 02a-02f existing conditions + 02e-existing/as-is.svg, 03a appetite, 03b removal candidates)
+  - knowledge/ (capabilities, catalog, online price book, cost books, demolition + measurement accuracy + concrete/tree rubrics + photo shot list + public data sources, rules, layouts, style, web theme)
+  - agents/ (61 agent specs + instructions, 8 squads), framework/ (schema, 100 artifacts, squads, principles)
+  - scripts/fetch-public-site.mjs (live public-data fetcher; 7 datasets, Overpass mirror fallback, Google hosts rejected)
+  - work/jobs/live-230-s-beverly-st/ (LIVE public-data walkthrough of 230 S Beverly St, Casper WY 82601: 11 stages, 6 gate-pass / 5 blocked at as-is gate; preliminary as-is SVG + NAIP image + WALKTHROUGH.md; owner personal fields omitted)
+  - scripts/walk-property.mjs (fetches live public data for one address, builds only the artifacts public data supports, runs gates, writes run log)
   - harness/ (opencode, claude-code, generic)
-  - site/ (160 pages, generated), logs/verdicts.jsonl, logs/evals/report.json, logs/evals/web-qa.json, logs/deploy-report.json
-last_updated: 2026-12-22T16:00:00Z
+  - site/ (193 pages, generated, including 16 walkthrough pages under site/walkthrough/), logs/verdicts.jsonl, logs/evals/report.json, logs/evals/web-qa.json, logs/deploy-report.json
+last_updated: 2026-12-22T18:00:00Z
 decisions:
   - "2026-12-22 owner: build in this repo; host HTML from git (GitHub Pages); do not push without owner say-so"
   - "2026-12-22 owner: no real material costs; price from what is online now; owner inputs and APIs come later"
   - "2026-12-22 owner: colored-pencil references = collage at storage.googleapis.com/msgsndr/CgvOgO3743xCjHf2CC1L/media/65f957524d78695697c2e6ac.jpeg"
   - "2026-12-22 builder: demo job is synthetic and script-seeded; subagent models were unavailable so all lanes were built directly"
+  - "2026-12-22 owner (v2): build all existing-conditions gaps — public data intake, client photos, existing trees/concrete inventory, access/context, keep-vs-remove decisions, client appetite, demolition pricing, as-is verification drawing as the first gate — and consolidate agents (64 -> 61)"
+  - "2026-12-22 builder (v2): existing elements default to retain; removals need grade/evidence/approval; optional removals priced as alternates outside tiers; Google Maps/Street View excluded as pipeline inputs; v2 not pushed pending owner say-so"
+  - "2026-12-22 owner: pick a residential suburban house near the company address for a live public-data walkthrough and publish an HTML page for each output"
+  - "2026-12-22 builder: live walkthrough property = 230 S Beverly St, Casper WY 82601 (residential, ~0.8 mi SE of 308 N McKinley; parcel 33791011500500; 157.4 x 50 ft, 7,870 sq ft; OSM house 1,175.6 sq ft); 6/11 stages gate-pass, blocked at existing-verified; no owner personal fields, no Google data"
 ---
 
 # Pipeline State

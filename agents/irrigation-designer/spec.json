@@ -17,7 +17,8 @@
     "site",
     "materials",
     "design-rules",
-    "constraints"
+    "constraints",
+    "existing-plan"
   ],
   "produces": [
     "irrigation"
@@ -54,7 +55,8 @@
       "work/jobs/<job>/02-site.json",
       "knowledge/materials.csv",
       "knowledge/design-rules.md",
-      "work/jobs/<job>/03-constraints.json"
+      "work/jobs/<job>/03-constraints.json",
+      "work/jobs/<job>/02d-existing-plan.json"
     ],
     "write": [
       "work/jobs/<job>/07-irrigation.json"
@@ -74,7 +76,7 @@
   "build_recipe": [
     "Create an agent named \"irrigation-designer\" in your harness; use agents/irrigation-designer/instructions.md as its system prompt.",
     "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/02-site.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json.",
+    "Grant read access to: work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/02-site.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json, work/jobs/<job>/02d-existing-plan.json.",
     "Grant write access only to: work/jobs/<job>/07-irrigation.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs irrigation-designer --job demo-casper-001`; the stage is done only if the gate passes.",

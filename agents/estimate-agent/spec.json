@@ -14,7 +14,9 @@
     "markup",
     "contingency",
     "tax",
-    "capabilities"
+    "capabilities",
+    "appetite",
+    "removal-candidates"
   ],
   "produces": [
     "estimate",
@@ -35,6 +37,11 @@
       "id": "GATE-EST-2",
       "text": "tiers are additive: good <= better <= best",
       "automated": true
+    },
+    {
+      "id": "GATE-EST-3",
+      "text": "alternates are priced separately and are not included in any tier total",
+      "automated": true
     }
   ],
   "permissions": {
@@ -45,7 +52,9 @@
       "knowledge/markup.json",
       "knowledge/contingency.json",
       "knowledge/tax.json",
-      "knowledge/capabilities.json"
+      "knowledge/capabilities.json",
+      "work/jobs/<job>/03a-client-appetite.json",
+      "work/jobs/<job>/03b-removal-candidates.json"
     ],
     "write": [
       "work/jobs/<job>/14-estimate.json",
@@ -66,7 +75,7 @@
   "build_recipe": [
     "Create an agent named \"estimate-agent\" in your harness; use agents/estimate-agent/instructions.md as its system prompt.",
     "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/12-material-costs.json, work/jobs/<job>/13-labor-equipment.json, work/jobs/<job>/11-takeoff.csv, knowledge/markup.json, knowledge/contingency.json, knowledge/tax.json, knowledge/capabilities.json.",
+    "Grant read access to: work/jobs/<job>/12-material-costs.json, work/jobs/<job>/13-labor-equipment.json, work/jobs/<job>/11-takeoff.csv, knowledge/markup.json, knowledge/contingency.json, knowledge/tax.json, knowledge/capabilities.json, work/jobs/<job>/03a-client-appetite.json, work/jobs/<job>/03b-removal-candidates.json.",
     "Grant write access only to: work/jobs/<job>/14-estimate.json, work/jobs/<job>/14-estimate.md. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs estimate-agent --job demo-casper-001`; the stage is done only if the gate passes.",

@@ -30,7 +30,12 @@
     "lighting",
     "water-fire",
     "structures",
-    "recreation"
+    "recreation",
+    "existing-verified",
+    "appetite",
+    "removal-candidates",
+    "existing-plan",
+    "access-context"
   ],
   "produces": [
     "program",
@@ -44,7 +49,10 @@
         "brief",
         "site",
         "constraints",
-        "capabilities"
+        "capabilities",
+        "existing-verified",
+        "appetite",
+        "removal-candidates"
       ],
       "produces": [
         "program"
@@ -60,7 +68,9 @@
         "sun",
         "soil-grading",
         "layout-patterns",
-        "design-rules"
+        "design-rules",
+        "existing-plan",
+        "access-context"
       ],
       "produces": [
         "concept"
@@ -82,7 +92,9 @@
         "water-fire",
         "structures",
         "recreation",
-        "design-rules"
+        "design-rules",
+        "existing-plan",
+        "removal-candidates"
       ],
       "produces": [
         "design-decisions"
@@ -142,7 +154,12 @@
       "work/jobs/<job>/07-lighting.json",
       "work/jobs/<job>/07-water-fire.json",
       "work/jobs/<job>/07-structures.json",
-      "work/jobs/<job>/07-recreation.json"
+      "work/jobs/<job>/07-recreation.json",
+      "work/jobs/<job>/02f-existing-verified.json",
+      "work/jobs/<job>/03a-client-appetite.json",
+      "work/jobs/<job>/03b-removal-candidates.json",
+      "work/jobs/<job>/02d-existing-plan.json",
+      "work/jobs/<job>/02c-access-context.json"
     ],
     "write": [
       "work/jobs/<job>/04-program.json",
@@ -168,7 +185,7 @@
   "build_recipe": [
     "Create an agent named \"lead-designer\" in your harness; use agents/lead-designer/instructions.md as its system prompt.",
     "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/03-constraints.json, knowledge/capabilities.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/07-palette.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/03-constraints.json, knowledge/capabilities.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/07-palette.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json, work/jobs/<job>/02f-existing-verified.json, work/jobs/<job>/03a-client-appetite.json, work/jobs/<job>/03b-removal-candidates.json, work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02c-access-context.json.",
     "Grant write access only to: work/jobs/<job>/04-program.json, work/jobs/<job>/06-concept.json, work/jobs/<job>/08-design-decisions.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs lead-designer --job demo-casper-001`; the stage is done only if the gate passes.",

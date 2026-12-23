@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "produced_by": "client-appetite-agent",
+  "artifact": "appetite",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "ext-client-answers",
+    "existing-verified",
+    "capabilities",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: budget ceiling]"
+  ],
+  "source": "client questionnaire (synthetic)",
+  "budget": {
+    "ceiling": "[CONFIRM: client said flexible]",
+    "band": "medium (published $10,000-$60,000)",
+    "note": "price decides how much of the existing yard gets changed; alternates show the cost of each extra change"
+  },
+  "must_keep": [
+    "west side tree (if it is the client's)",
+    "existing fence",
+    "old east pad unless it is cheap to remove"
+  ],
+  "willing_to_remove": [
+    "the heaved pad at the back door",
+    "the dead tree"
+  ],
+  "disruption_tolerance": "moderate: a few weeks of work is fine; no work in winter",
+  "timeline": "spring [CONFIRM owner install window]",
+  "tiers": [
+    {
+      "id": "good",
+      "statement": "Keep and enhance: keep everything that works; remove only what the design forces or what is a hazard."
+    },
+    {
+      "id": "better",
+      "statement": "Refresh: Good plus the path, slope planting, boulder terrace, and lighting; still keeps the old east pad (see alternates)."
+    },
+    {
+      "id": "best",
+      "statement": "Transform: Better plus pergola, fire pit, and uplighting; the client may also choose the removal alternates."
+    }
+  ],
+  "conflicts": []
+}

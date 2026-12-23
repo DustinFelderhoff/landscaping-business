@@ -18,7 +18,9 @@
     "structures",
     "recreation",
     "site",
-    "zoning"
+    "zoning",
+    "existing-plan",
+    "removal-candidates"
   ],
   "flags": [
     "[CONFIRM: 811 utility locate before any dig]",
@@ -122,6 +124,226 @@
         "label": "gate"
       },
       "layer": "site"
+    },
+    {
+      "id": "ex-slab-1",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            33,
+            10
+          ],
+          [
+            45,
+            10
+          ],
+          [
+            45,
+            20
+          ],
+          [
+            33,
+            20
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing concrete pad",
+        "grade": "D",
+        "evidence": [
+          "P02-a",
+          "P02-b"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "heaved, 3/4 in offset at the door threshold, ponds toward the house",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "design-conflict + hazard: new flagstone patio replaces it; offset is a trip hazard"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-slab-2",
+      "type": "existing-concrete",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            53.5,
+            37
+          ],
+          [
+            58,
+            37
+          ],
+          [
+            58,
+            41
+          ],
+          [
+            53.5,
+            41
+          ]
+        ]
+      },
+      "props": {
+        "label": "old concrete pad",
+        "grade": "C",
+        "evidence": [
+          "P02-c"
+        ],
+        "thickness_in": null,
+        "thickness_note": "[CONFIRM: thickness not visible]",
+        "condition": "cracked, 1/4 in wide, drains toward the east bed, no offset",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1,
+          "by": "estimator (synthetic)"
+        },
+        "disposition": "retain",
+        "alternate_remove": {
+          "reason": "cracked pad sits inside the planting bed; client may prefer it gone",
+          "add_planting": true
+        }
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-tree-1",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4,
+        "y": 5
+      },
+      "props": {
+        "label": "existing tree",
+        "species": "[CONFIRM: deciduous, elm or cottonwood likely]",
+        "trunk_in": 8,
+        "canopy_r_ft": 7,
+        "grade": "B",
+        "evidence": [
+          "P03-a"
+        ],
+        "ownership": "[CONFIRM: may straddle the west property line]",
+        "protect_r_ft": 8,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "retain"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-tree-2",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 38,
+        "y": 48
+      },
+      "props": {
+        "label": "dead tree",
+        "species": "[CONFIRM]",
+        "trunk_in": 7,
+        "canopy_r_ft": 5,
+        "grade": "D",
+        "evidence": [
+          "P03-b"
+        ],
+        "ownership": "client",
+        "protect_r_ft": 0,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "grade D (dead), hazard on the slope"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-fence",
+      "type": "existing-fence",
+      "tier": "good",
+      "geometry": {
+        "kind": "polyline",
+        "points": [
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            52
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            64,
+            10
+          ]
+        ]
+      },
+      "props": {
+        "label": "existing fence",
+        "grade": "B",
+        "evidence": [
+          "P06-a"
+        ],
+        "condition": "wood privacy west and south, chain link east (synthetic)",
+        "provenance": {
+          "method": "naip-trace",
+          "tolerance_ft": 2
+        },
+        "disposition": "retain"
+      },
+      "layer": "existing"
+    },
+    {
+      "id": "ex-fence-panel",
+      "type": "fence-panel-temp",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            44,
+            52
+          ],
+          [
+            52,
+            52
+          ]
+        ]
+      },
+      "props": {
+        "label": "temporary panel removal for machine access",
+        "panels": 1,
+        "reason": "south gate is 3 ft wide; machine access needs one 8 ft panel out and re-hung",
+        "provenance": {
+          "method": "tape-measure",
+          "tolerance_ft": 0.1
+        },
+        "disposition": "temporary"
+      },
+      "layer": "existing"
     },
     {
       "id": "hs-patio",
@@ -3722,8 +3944,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 56,
-        "y": 44
+        "x": 60.5,
+        "y": 44.5
       },
       "props": {
         "bed": "A",
@@ -3748,8 +3970,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 53.5,
-        "y": 39.2
+        "x": 57,
+        "y": 43.9
       },
       "props": {
         "bed": "A",
@@ -3774,8 +3996,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 61.1,
-        "y": 45.9
+        "x": 63.5,
+        "y": 42.6
       },
       "props": {
         "bed": "A",
@@ -3800,8 +4022,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 47.9,
-        "y": 34.3
+        "x": 59.6,
+        "y": 48
       },
       "props": {
         "bed": "A",
@@ -3826,8 +4048,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 49.9,
-        "y": 27.1
+        "x": 59.3,
+        "y": 35.6
       },
       "props": {
         "bed": "A",
@@ -3852,8 +4074,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 59,
-        "y": 48.5
+        "x": 59.7,
+        "y": 49.5
       },
       "props": {
         "bed": "A",
@@ -3873,6 +4095,32 @@
     },
     {
       "id": "pl-100",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 61,
+        "y": 47.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2,
+        "common_name": "May Night salvia",
+        "botanical_name": "Salvia nemorosa May Night",
+        "plant_type": "perennial",
+        "symbol": "spike",
+        "color": "#5a46b0",
+        "container": "1 gal"
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ],
+      "layer": "perennials"
+    },
+    {
+      "id": "pl-101",
       "type": "plant",
       "catalog_id": "PLT-PER-007",
       "tier": "best",
@@ -3898,7 +4146,7 @@
       "layer": "perennials"
     },
     {
-      "id": "pl-101",
+      "id": "pl-102",
       "type": "plant",
       "catalog_id": "PLT-PER-007",
       "tier": "best",
@@ -3906,32 +4154,6 @@
         "kind": "point",
         "x": 62.4,
         "y": 49.7
-      },
-      "props": {
-        "bed": "A",
-        "spread_ft": 2,
-        "common_name": "May Night salvia",
-        "botanical_name": "Salvia nemorosa May Night",
-        "plant_type": "perennial",
-        "symbol": "spike",
-        "color": "#5a46b0",
-        "container": "1 gal"
-      },
-      "rules": [
-        "DR-PLN-01",
-        "DR-PLN-03"
-      ],
-      "layer": "perennials"
-    },
-    {
-      "id": "pl-102",
-      "type": "plant",
-      "catalog_id": "PLT-PER-007",
-      "tier": "best",
-      "geometry": {
-        "kind": "point",
-        "x": 61,
-        "y": 44.2
       },
       "props": {
         "bed": "A",
@@ -5576,6 +5798,6 @@
     },
     "boulders": 9,
     "rotor_heads": 5,
-    "object_count": 171
+    "object_count": 177
   }
 }

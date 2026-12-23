@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "produced_by": "verification-agent",
+  "artifact": "existing-verified",
+  "status": "blocked",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "existing-plan",
+    "existing-render",
+    "site",
+    "photos",
+    "public-site",
+    "ext-client-answers",
+    "measurement-accuracy",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: verify parcel lines and building outline against a field measurement]",
+    "[CONFIRM: city/county high-resolution imagery access]",
+    "[CONFIRM: field measurements replace the tax-map parcel and OSM footprint]",
+    "[CONFIRM: door, gate, fence, and utility locations not observed]",
+    "[CONFIRM: usable yard after setbacks and existing features]",
+    "[CONFIRM: OSM house footprint touches or crosses the north parcel line (OSM offset can be ~2 ft); verify on site]",
+    "[CONFIRM: existing trees and hardscape not inventoried — requires photos and site visit]",
+    "[CONFIRM: parcel lines are tax-map, not a survey]"
+  ],
+  "rule": "No design stage runs until this is verified or verified-with-flags. A blocked status stops the pipeline.",
+  "confirmations": [],
+  "method_shares_pct": {
+    "parcel-line": 87,
+    "osm-outline": 13
+  },
+  "weighting": "lot area weighted to parcel-line; house footprint area weighted to osm-outline",
+  "drawing_checks": [
+    {
+      "id": "CHK-IDS",
+      "pass": true,
+      "detail": "2 drawn ids vs 2 plan objects; missing 0, extra 0, duplicates 0",
+      "objects": []
+    },
+    {
+      "id": "CHK-NORTH",
+      "pass": true,
+      "detail": "north arrow present",
+      "objects": []
+    },
+    {
+      "id": "CHK-SCALE",
+      "pass": true,
+      "detail": "scale bar present",
+      "objects": []
+    },
+    {
+      "id": "CHK-LEGEND",
+      "pass": true,
+      "detail": "legend present",
+      "objects": []
+    },
+    {
+      "id": "CHK-STYLE",
+      "pass": true,
+      "detail": "style tokens used: lawn hatch and paper grain",
+      "objects": []
+    },
+    {
+      "id": "CHK-A11Y",
+      "pass": true,
+      "detail": "svg has role=img and title",
+      "objects": []
+    }
+  ],
+  "photo_coverage": {
+    "required": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "covered": [],
+    "missing": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ]
+  },
+  "blockers": [
+    "0/8 required photo views received",
+    "existing trees not inventoried (0)",
+    "existing hardscape not inventoried (0)",
+    "doors, gates, fences, and utilities not observed",
+    "parcel and building footprint are tax-map / OSM estimates, not field measurements",
+    "client/owner has not confirmed the as-is drawing"
+  ],
+  "downstream": "BLOCKED at the as-is gate: send the client photo shot list (P01-P08), then a site visit (tape, doors, gates, trees, concrete, utilities, ownership). Design, demolition decisions, and pricing do not run yet."
+}

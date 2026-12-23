@@ -10,7 +10,8 @@
     "climate",
     "sun",
     "design-rules",
-    "constraints"
+    "constraints",
+    "existing-trees"
   ],
   "flags": [],
   "objects": [

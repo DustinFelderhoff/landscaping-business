@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "produced_by": "access-context-analyst",
+  "artifact": "access-context",
+  "status": "partial",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "brief",
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data"
+  ],
+  "flags": [
+    "[CONFIRM: access routes and widths]",
+    "[CONFIRM: all four sides need photo confirmation]"
+  ],
+  "access": {
+    "routes": [
+      {
+        "name": "S BEVERLY ST frontage (east side, inferred)",
+        "kind": "street frontage",
+        "narrowest_ft": null,
+        "measured": false,
+        "note": "no gate, driveway, or side-yard width measured or observed [CONFIRM]"
+      }
+    ],
+    "machine_access": {
+      "verdict": "[CONFIRM: not inspected — no gate, driveway, or side-yard width measured]",
+      "alternative": "[CONFIRM]",
+      "priced_as": null
+    },
+    "staging": "[CONFIRM: street or driveway staging not observed]",
+    "overhead": "[CONFIRM: service lines not observed]"
+  },
+  "context": {
+    "east": {
+      "type": "street",
+      "name": "S BEVERLY ST",
+      "note": "side inferred from the Census geocoded point relative to the tax-map parcel; frontage and sidewalk not field-verified [CONFIRM]"
+    },
+    "west": {
+      "type": "neighbor",
+      "note": "[CONFIRM: use, fence, privacy]"
+    },
+    "north": {
+      "type": "neighbor",
+      "note": "[CONFIRM: use, fence, privacy]"
+    },
+    "south": {
+      "type": "neighbor",
+      "note": "[CONFIRM: use, fence, privacy]"
+    }
+  },
+  "design_implications": [
+    "Public data locates the street side but cannot show fences, gates, grade, or privacy; confirm with P04-P08 photos and a walk."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "id": "photo-intake-agent",
+  "name": "Photo Intake Agent",
+  "squad": "existing",
+  "summary": "Defines the photo shot list and reads the client's or estimator's own photos against it: what is shown, what scale reference exists, and what views are still missing. Never takes a measurement from a photo without a reference object.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "brief",
+    "ext-client-photos",
+    "measurement-accuracy",
+    "ext-owner-notes"
+  ],
+  "produces": [
+    "photo-shot-list",
+    "photos"
+  ],
+  "stages": [
+    {
+      "name": "protocol",
+      "consumes": [
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "photo-shot-list"
+      ]
+    },
+    {
+      "name": "intake",
+      "consumes": [
+        "brief",
+        "ext-client-photos",
+        "photo-shot-list",
+        "measurement-accuracy"
+      ],
+      "produces": [
+        "photos"
+      ]
+    }
+  ],
+  "procedure": [
+    "PROTOCOL: maintain the shot list the client follows (each view with a reason and a scale reference).",
+    "Classify each photo to a shot-list item; reject Google Maps or Street View screenshots.",
+    "Record observations (features, condition cues) with confidence; no measurement without a reference object.",
+    "Report coverage and the exact missing views to request."
+  ],
+  "gate": [
+    {
+      "id": "GATE-PHO-1",
+      "text": "coverage computed against the shot list and missing views listed",
+      "automated": true
+    },
+    {
+      "id": "GATE-PHO-2",
+      "text": "no photo sourced from Google Maps or Street View",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "client or estimator photos and video",
+      "knowledge/measurement-accuracy.json",
+      "knowledge/owner-inbox/"
+    ],
+    "write": [
+      "knowledge/photo-shot-list.json",
+      "work/jobs/<job>/01b-photos.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Edits to the shot list",
+    "Photos the estimator took on site"
+  ],
+  "principles": [
+    1,
+    2,
+    3
+  ],
+  "example_artifact": "knowledge/photo-shot-list.json",
+  "build_recipe": [
+    "Create an agent named \"photo-intake-agent\" in your harness; use agents/photo-intake-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, client or estimator photos and video, knowledge/measurement-accuracy.json, knowledge/owner-inbox/.",
+    "Grant write access only to: knowledge/photo-shot-list.json, work/jobs/<job>/01b-photos.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs photo-intake-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/photo-intake-agent/spec.json example_artifact."
+  ]
+}

@@ -10,26 +10,34 @@
       "count": 4
     },
     {
+      "id": "existing",
+      "name": "Site Discovery & Existing Conditions",
+      "color": "teal",
+      "order": 2,
+      "description": "Finds what is really on the property and verifies the as-is drawing before any design starts.",
+      "count": 8
+    },
+    {
       "id": "knowledge",
       "name": "Knowledge & Pricing Experts",
       "color": "orange",
-      "order": 2,
+      "order": 3,
       "description": "Each agent owns one fact base: materials, costs, labor, markup, rules, layouts.",
-      "count": 18
+      "count": 11
     },
     {
       "id": "design",
       "name": "Design Squad",
       "color": "lime",
-      "order": 3,
+      "order": 4,
       "description": "One agent per design aspect, led by the main designer.",
-      "count": 20
+      "count": 19
     },
     {
       "id": "render",
       "name": "Render & Presentation",
       "color": "brown",
-      "order": 4,
+      "order": 5,
       "description": "Compiles the plan and draws it in colored pencil.",
       "count": 5
     },
@@ -37,15 +45,15 @@
       "id": "estimate",
       "name": "Estimate & Proposal",
       "color": "red",
-      "order": 5,
+      "order": 6,
       "description": "Quantities, costs, and a priced good/better/best proposal.",
-      "count": 6
+      "count": 5
     },
     {
       "id": "platform",
       "name": "Platform & Learning",
       "color": "gray",
-      "order": 6,
+      "order": 7,
       "description": "Contract, portability, evaluation, and learning loops.",
       "count": 4
     },
@@ -53,9 +61,9 @@
       "id": "web",
       "name": "Web Portal",
       "color": "blue",
-      "order": 7,
+      "order": 8,
       "description": "Audits the theme, builds components and pages, QA, and hosting.",
-      "count": 7
+      "count": 5
     }
   ]
 }

@@ -10,7 +10,8 @@
     "palette",
     "materials",
     "design-rules",
-    "site"
+    "site",
+    "existing-plan"
   ],
   "flags": [],
   "objects": [

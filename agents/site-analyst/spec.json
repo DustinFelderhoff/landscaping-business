@@ -9,7 +9,10 @@
   "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
   "consumes": [
     "brief",
-    "ext-site-data"
+    "ext-site-data",
+    "public-site",
+    "photos",
+    "measurement-accuracy"
   ],
   "produces": [
     "site"
@@ -39,7 +42,10 @@
   "permissions": {
     "read": [
       "work/jobs/<job>/01-brief.json",
-      "site photos, measurements, survey"
+      "site photos, measurements, survey",
+      "work/jobs/<job>/01a-public-site.json",
+      "work/jobs/<job>/01b-photos.json",
+      "knowledge/measurement-accuracy.json"
     ],
     "write": [
       "work/jobs/<job>/02-site.json"
@@ -59,7 +65,7 @@
   "build_recipe": [
     "Create an agent named \"site-analyst\" in your harness; use agents/site-analyst/instructions.md as its system prompt.",
     "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/01-brief.json, site photos, measurements, survey.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, site photos, measurements, survey, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/01b-photos.json, knowledge/measurement-accuracy.json.",
     "Grant write access only to: work/jobs/<job>/02-site.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs site-analyst --job demo-casper-001`; the stage is done only if the gate passes.",

@@ -12,7 +12,8 @@
     "site",
     "ext-jurisdiction-rules",
     "design-rules",
-    "owner-decisions"
+    "owner-decisions",
+    "public-site"
   ],
   "produces": [
     "constraints"
@@ -40,7 +41,8 @@
       "work/jobs/<job>/02-site.json",
       "HOA / utility / permit information",
       "knowledge/design-rules.md",
-      "knowledge/owner-decisions.jsonl"
+      "knowledge/owner-decisions.jsonl",
+      "work/jobs/<job>/01a-public-site.json"
     ],
     "write": [
       "work/jobs/<job>/03-constraints.json"
@@ -60,7 +62,7 @@
   "build_recipe": [
     "Create an agent named \"constraints-agent\" in your harness; use agents/constraints-agent/instructions.md as its system prompt.",
     "Set model class \"fast\" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, HOA / utility / permit information, knowledge/design-rules.md, knowledge/owner-decisions.jsonl.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, HOA / utility / permit information, knowledge/design-rules.md, knowledge/owner-decisions.jsonl, work/jobs/<job>/01a-public-site.json.",
     "Grant write access only to: work/jobs/<job>/03-constraints.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs constraints-agent --job demo-casper-001`; the stage is done only if the gate passes.",

@@ -7,7 +7,7 @@ Single source of truth for every build lane. If a lane brief and this file disag
 A static HTML portal, hosted on GitHub Pages from this repo, that shows how a **multi-agent design-to-price system** would work for **SilverScapes Landscaping** (Casper, WY; https://silverscapeslandscaping.com). It must:
 
 1. Show every agent: what it does, how to build it, what artifacts it consumes, what artifact it produces, with drill-down to the raw spec, instructions, schema, gate, and a sample artifact.
-2. Show one end-to-end demo job: brief -> design layers -> master plan -> **colored-pencil 2D plan** -> takeoff -> priced estimate (good/better/best) -> review.
+2. Show one end-to-end demo job: brief -> public data + client photos -> existing conditions -> **as-is (existing) drawing verified by the client** -> design layers -> master plan -> **colored-pencil 2D plan** -> takeoff (with demolition) -> priced estimate (good/better/best plus optional alternates) -> review.
 3. Be harness-portable. OpenCode Go is today's runner; the source of truth is plain files (JSON, Markdown, Node), and an adapter compiles them for any harness.
 
 This is a **demo of how it would work**, not production. The demo run uses seeded artifacts produced by deterministic scripts, not live LLM calls. The portal must say so plainly.
@@ -51,8 +51,9 @@ knowledge/                           # long-lived company knowledge artifacts (o
 knowledge/web/                       # website theme audit + design tokens
 knowledge/style/                     # colored-pencil style spec
 work/jobs/demo-casper-001/           # the one synthetic demo job; numbered stage artifacts
-scripts/lib/price-plan.mjs           # deterministic pricing (+ tests)
-scripts/lib/pencil-render.mjs        # deterministic master-plan -> colored-pencil SVG
+scripts/lib/price-plan.mjs           # deterministic takeoff + pricing incl. demolition and alternates (+ tests)
+scripts/lib/pencil-render.mjs        # deterministic plan -> colored-pencil SVG (proposed and as-is modes)
+scripts/fetch-public-site.mjs        # live public-data fetcher (Census, WY parcels, 3DEP, SSURGO, FEMA, OSM, NAIP); never Google
 scripts/validate-framework.mjs       # roster/artifact/graph consistency gate
 scripts/run-demo.mjs                 # regenerates the demo job artifacts deterministically
 scripts/adapt-harness.mjs            # compile agents/ for opencode | claude-code | generic-json
@@ -73,24 +74,28 @@ Autonomy modes:
 - **autonomous**: agent may refresh approved sources; changes append to a change log; price-affecting changes raise a review flag unless pre-authorized.
 Owner input always wins; conflicts surface as visible flags, never silent overwrites.
 
-## 7. Roster (64 agents; ids are final)
+## 7. Roster (61 agents; ids are final)
 
 **Intake & Orchestration (4):** `job-orchestrator`, `owner-input-agent`, `intake-agent`, `constraints-agent`
 
-**Design squad (20)** — `lead-designer` is the main designer and owns the master plan; every other design agent owns one aspect and hands a layer artifact to it:
-`lead-designer`, `site-analyst`, `climate-zone-advisor` (Casper: USDA ~4b-5a, wind, snow, short season), `sun-microclimate-analyst`, `soil-grading-drainage-agent`, `circulation-agent`, `spatial-zoning-agent`, `materials-palette-agent`, `hardscape-designer` (pavers, flagstone, patios, edging), `retaining-wall-terrace-designer` (boulders, walls, slope), `planting-designer`, `tree-shrub-specialist`, `perennial-color-specialist`, `lawn-turf-specialist`, `irrigation-designer`, `lighting-designer`, `water-feature-fire-pit-designer`, `structures-designer` (pergolas, outdoor kitchens), `recreation-areas-designer` (play/sport), `design-reviewer`
+**Site Discovery & Existing Conditions (8):** `public-site-data-agent` (free public sources only; never Google Maps/Street View), `photo-intake-agent` (shot list and photo records), `existing-trees-agent`, `existing-hardscape-agent`, `access-context-analyst`, `verification-agent` (as-is gate), `client-appetite-agent`, `demolition-decision-agent` (keep by default; removal needs evidence and approval)
 
-**Render & Presentation (5):** `style-reference-agent`, `master-planner` (compiles layers to plan geometry), `pencil-renderer`, `render-reviewer`, `presentation-agent`
+**Design squad (19)** — `lead-designer` is the main designer and owns the master plan; every other design agent owns one aspect and hands a layer artifact to it:
+`lead-designer`, `site-analyst`, `climate-microclimate-analyst` (Casper: USDA ~4b-5a, wind, snow, short season, sun/microclimate), `soil-grading-drainage-agent`, `circulation-agent`, `spatial-zoning-agent`, `materials-palette-agent`, `hardscape-designer` (pavers, flagstone, patios, edging), `retaining-wall-terrace-designer` (boulders, walls, slope), `planting-designer`, `tree-shrub-specialist`, `perennial-color-specialist`, `lawn-turf-specialist`, `irrigation-designer`, `lighting-designer`, `water-feature-fire-pit-designer`, `structures-designer` (pergolas, outdoor kitchens), `recreation-areas-designer` (play/sport), `design-reviewer`
 
-**Knowledge & Pricing Experts (18):** `capability-agent`, `material-list-agent`, `supplier-availability-agent`, `plant-catalog-agent`, `online-price-research-agent`, `material-cost-agent`, `waste-factor-agent`, `labor-rate-agent`, `labor-production-agent`, `equipment-agent`, `base-prep-agent`, `disposal-agent`, `mobilization-agent`, `markup-agent`, `contingency-agent`, `tax-agent`, `layout-pattern-agent`, `design-rules-agent`
+**Render & Presentation (5):** `style-reference-agent`, `master-planner` (draws the as-is plan, then compiles proposed layers to plan geometry), `pencil-renderer` (as-is and proposed modes), `render-reviewer`, `presentation-agent`
 
-**Estimate & Proposal (6):** `takeoff-agent`, `material-pricing-agent`, `labor-equipment-pricing-agent`, `estimate-agent`, `estimate-reviewer`, `proposal-agent`
+**Knowledge & Pricing Experts (11, consolidated):** `capability-agent`, `material-list-agent`, `supplier-availability-agent`, `plant-catalog-agent`, `price-book-agent` (online research + material cost book), `install-methods-agent` (waste factors + base prep), `labor-agent` (rates + production), `site-operations-cost-agent` (equipment + disposal + mobilization + demolition), `commercial-terms-agent` (markup + contingency + tax), `layout-pattern-agent`, `design-rules-agent`
+
+**Estimate & Proposal (5):** `takeoff-agent`, `cost-build-agent` (material pricing + labor/equipment pricing), `estimate-agent`, `estimate-reviewer`, `proposal-agent`
 
 **Platform & Learning (4):** `schema-steward`, `harness-adapter-agent`, `reflection-agent`, `eval-agent`
 
-**Web Portal (7):** `website-theme-agent`, `component-library-agent`, `portal-information-architect`, `page-composer-agent`, `artifact-publisher-agent`, `web-qa-agent`, `deploy-agent`
+**Web Portal (5, consolidated):** `website-theme-agent`, `component-library-agent`, `portal-composer-agent` (IA + page composition + publishing), `web-qa-agent`, `deploy-agent`
 
-A typical job activates ~25-35 of these; conditional agents (irrigation, lighting, water/fire, structures, recreation, retaining wall) skip when out of scope.
+A typical job activates ~30-40 of these; conditional agents (irrigation, lighting, water/fire, structures, recreation, retaining wall) skip when out of scope.
+
+**Existing-conditions rules (fatal):** the as-is drawing (`02d` existing plan -> `02e-existing/as-is.svg` -> `02f-existing-verified`) is the first gate; no design stage runs until it is `verified` or `verified-with-flags`. Every existing element defaults to **retain**; removal requires a grade D (or C with design conflict/client request), photo/measurement evidence, confirmed ownership (trees), client approval, and a priced alternate showing the delta. Required removals go in every tier; optional removals are priced as `alt:<object>` lines and excluded from tier totals (marginal pricing: no base mobilization or haul). Facts from methods with > 0.5 ft tolerance cannot be used in a firm quote.
 
 ## 8. The seven principles (each must be demonstrably enforced, with a file/command behind it)
 
@@ -98,7 +103,7 @@ A typical job activates ~25-35 of these; conditional agents (irrigation, lightin
 
 ## 9. Demo job
 
-`work/jobs/demo-casper-001/` — a **synthetic** residential backyard in Casper, WY (~60 x 40 ft usable rear yard behind a house, south-facing slope of a few feet, existing lawn, wind from the west). Scope: flagstone patio, curved planting beds with Wyoming-hardy shrubs/perennials, boulder terrace on the slope, lawn (sod), drip irrigation, landscape lighting, a fire pit, and a pergola. Three tiers: good / better / best. Numbered stage artifacts `01-brief.json` ... through `17-client-sheet.html`, plus `reviews/` and `logs/`.
+`work/jobs/demo-casper-001/` — a **synthetic** residential backyard in Casper, WY (64 x 52 ft corner lot: house behind, south-facing slope toward a public alley, existing fence, two trees, two concrete pads, wind from the west). Scope: flagstone patio, curved planting beds with Wyoming-hardy shrubs/perennials, boulder terrace on the slope, lawn (sod), drip irrigation, landscape lighting, a fire pit, and a pergola. Three tiers: good / better / best, plus an optional alternate (remove the old east pad and plant). Stage artifacts `01-brief.json` ... through `16-client-sheet.html`, including `01a-public-site`, `01b-photos`, `02a`-`02f` existing conditions and `02e-existing/as-is.svg`, `03a-client-appetite`, `03b-removal-candidates`, plus `logs/`.
 
 ## 10. Quality bar
 

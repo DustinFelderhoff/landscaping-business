@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "produced_by": "constraints-agent",
+  "artifact": "constraints",
+  "status": "partial",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "brief",
+    "site",
+    "ext-jurisdiction-rules",
+    "design-rules",
+    "owner-decisions",
+    "public-site"
+  ],
+  "flags": [
+    "[CONFIRM: 811]",
+    "[CONFIRM: permits and setbacks]",
+    "[CONFIRM: HOA]",
+    "[CONFIRM: access]"
+  ],
+  "utilities": {
+    "call_811": "[CONFIRM: Wyoming 811 locate not requested; no dig until marked]",
+    "note": "no dig until marked"
+  },
+  "setbacks": "[CONFIRM: Casper zoning setbacks for this parcel not looked up]",
+  "hoa": "[CONFIRM: HOA presence]",
+  "permits": [
+    {
+      "item": "any structure or hardscape",
+      "status": "[CONFIRM: permit requirements not looked up]"
+    }
+  ],
+  "access": {
+    "gate_width_ft": "[CONFIRM]",
+    "note": "access routes not observed; see 02c"
+  },
+  "season": "Casper: frozen ground blocks planting, sod, and trenching in winter [CONFIRM install window]",
+  "risk_class": "medium",
+  "constraints": [
+    {
+      "id": "CON-1",
+      "text": "[CONFIRM: call 811 before any digging]"
+    },
+    {
+      "id": "CON-2",
+      "text": "[CONFIRM: setbacks and permits not yet checked]"
+    },
+    {
+      "id": "CON-3",
+      "text": "[CONFIRM: HOA covenants not yet checked]"
+    },
+    {
+      "id": "CON-4",
+      "text": "[CONFIRM: access width and staging not observed]"
+    }
+  ]
+}

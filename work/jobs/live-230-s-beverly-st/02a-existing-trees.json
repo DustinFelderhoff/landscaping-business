@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "produced_by": "existing-trees-agent",
+  "artifact": "existing-trees",
+  "status": "blocked-awaiting-photos",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "tree-rubric",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: tree inventory requires P03 photos and a site visit]",
+    "[CONFIRM: ownership of any tree near a property line]"
+  ],
+  "rubric": "knowledge/tree-rubric.json",
+  "trees": [],
+  "notes": [
+    "Public aerial imagery (NAIP, about 1-2 ft pixels) can show canopy blobs but cannot resolve species, trunk diameter, condition grade, or ownership.",
+    "No tree is recorded from imagery alone. Request P03 photos and a site visit."
+  ]
+}

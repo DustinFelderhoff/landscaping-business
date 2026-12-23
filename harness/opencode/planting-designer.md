@@ -41,6 +41,7 @@ Sets the planting strategy: beds, layering, bloom sequence, sun/water zoning. Ha
 | `plants` | `knowledge/plants.csv` | Casper-suited plant palette with size, sun, water, pencil symbol. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
 | `layout-patterns` | `knowledge/layout-patterns.json` | Proven layout patterns distilled from references. |
+| `existing-trees` | `work/jobs/<job>/02a-existing-trees.json` | Inventory of existing trees: position, species, trunk, health grade, ownership, protection zone, default disposition. |
 
 ## Produces
 
@@ -93,7 +94,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "planting-designer" in your harness; use agents/planting-designer/instructions.md as its system prompt.
 2. Set model class "heavy" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/plants.csv, knowledge/design-rules.md, knowledge/layout-patterns.json.
+3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/plants.csv, knowledge/design-rules.md, knowledge/layout-patterns.json, work/jobs/<job>/02a-existing-trees.json.
 4. Grant write access only to: work/jobs/<job>/07-planting.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs planting-designer --job demo-casper-001`; the stage is done only if the gate passes.

@@ -34,8 +34,11 @@ for (const f of files) {
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]); const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) add('dup-id', [...new Set(dup)].join(', '));
 }
 // ---- svg well-formedness (the render must parse: duplicate attributes etc.) ----
-const svgPath = join(site, 'raw/work/jobs/demo-casper-001/09-render/plan.svg');
-if (existsSync(svgPath)) { const s = readFileSync(svgPath, 'utf8'); for (const t of s.matchAll(/<[a-zA-Z][^>]*>/g)) { const attrs = [...t[0].matchAll(/\s([a-zA-Z:-]+)=/g)].map((m) => m[1]); const d = attrs.filter((a, i) => attrs.indexOf(a) !== i); if (d.length) issues.push({ page: 'plan.svg', type: 'svg', msg: `duplicate attribute ${d[0]} in ${t[0].slice(0, 60)}` }); } }
+for (const [name, svgPath] of [['plan.svg', join(site, 'raw/work/jobs/demo-casper-001/09-render/plan.svg')], ['as-is.svg', join(site, 'raw/work/jobs/demo-casper-001/02e-existing/as-is.svg')]]) {
+  if (!existsSync(svgPath)) continue; const s = readFileSync(svgPath, 'utf8');
+  if (!/role="img"/.test(s) || !/<title>/.test(s)) issues.push({ page: name, type: 'svg', msg: 'missing role=img or title' });
+  for (const t of s.matchAll(/<[a-zA-Z][^>]*>/g)) { const attrs = [...t[0].matchAll(/\s([a-zA-Z:-]+)=/g)].map((m) => m[1]); const d = attrs.filter((a, i) => attrs.indexOf(a) !== i); if (d.length) issues.push({ page: name, type: 'svg', msg: `duplicate attribute ${d[0]} in ${t[0].slice(0, 60)}` }); }
+}
 // ---- contrast of declared pairs ----
 const tokens = JSON.parse(readFileSync(join(root, 'knowledge/web/design-tokens.json'), 'utf8')).portal; const V = (k) => tokens[k].value;
 const lum = (h) => { const n = parseInt(h.slice(1), 16); const [r, g, b] = [16, 8, 0].map((s) => { const v = ((n >> s) & 255) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };

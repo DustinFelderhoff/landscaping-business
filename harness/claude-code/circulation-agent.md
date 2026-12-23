@@ -24,6 +24,8 @@ Plans the path network: every door and gate connects, widths meet rules, routes 
 | `zoning` | `work/jobs/<job>/05-zoning.json` | Use zones laid out on the site. |
 | `constraints` | `work/jobs/<job>/03-constraints.json` | Setbacks, utilities, permits, HOA, access. Unknowns flagged [CONFIRM]. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
+| `existing-plan` | `work/jobs/<job>/02d-existing-plan.json` | The as-is plan: site, house, and every existing object with provenance and tolerance. |
+| `access-context` | `work/jobs/<job>/02c-access-context.json` | Ingress (gates, widths, machine access, staging) and context (alley, view, privacy, neighbors). |
 
 ## Produces
 
@@ -75,7 +77,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "circulation-agent" in your harness; use agents/circulation-agent/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/04-program.json, work/jobs/<job>/02-site.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/03-constraints.json, knowledge/design-rules.md.
+3. Grant read access to: work/jobs/<job>/04-program.json, work/jobs/<job>/02-site.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/03-constraints.json, knowledge/design-rules.md, work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02c-access-context.json.
 4. Grant write access only to: work/jobs/<job>/05-circulation.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs circulation-agent --job demo-casper-001`; the stage is done only if the gate passes.

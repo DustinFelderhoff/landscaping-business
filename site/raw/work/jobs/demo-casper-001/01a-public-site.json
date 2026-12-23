@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "produced_by": "public-site-data-agent",
+  "artifact": "public-site",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "ext-public-data",
+    "public-data-sources",
+    "measurement-accuracy"
+  ],
+  "flags": [],
+  "note": "SYNTHETIC. The tested live sources are listed in knowledge/public-data-sources.json.",
+  "address": "[CONFIRM: street address] (synthetic)",
+  "data": {
+    "parcel": {
+      "value": {
+        "polygon": [
+          [
+            0,
+            0
+          ],
+          [
+            64,
+            0
+          ],
+          [
+            64,
+            52
+          ],
+          [
+            0,
+            52
+          ]
+        ],
+        "parcel_number": "[synthetic]",
+        "site_address": "[synthetic]",
+        "area_sqft": 3328
+      },
+      "source": "SYNTHETIC fixture standing in for Wyoming State Lands Parcels2025; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "parcel-line",
+      "tolerance_ft": null,
+      "uncalibrated": true
+    },
+    "building_footprint": {
+      "value": {
+        "rect": {
+          "x1": 6,
+          "y1": 0,
+          "x2": 58,
+          "y2": 10,
+          "label": "HOUSE"
+        }
+      },
+      "source": "SYNTHETIC fixture standing in for a NAIP trace or OpenStreetMap outline; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "naip-trace",
+      "tolerance_ft": 2
+    },
+    "terrain": {
+      "value": {
+        "fall_direction": "south",
+        "drop_ft_across_yard": 3
+      },
+      "source": "SYNTHETIC fixture standing in for USGS 3DEP 1 m elevation; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "3dep-1m",
+      "tolerance_ft": null,
+      "uncalibrated": true
+    },
+    "soil": {
+      "value": {
+        "map_unit": "[CONFIRM: lookup at the real address]",
+        "note": "general only; a soil test is still needed"
+      },
+      "source": "SYNTHETIC fixture standing in for NRCS SSURGO; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "ssurgo",
+      "tolerance_ft": null
+    },
+    "flood": {
+      "value": {
+        "zone": "[CONFIRM: lookup at the real address]"
+      },
+      "source": "SYNTHETIC fixture standing in for FEMA NFHL; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "fema-nfhl",
+      "tolerance_ft": null
+    },
+    "imagery": {
+      "value": {
+        "naip": "aerial image not fetched in the synthetic job",
+        "pixel_ft": "1-2"
+      },
+      "source": "SYNTHETIC fixture standing in for USGS NAIP; a real job runs scripts/fetch-public-site.mjs",
+      "retrieved": "2026-12-22",
+      "method": "naip-trace",
+      "tolerance_ft": 2
+    }
+  },
+  "not_fetched": [
+    "county/city 3-inch orthoimagery and 1 ft contours (access and license unconfirmed)",
+    "building year, size, and condition (assessor tool; not in the state parcel layer)"
+  ],
+  "source_check": {
+    "not_allowed_used": [],
+    "rule": "Google Maps and Street View content is not a pipeline input"
+  }
+}

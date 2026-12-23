@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "count": 64,
+  "count": 61,
   "agents": [
     {
       "id": "job-orchestrator",
@@ -24,14 +24,6 @@
     },
     {
       "id": "site-analyst",
-      "squad": "design"
-    },
-    {
-      "id": "climate-zone-advisor",
-      "squad": "design"
-    },
-    {
-      "id": "sun-microclimate-analyst",
       "squad": "design"
     },
     {
@@ -135,54 +127,6 @@
       "squad": "knowledge"
     },
     {
-      "id": "online-price-research-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "material-cost-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "waste-factor-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "labor-rate-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "labor-production-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "equipment-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "base-prep-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "disposal-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "mobilization-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "markup-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "contingency-agent",
-      "squad": "knowledge"
-    },
-    {
-      "id": "tax-agent",
-      "squad": "knowledge"
-    },
-    {
       "id": "layout-pattern-agent",
       "squad": "knowledge"
     },
@@ -192,14 +136,6 @@
     },
     {
       "id": "takeoff-agent",
-      "squad": "estimate"
-    },
-    {
-      "id": "material-pricing-agent",
-      "squad": "estimate"
-    },
-    {
-      "id": "labor-equipment-pricing-agent",
       "squad": "estimate"
     },
     {
@@ -239,24 +175,76 @@
       "squad": "web"
     },
     {
-      "id": "portal-information-architect",
-      "squad": "web"
-    },
-    {
-      "id": "artifact-publisher-agent",
-      "squad": "web"
-    },
-    {
-      "id": "page-composer-agent",
-      "squad": "web"
-    },
-    {
       "id": "web-qa-agent",
       "squad": "web"
     },
     {
       "id": "deploy-agent",
       "squad": "web"
+    },
+    {
+      "id": "commercial-terms-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "site-operations-cost-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "install-methods-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "labor-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "price-book-agent",
+      "squad": "knowledge"
+    },
+    {
+      "id": "climate-microclimate-analyst",
+      "squad": "design"
+    },
+    {
+      "id": "cost-build-agent",
+      "squad": "estimate"
+    },
+    {
+      "id": "portal-composer-agent",
+      "squad": "web"
+    },
+    {
+      "id": "public-site-data-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "photo-intake-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "existing-trees-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "existing-hardscape-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "access-context-analyst",
+      "squad": "existing"
+    },
+    {
+      "id": "verification-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "client-appetite-agent",
+      "squad": "existing"
+    },
+    {
+      "id": "demolition-decision-agent",
+      "squad": "existing"
     }
   ]
 }

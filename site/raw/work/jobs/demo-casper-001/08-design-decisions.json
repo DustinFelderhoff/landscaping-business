@@ -18,7 +18,9 @@
     "water-fire",
     "structures",
     "recreation",
-    "design-rules"
+    "design-rules",
+    "existing-plan",
+    "removal-candidates"
   ],
   "flags": [],
   "decisions": [

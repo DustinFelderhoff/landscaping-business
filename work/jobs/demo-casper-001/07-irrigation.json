@@ -13,7 +13,8 @@
     "site",
     "materials",
     "design-rules",
-    "constraints"
+    "constraints",
+    "existing-plan"
   ],
   "flags": [
     "[CONFIRM: water source/pressure]",

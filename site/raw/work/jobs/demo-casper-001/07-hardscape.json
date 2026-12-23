@@ -12,7 +12,8 @@
     "soil-grading",
     "materials",
     "design-rules",
-    "layout-patterns"
+    "layout-patterns",
+    "existing-plan"
   ],
   "flags": [],
   "objects": [

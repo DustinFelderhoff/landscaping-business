@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "produced_by": "existing-trees-agent",
+  "artifact": "existing-trees",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "tree-rubric",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: species of the west tree]",
+    "[CONFIRM: ownership of the west tree (may straddle the property line)]"
+  ],
+  "rubric": "knowledge/tree-rubric.json",
+  "trees": [
+    {
+      "id": "ex-tree-1",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 4,
+        "y": 5
+      },
+      "props": {
+        "label": "existing tree",
+        "species": "[CONFIRM: deciduous, elm or cottonwood likely]",
+        "trunk_in": 8,
+        "canopy_r_ft": 7,
+        "grade": "B",
+        "evidence": [
+          "P03-a"
+        ],
+        "ownership": "[CONFIRM: may straddle the west property line]",
+        "protect_r_ft": 8,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "retain"
+      }
+    },
+    {
+      "id": "ex-tree-2",
+      "type": "existing-tree",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 38,
+        "y": 48
+      },
+      "props": {
+        "label": "dead tree",
+        "species": "[CONFIRM]",
+        "trunk_in": 7,
+        "canopy_r_ft": 5,
+        "grade": "D",
+        "evidence": [
+          "P03-b"
+        ],
+        "ownership": "client",
+        "protect_r_ft": 0,
+        "provenance": {
+          "method": "client-photo-scaled",
+          "tolerance_ft": 1,
+          "by": "client (synthetic)"
+        },
+        "disposition": "remove-required",
+        "reason": "grade D (dead), hazard on the slope"
+      }
+    }
+  ],
+  "notes": [
+    "Default disposition is retain. The dead tree is the only removal, and it is a hazard (grade D).",
+    "Root protection radius = 1 ft per inch of trunk; no trenching inside it."
+  ]
+}

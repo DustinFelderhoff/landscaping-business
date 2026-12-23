@@ -13,7 +13,7 @@ export function design_checks(master, kb) {
   const add = (id, rule, pass, detail, objects = []) => cks.push({ id, rule, pass: !!pass, detail, objects });
   const catalogOk = (o) => !o.catalog_id || kb.materials.has(o.catalog_id) || kb.plants.has(o.catalog_id);
   add('CHK-CAT', 'catalog', O.every(catalogOk), 'every catalog_id exists in materials.csv or plants.csv', O.filter((o) => !catalogOk(o)).map((o) => o.id));
-  const costed = O.filter((o) => !['lot', 'house', 'door', 'gate', 'furniture', 'terrace-line', 'drip-zone'].includes(o.type));
+  const costed = O.filter((o) => !['lot', 'house', 'door', 'gate', 'furniture', 'terrace-line', 'drip-zone', 'existing-concrete', 'existing-tree', 'existing-fence', 'fence-panel-temp'].includes(o.type));
   add('CHK-CAT2', 'catalog', costed.every((o) => o.catalog_id || ['pipe-route'].includes(o.type) ), 'every costed object has a catalog_id', costed.filter((o) => !o.catalog_id).map((o) => o.id));
   const pts = (o) => (o.geometry.points ?? (o.geometry.x !== undefined ? [[o.geometry.x, o.geometry.y]] : o.geometry.cx !== undefined ? [[o.geometry.cx, o.geometry.cy]] : o.geometry.x1 !== undefined ? [[o.geometry.x1, o.geometry.y1], [o.geometry.x2, o.geometry.y2]] : []));
   const outside = O.filter((o) => pts(o).some((p) => !pointInPolygon([Math.min(Math.max(p[0], 0.01), 63.99), Math.min(Math.max(p[1], 0.01), 51.99)], lot)));
@@ -52,6 +52,21 @@ export function design_checks(master, kb) {
   add('CHK-IRR', 'DR-IRR-04', drip.length >= 1 && emitters > 0, `${emitters} plants each get an emitter on ${drip.length} drip zones`, drip.map((o) => o.id));
   const sep = O.filter((o) => o.type === 'sprinkler-head').every((h) => pointInPolygon([h.geometry.x, h.geometry.y], A.lawn));
   add('CHK-IRR2', 'DR-IRR-01', sep, 'rotors lie only in the lawn; beds are drip (zones separate)', []);
+  // ---- existing conditions: new work must respect what is retained; every removal needs a reason ----
+  const keptSlabs = O.filter((o) => o.type === 'existing-concrete' && o.props.disposition === 'retain'); const keptTrees = O.filter((o) => o.type === 'existing-tree' && o.props.disposition === 'retain');
+  const NEWTYPES = ['flagstone-area', 'lawn', 'bed', 'boulder', 'pergola', 'fire-pit', 'plant', 'sprinkler-head', 'light-path', 'light-up'];
+  const clash = [];
+  for (const o of O.filter((x) => NEWTYPES.includes(x.type))) {
+    const g = o.geometry; const p = g.points ? null : [g.x ?? g.cx ?? (g.x1 + g.x2) / 2, g.y ?? g.cy ?? (g.y1 + g.y2) / 2];
+    for (const s of keptSlabs) { if (g.points ? (o.type !== 'bed' && o.type !== 'lawn' && overlapArea(g.points, s.geometry.points, 0.5) > 1) : pointInPolygon(p, s.geometry.points) && !['bed'].includes(o.type)) clash.push(`${o.id}/${s.id}`); }
+    for (const t of keptTrees) { if (p && Math.hypot(p[0] - t.geometry.x, p[1] - t.geometry.y) < 1.5) clash.push(`${o.id}/${t.id}`); }
+  }
+  const trench = O.filter((o) => o.type === 'pipe-route' || o.type === 'cable-route'); const zoneHits = [];
+  for (const t of keptTrees) for (const r of trench) { const pts = r.geometry.points; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i]; for (let k = 0; k <= 10; k++) { const x = a[0] + ((b[0] - a[0]) * k) / 10, y = a[1] + ((b[1] - a[1]) * k) / 10; if (Math.hypot(x - t.geometry.x, y - t.geometry.y) < t.props.protect_r_ft) { zoneHits.push(`${r.id}/${t.id}`); k = 11; i = pts.length; } } } }
+  add('CHK-EXIST', 'DR-EXIST-01', clash.length === 0, `no new object overlaps a retained slab or sits on a retained tree: ${clash.join(', ') || 'none'}`, clash);
+  add('CHK-ROOTZONE', 'DR-EXIST-02', zoneHits.length === 0, `no pipe or cable trench enters a retained tree's root protection zone: ${zoneHits.join(', ') || 'none'}`, zoneHits);
+  const badRemoval = O.filter((o) => (o.type === 'existing-concrete' || o.type === 'existing-tree') && o.props.disposition === 'remove-required' && !(o.props.reason && (o.props.grade === 'D' || /design-conflict/.test(o.props.reason))));
+  add('CHK-REMOVE', 'DR-EXIST-03', badRemoval.length === 0, 'every removal is grade D or a design conflict, with a stated reason (default is retain)', badRemoval.map((o) => o.id));
   const flags = master.flags ?? []; add('CHK-FLAGS', 'DR-SITE-01', flags.some((f) => f.includes('811')) && flags.some((f) => f.includes('fire')) && flags.some((f) => f.includes('pergola')), '811, fire pit, and pergola [CONFIRM] flags are present', []);
   return cks;
 }
@@ -79,7 +94,10 @@ export function estimate_checks(est, lines, master, kb) {
 
 // ---------- per-gate-id implementations ----------
 export function makeGates(ctx) {
-  const { art, master, kb, root } = ctx; const jobFile = (p) => join(root, 'work/jobs', ctx.job, p);
+  const { art, kb, root } = ctx;
+  // master-plan is loaded lazily so gates for the as-is stages can run before any design exists.
+  let _master = null; const master = new Proxy({}, { get(_, k) { if (!_master) _master = ctx.master; return _master[k]; } });
+  const jobFile = (p) => join(root, 'work/jobs', ctx.job, p);
   const has = (p) => existsSync(jobFile(p)); const rows = (p) => parseCsv(readFileSync(join(root, p), 'utf8'));
   const G = {};
   const flagsOf = (a) => JSON.stringify(a);
@@ -139,7 +157,7 @@ export function makeGates(ctx) {
   G['GATE-MCO-1'] = () => ok([...kb.materials.keys()].every((i) => i in kb.costs.items), 'every catalog id in material-costs');
   G['GATE-WST-1'] = () => ok([...new Set([...kb.materials.values()].map((m) => m.waste_class))].every((c) => c in kb.waste.classes), 'every waste class has a pct');
   G['GATE-LAB-1'] = () => ok(Object.values(kb.labor.roles).every((r) => r.basis) && kb.labor.status, 'every rate has basis and status');
-  G['GATE-PRD-1'] = () => ok([...kb.materials.values()].every((m) => !m.labor_assembly || kb.production.assemblies[m.labor_assembly]), 'every labor_assembly exists');
+  G['GATE-PRD-1'] = () => ok([...kb.materials.values()].every((m) => !m.labor_assembly || (kb.assemblies ?? kb.production.assemblies)[m.labor_assembly]), 'every labor_assembly exists');
   G['GATE-EQP-1'] = () => ok(Object.values(kb.equipment.assembly_equipment).every((a) => kb.equipment.items[a.equipment]), 'assembly equipment ids exist');
   G['GATE-BSP-1'] = () => ok(Object.values(kb.basePrep.details).every((d) => (d.material_ids ?? []).every((i) => kb.materials.has(i))), 'base-prep material ids exist');
   G['GATE-DSP-1'] = () => ok(kb.disposal.rules.tipping_usd_per_cuyd >= 0 && kb.disposal.status, 'tipping fee with status');
@@ -151,7 +169,7 @@ export function makeGates(ctx) {
   G['GATE-DRL-1'] = () => { const ids = [...art('design-rules').matchAll(/\*\*(DR-[A-Z]+-\d+)\*\*/g)].map((m) => m[1]); return ok(new Set(ids).size === ids.length && ids.length > 20, `${ids.length} unique rule ids`); };
   G['GATE-TKO-1'] = () => { const t = art('takeoff'); return ok(t.length > 20 && t.every((l) => Number(l.qty) > 0 && l.tier && l.item_id), `${t.length} takeoff lines`); };
   G['GATE-MPR-1'] = () => { const m = art('material-costs-job'); const t = art('takeoff').filter((l) => l.kind === 'material'); return ok(t.every((l) => m.lines.some((x) => x.item_id === l.item_id && x.tier === l.tier)), 'every takeoff material line priced or needs-quote'); };
-  G['GATE-LEP-1'] = () => ok(art('labor-equipment').lines.filter((l) => l.kind === 'labor').every((l) => l.hours > 0 && kb.production.assemblies[l.item_id]), 'every labor assembly has a production rate and hours');
+  G['GATE-LEP-1'] = () => ok(art('labor-equipment').lines.filter((l) => l.kind === 'labor').every((l) => l.hours > 0 && (kb.assemblies ?? kb.production.assemblies)[l.item_id]), 'every labor assembly has a production rate and hours');
   G['GATE-EST-1'] = () => { const e = art('estimate'), md = art('estimate-md'); return ok(TIERS.every((t) => md.includes(Number(e.tiers[t.id].totals.total).toLocaleString('en-US', { minimumFractionDigits: 2 }))), 'estimate.md totals equal estimate.json'); };
   G['GATE-EST-2'] = () => { const e = art('estimate').tiers; return ok(e.good.totals.total <= e.better.totals.total && e.better.totals.total <= e.best.totals.total, 'tiers additive'); };
   G['GATE-ERV-1'] = () => ok(art('estimate-review').checks.filter((c) => c.id.startsWith('CHK-RECOMP')).every((c) => c.pass), 'recomputed totals equal estimate to the cent');
@@ -170,5 +188,32 @@ export function makeGates(ctx) {
   G['GATE-QAW-1'] = () => { const q = JSON.parse(readFileSync(join(root, 'logs/evals/web-qa.json'), 'utf8')); return ok(q.broken_links === 0, `${q.broken_links} broken links`); };
   G['GATE-QAW-2'] = () => { const q = JSON.parse(readFileSync(join(root, 'logs/evals/web-qa.json'), 'utf8')); return ok(q.pages_missing_basics === 0, `${q.pages_missing_basics} pages missing lang/title/h1`); };
   G['GATE-DEP-1'] = () => { const d = JSON.parse(readFileSync(join(root, 'logs/deploy-report.json'), 'utf8')); return ok(d.published === false || (d.qa_passed === true && d.owner_approval_recorded === true), 'deploy-report never claims published without QA pass and owner approval'); };
+  // ---------- existing conditions, public data, appetite, demolition ----------
+  const hasConfirmOr = (v) => v !== undefined && v !== null && v !== '';
+  const PROV = (p) => p && p.method && 'tolerance_ft' in p;
+  G['GATE-DMO-1'] = () => { const d = art('demolition'); return ok(Object.values(d.assemblies).every((a) => a.crew_hr_per_unit > 0 && a.basis) && d.disposal.concrete_bulking_factor > 0 && d.status, `${Object.keys(d.assemblies).length} demolition assemblies with status ${d.status}`); };
+  G['GATE-PSD-1'] = () => { const p = art('public-site'); const bad = Object.entries(p.data).filter(([, v]) => !(v.source && v.retrieved && v.method && 'tolerance_ft' in v)); return ok(bad.length === 0, bad.length ? `missing provenance: ${bad.map((b) => b[0]).join(', ')}` : `${Object.keys(p.data).length} datasets, each with source, date, method, tolerance`); };
+  G['GATE-PSD-2'] = () => { const p = art('public-site'); const bad = JSON.stringify(p.data).match(/google|street ?view/gi); return ok(!bad && p.source_check.not_allowed_used.length === 0, 'no datum from Google Maps or Street View'); };
+  G['GATE-PHO-1'] = () => { const ph = art('photos'), sl = art('photo-shot-list'); const req = sl.required.map((r) => r.id); const c = ph.coverage; return ok(c.required.length === req.length && [...c.covered, ...c.missing].sort().join() === req.slice().sort().join(), `${c.covered.length}/${req.length} required views covered; missing ${c.missing.join(', ') || 'none'}`); };
+  G['GATE-PHO-2'] = () => { const ph = art('photos'); return ok(ph.photos.every((p) => !/google|street ?view/i.test(p.source + ' ' + (p.taken_by ?? ''))), 'all photos are the client\'s or estimator\'s own'); };
+  G['GATE-ETR-1'] = () => { const t = art('existing-trees').trees; return ok(t.length > 0 && t.every((o) => o.props.species && hasConfirmOr(o.props.trunk_in) && ['A', 'B', 'C', 'D'].includes(o.props.grade) && o.props.ownership && o.props.disposition && PROV(o.props.provenance)), `${t.length} trees inventoried with grade, ownership, provenance`); };
+  G['GATE-ETR-2'] = () => { const t = art('existing-trees').trees; return ok(t.filter((o) => o.props.disposition === 'remove-required').every((o) => o.props.grade === 'D' && o.props.reason), 'removals are grade D with a stated reason'); };
+  G['GATE-EHS-1'] = () => { const e = art('existing-hardscape').elements; return ok(e.length > 0 && e.every((o) => ['A', 'B', 'C', 'D'].includes(o.props.grade) && PROV(o.props.provenance) && o.props.disposition), `${e.length} elements graded with provenance and a disposition`); };
+  G['GATE-EHS-2'] = () => { const e = art('existing-hardscape').elements; return ok(e.filter((o) => o.props.alternate_remove || o.props.disposition === 'remove-required').every((o) => o.props.evidence?.length > 0), 'every removal or candidate lists photo evidence'); };
+  G['GATE-ACC-1'] = () => { const a = art('access-context').access; return ok(a.routes?.length && a.machine_access?.verdict && a.staging, `machine access: ${a.machine_access?.verdict}`); };
+  G['GATE-ACC-2'] = () => { const c = art('access-context').context; return ok(['north', 'south', 'east', 'west'].every((k) => c[k]?.type), 'all four sides classified'); };
+  G['GATE-MST-3'] = () => { const p = art('existing-plan'); const ex = p.objects.filter((o) => o.layer === 'existing'); return ok(ex.length > 0 && ex.every((o) => PROV(o.props.provenance) && o.props.disposition), `${ex.length} existing objects with provenance and disposition`); };
+  G['GATE-MST-4'] = () => ok(design_checks(master, kb).find((c) => c.id === 'CHK-EXIST').pass, 'no new object overlaps a retained existing object');
+  G['GATE-PNC-3'] = () => { const svg = art('existing-render'), p = art('existing-plan'); const rc = render_checks(svg, p); return ok(rc[0].pass && /id="legend"/.test(svg) && /approximate edge/.test(svg), rc[0].detail); };
+  G['GATE-VER-1'] = () => { const v = art('existing-verified'); return ok(['verified', 'verified-with-flags'].includes(v.status) && Array.isArray(v.blockers) && v.blockers.length === 0, `status ${v.status}; ${v.flags.length} open flags`); };
+  G['GATE-VER-2'] = () => { const v = art('existing-verified'); const acc = JSON.parse(readFileSync(join(root, 'knowledge/measurement-accuracy.json'), 'utf8')); const sum = Object.values(v.method_shares_pct).reduce((s, x) => s + x, 0); return ok(Math.abs(sum - 100) < 0.2 && Object.keys(v.method_shares_pct).every((m) => m in acc.methods), `method shares sum to ${Math.round(sum * 10) / 10}%`); };
+  G['GATE-VER-3'] = () => { const pr = art('program'); const log = art('run-log'); const iv = log.findIndex((l) => l.artifact === 'existing-verified'), ip = log.findIndex((l) => l.artifact === 'program'); return ok(pr.inputs.includes('existing-verified') && iv >= 0 && iv < ip, 'the design program ran only after the as-is plan was verified'); };
+  G['GATE-APP-1'] = () => { const a = art('appetite'); return ok(a.budget && hasConfirmOr(a.budget.ceiling) && Array.isArray(a.must_keep) && Array.isArray(a.willing_to_remove), 'budget ceiling (or [CONFIRM]), must-keep and willing-to-remove lists present'); };
+  G['GATE-APP-2'] = () => { const a = art('appetite'); return ok(['good', 'better', 'best'].every((t) => a.tiers.some((x) => x.id === t && x.statement)), 'every tier maps to a scope statement'); };
+  G['GATE-DEM-1'] = () => { const r = art('removal-candidates'); return ok(r.candidates.length > 0 && r.candidates.every((c) => c.default_disposition === 'retain' && c.conditions_to_remove?.length), `${r.candidates.length} candidates, all defaulting to retain with conditions`); };
+  G['GATE-DEM-2'] = () => { const r = art('removal-candidates'); return ok(r.candidates.filter((c) => c.recommendation === 'remove').every((c) => (c.grade === 'D' || c.forced_by) && c.approval_required === true && c.evidence?.length), 'no removal recommended without evidence and approval'); };
+  G['GATE-DRV-3'] = () => ok(design_checks(master, kb).filter((c) => /CHK-(EXIST|ROOTZONE|REMOVE)/.test(c.id)).every((c) => c.pass), 'existing-object checks pass');
+  G['GATE-EST-3'] = () => { const e = art('estimate'); return ok(e.alternates.length > 0 && Object.values(e.tiers).every((t) => t.lines.every((l) => !/^alt:/.test(l.tier))), `${e.alternates.length} alternate(s) priced outside every tier`); };
+  G['GATE-TKO-2'] = () => { const t = art('takeoff'); const DEM = /^(ASM-CONC-DEMO|ASM-TREE-REMOVE|ASM-STUMP|FEE-CONC-TIPPING)/; const bad = t.filter((l) => DEM.test(l.item_id)).filter((l) => l.objects.split(' ').some((id) => { const o = master.objects.find((x) => x.id === id); return !(o && (o.props.disposition === 'remove-required' || o.props.alternate_remove)); })); return ok(bad.length === 0, 'demolition lines exist only for elements marked remove or alternate'); };
   return G;
 }

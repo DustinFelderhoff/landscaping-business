@@ -1388,8 +1388,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 56,
-        "y": 44
+        "x": 60.5,
+        "y": 44.5
       },
       "props": {
         "bed": "A",
@@ -1407,8 +1407,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 53.5,
-        "y": 39.2
+        "x": 57,
+        "y": 43.9
       },
       "props": {
         "bed": "A",
@@ -1426,8 +1426,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 61.1,
-        "y": 45.9
+        "x": 63.5,
+        "y": 42.6
       },
       "props": {
         "bed": "A",
@@ -1445,8 +1445,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 47.9,
-        "y": 34.3
+        "x": 59.6,
+        "y": 48
       },
       "props": {
         "bed": "A",
@@ -1464,8 +1464,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 49.9,
-        "y": 27.1
+        "x": 59.3,
+        "y": 35.6
       },
       "props": {
         "bed": "A",
@@ -1483,8 +1483,8 @@
       "tier": "best",
       "geometry": {
         "kind": "point",
-        "x": 59,
-        "y": 48.5
+        "x": 59.7,
+        "y": 49.5
       },
       "props": {
         "bed": "A",
@@ -1497,6 +1497,25 @@
     },
     {
       "id": "pl-100",
+      "type": "plant",
+      "catalog_id": "PLT-PER-007",
+      "tier": "best",
+      "geometry": {
+        "kind": "point",
+        "x": 61,
+        "y": 47.2
+      },
+      "props": {
+        "bed": "A",
+        "spread_ft": 2
+      },
+      "rules": [
+        "DR-PLN-01",
+        "DR-PLN-03"
+      ]
+    },
+    {
+      "id": "pl-101",
       "type": "plant",
       "catalog_id": "PLT-PER-007",
       "tier": "best",
@@ -1515,7 +1534,7 @@
       ]
     },
     {
-      "id": "pl-101",
+      "id": "pl-102",
       "type": "plant",
       "catalog_id": "PLT-PER-007",
       "tier": "best",
@@ -1523,25 +1542,6 @@
         "kind": "point",
         "x": 62.4,
         "y": 49.7
-      },
-      "props": {
-        "bed": "A",
-        "spread_ft": 2
-      },
-      "rules": [
-        "DR-PLN-01",
-        "DR-PLN-03"
-      ]
-    },
-    {
-      "id": "pl-102",
-      "type": "plant",
-      "catalog_id": "PLT-PER-007",
-      "tier": "best",
-      "geometry": {
-        "kind": "point",
-        "x": 61,
-        "y": 44.2
       },
       "props": {
         "bed": "A",

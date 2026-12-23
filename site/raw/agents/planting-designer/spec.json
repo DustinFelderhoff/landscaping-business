@@ -16,7 +16,8 @@
     "palette",
     "plants",
     "design-rules",
-    "layout-patterns"
+    "layout-patterns",
+    "existing-trees"
   ],
   "produces": [
     "planting"
@@ -53,7 +54,8 @@
       "work/jobs/<job>/07-palette.json",
       "knowledge/plants.csv",
       "knowledge/design-rules.md",
-      "knowledge/layout-patterns.json"
+      "knowledge/layout-patterns.json",
+      "work/jobs/<job>/02a-existing-trees.json"
     ],
     "write": [
       "work/jobs/<job>/07-planting.json"
@@ -73,7 +75,7 @@
   "build_recipe": [
     "Create an agent named \"planting-designer\" in your harness; use agents/planting-designer/instructions.md as its system prompt.",
     "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/plants.csv, knowledge/design-rules.md, knowledge/layout-patterns.json.",
+    "Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/plants.csv, knowledge/design-rules.md, knowledge/layout-patterns.json, work/jobs/<job>/02a-existing-trees.json.",
     "Grant write access only to: work/jobs/<job>/07-planting.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs planting-designer --job demo-casper-001`; the stage is done only if the gate passes.",

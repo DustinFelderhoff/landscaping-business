@@ -8,7 +8,10 @@
     "brief",
     "site",
     "constraints",
-    "capabilities"
+    "capabilities",
+    "existing-verified",
+    "appetite",
+    "removal-candidates"
   ],
   "flags": [],
   "uses": [
@@ -81,5 +84,25 @@
     "budget tier",
     "appearance"
   ],
-  "note": "Tier scopes are additive (better includes good; best includes better)."
+  "existing": {
+    "start_from": "the verified as-is plan (02d); status verified-with-flags",
+    "retain_by_default": [
+      "ex-tree-1",
+      "ex-fence",
+      "ex-slab-2"
+    ],
+    "remove_required": [
+      "ex-slab-1",
+      "ex-tree-2"
+    ],
+    "alternates": [
+      "ex-slab-2"
+    ],
+    "client_appetite": [
+      "west side tree (if it is the client's)",
+      "existing fence",
+      "old east pad unless it is cheap to remove"
+    ]
+  },
+  "note": "Tier scopes are additive (better includes good; best includes better). Existing elements are kept unless forced; optional removals are priced as alternates."
 }

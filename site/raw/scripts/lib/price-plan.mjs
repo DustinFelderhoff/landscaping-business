@@ -1,6 +1,6 @@
 // Deterministic takeoff + pricing for the SilverScapes design-to-price demo.
 // Agents never compute numbers; this module does. Pure functions: no I/O, no randomness, no clock.
-import { polygonArea, polylineLength, round } from './geometry.mjs';
+import { polygonArea, polylineLength, round, overlapArea } from './geometry.mjs';
 
 export const TIERS = [
   { id: 'good', name: 'Good', includes: ['good'], blurb: 'Patio, lawn, east and west planting beds, rotor and drip irrigation.' },
@@ -15,7 +15,11 @@ const CUFT_PER_CUYD = 27;
 export function buildKB(raw) {
   const materials = new Map(raw.materials.map((r) => [r.item_id, r]));
   const plants = new Map(raw.plants.map((r) => [r.plant_id, r]));
-  return { ...raw, materials, plants };
+  // install assemblies = labor-production + demolition (separate artifacts, merged at load; deterministic)
+  const dem = raw.demolition ?? { assemblies: {}, assembly_equipment: {} };
+  const assemblies = { ...raw.production.assemblies, ...dem.assemblies };
+  const assemblyEquipment = { ...raw.equipment.assembly_equipment, ...dem.assembly_equipment };
+  return { ...raw, materials, plants, assemblies, assemblyEquipment };
 }
 
 /** Blended billable person-hour rate (crew composition x role wage x burden). */
@@ -37,10 +41,37 @@ export function takeoffFromPlan(master, kb) {
   const conv = kb.basePrep.conversions; const lines = []; const spoilsFactor = kb.disposal.rules.spoils_cuyd_factor_vs_excavation;
   const add = (kind, item_id, qty, unit, tier, obj, group, note = '') => { if (!(qty > 0)) return; lines.push({ kind, item_id, qty, unit, tier, object: obj.id, group, note }); };
   const sunk = (A, inches) => (A * inches) / 12 / CUFT_PER_CUYD; // cu yd
+  const retained = master.objects.filter((o) => o.type === 'existing-concrete' && o.props.disposition === 'retain');
+  const netArea = (pts) => Math.max(0, polygonArea(pts) - retained.reduce((s, r) => s + overlapArea(pts, r.geometry.points, 0.5), 0)); // retained slabs are not planted or sodded
+  const dem = kb.demolition; const sizeClass = (trunk) => (trunk <= dem.tree_size_class.S.trunk_in_max ? 'S' : trunk <= dem.tree_size_class.M.trunk_in_max ? 'M' : 'L');
+  /** removal lines for one existing object, at the given tier label (a tier id, or 'alt:<id>' for an optional alternate) */
+  const removalLines = (o, tier) => {
+    const g = o.geometry;
+    if (o.type === 'existing-concrete') {
+      const A = polygonArea(g.points); const th = o.props.thickness_in ?? 4; const cy = ((A * th) / 12 / CUFT_PER_CUYD) * dem.disposal.concrete_bulking_factor;
+      add('labor', 'ASM-CONC-DEMO', A, 'sqft', tier, o, 'site', `${round(A, 1)} sq ft at ${o.props.thickness_in ?? '4 (assumed)'} in`);
+      add('labor', 'ASM-HAULOFF', cy, 'cuyd', tier, o, 'site'); add('fee', 'FEE-CONC-TIPPING', cy, 'cuyd', tier, o, 'site');
+      if (tier.startsWith('alt:') && o.props.alternate_remove?.add_planting) { // freed area becomes planting bed
+        const mulch = sunk(A, kb.basePrep.details.planting_bed.mulch_in), comp = sunk(A, kb.basePrep.details.planting_bed.amend_in);
+        add('material', 'MAT-MLC-001', mulch, 'cuyd', tier, o, 'softscape'); add('material', 'MAT-CMP-001', comp * conv.compost_ton_per_cuyd, 'ton', tier, o, 'softscape');
+        add('labor', 'ASM-MULCH', mulch, 'cuyd', tier, o, 'softscape'); add('labor', 'ASM-SOIL-AMEND', comp, 'cuyd', tier, o, 'softscape');
+      }
+    } else if (o.type === 'existing-tree') {
+      const c = sizeClass(o.props.trunk_in); const cy = dem.disposal.brush_cuyd_per_tree[c];
+      add('labor', `ASM-TREE-REMOVE-${c}`, 1, 'each', tier, o, 'site'); add('labor', 'ASM-STUMP', 1, 'each', tier, o, 'site');
+      add('labor', 'ASM-HAULOFF', cy, 'cuyd', tier, o, 'site'); add('fee', 'FEE-TIPPING', cy, 'cuyd', tier, o, 'site');
+    }
+  };
 
   for (const o of master.objects) {
     const t = o.tier; const g = o.geometry;
     switch (o.type) {
+      case 'existing-concrete': case 'existing-tree':
+        if (o.props.disposition === 'remove-required') removalLines(o, t);
+        else if (o.props.alternate_remove) removalLines(o, `alt:${o.id}`);
+        break;
+      case 'fence-panel-temp': add('labor', 'ASM-FENCE-PANEL', o.props.panels, 'each', t, o, 'site'); break;
+      case 'existing-fence': break;
       case 'flagstone-area': {
         const A = polygonArea(g.points); const d = kb.basePrep.details[o.props.detail]; const cov = o.props.stone_coverage ?? 1;
         add('material', 'MAT-FLG-001', (A * cov) / 65, 'ton', t, o, 'hardscape', `${round(A, 1)} sq ft area, ${cov * 100}% stone coverage`);
@@ -53,13 +84,13 @@ export function takeoffFromPlan(master, kb) {
         break;
       }
       case 'lawn': {
-        const A = polygonArea(g.points); const d = kb.basePrep.details.sod_area; const soil = sunk(A, d.topsoil_in);
+        const A = netArea(g.points); const d = kb.basePrep.details.sod_area; const soil = sunk(A, d.topsoil_in);
         add('material', 'MAT-SOD-001', A, 'sqft', t, o, 'softscape'); add('material', 'MAT-SOL-001', soil, 'cuyd', t, o, 'softscape');
         add('labor', 'ASM-SOIL-AMEND', soil, 'cuyd', t, o, 'softscape'); add('labor', 'ASM-SOD-LAY', A, 'sqft', t, o, 'softscape');
         break;
       }
       case 'bed': {
-        const A = polygonArea(g.points); const d = kb.basePrep.details.planting_bed;
+        const A = netArea(g.points); const d = kb.basePrep.details.planting_bed;
         if (o.props.mulch === 'rock') {
           const tons = sunk(A, 2) * 1.35; add('material', 'MAT-RCK-001', tons, 'ton', t, o, 'softscape'); add('material', 'MAT-FAB-001', A, 'sqft', t, o, 'softscape');
           add('labor', 'ASM-ROCK-SPREAD', tons, 'ton', t, o, 'softscape'); add('labor', 'ASM-FABRIC', A, 'sqft', t, o, 'softscape');
@@ -71,7 +102,7 @@ export function takeoffFromPlan(master, kb) {
         break;
       }
       case 'drip-zone': {
-        const lf = polygonArea(o.props.bed_points) / 2; // 2 ft row spacing
+        const lf = netArea(o.props.bed_points) / 2; // 2 ft row spacing, net of retained slabs
         add('material', 'MAT-IRR-003', lf, 'lf', t, o, 'irrigation'); add('labor', 'ASM-IRR-DRIP', lf, 'lf', t, o, 'irrigation');
         break;
       }
@@ -120,9 +151,9 @@ export function checkTakeoff(lines, kb) {
   const failures = [];
   for (const l of lines) {
     if (l.kind === 'material' && !(kb.materials.has(l.item_id) || kb.plants.has(l.item_id))) failures.push(`${l.line_id} ${l.item_id}: not in catalog`);
-    if (l.kind === 'labor' && !kb.production.assemblies[l.item_id]) failures.push(`${l.line_id} ${l.item_id}: no production rate`);
+    if (l.kind === 'labor' && !(kb.assemblies ?? kb.production.assemblies)[l.item_id]) failures.push(`${l.line_id} ${l.item_id}: no production rate`);
     if (!(l.qty > 0)) failures.push(`${l.line_id} ${l.item_id}: quantity must be positive`);
-    if (!['good', 'better', 'best'].includes(l.tier)) failures.push(`${l.line_id}: bad tier`);
+    if (!['good', 'better', 'best'].includes(l.tier) && !/^alt:/.test(l.tier)) failures.push(`${l.line_id}: bad tier`);
   }
   return { pass: failures.length === 0, failures };
 }
@@ -133,9 +164,12 @@ export function linesForTier(lines, tierId) {
 }
 
 /** Price one tier. Returns line detail and totals rounded to cents. */
-export function priceTier(lines, kb, tierId, opts = {}) {
+export function priceTier(lines, kb, tierId, opts = {}) { return priceSet(linesForTier(lines, tierId), kb, tierId, opts); }
+
+/** Price an explicit set of lines. opts.marginal = true prices an optional alternate on top of a mobilized job (no base mobilization or equipment haul). */
+export function priceSet(L, kb, tierId, opts = {}) {
   const risk = opts.riskClass ?? 'medium';
-  const L = linesForTier(lines, tierId); const rate = blendedLaborRate(kb.labor); const eq = kb.equipment;
+  const rate = blendedLaborRate(kb.labor); const eq = { items: kb.equipment.items, assembly_equipment: kb.assemblyEquipment ?? kb.equipment.assembly_equipment }; const asm = kb.assemblies ?? kb.production.assemblies;
   const detail = []; const flags = []; const unpriced = [];
   let materials = 0, labor = 0, equipment = 0, fees = 0, laborHours = 0, equipHours = 0;
 
@@ -149,18 +183,19 @@ export function priceTier(lines, kb, tierId, opts = {}) {
       materials += amount;
       detail.push({ ...l, name: mat ? mat.name : `${pl.common_name} (${pl.container})`, waste_pct: w, gross_qty: gross, unit_cost, amount, basis: cost?.basis ?? 'missing', confidence: cost?.confidence ?? 'none', status: cost?.status ?? 'missing' });
     } else if (l.kind === 'labor') {
-      const a = kb.production.assemblies[l.item_id]; const hours = q3(l.qty * a.crew_hr_per_unit); const amount = c2(hours * rate);
+      const a = asm[l.item_id]; const hours = q3(l.qty * a.crew_hr_per_unit); const amount = c2(hours * rate);
       laborHours += hours; labor += amount;
       let eqAmt = 0, eqHrs = 0; const ae = eq.assembly_equipment[l.item_id];
       if (ae) { eqHrs = q3(l.qty * ae.hr_per_unit); eqAmt = c2(eqHrs * eq.items[ae.equipment].usd_per_hr); equipHours += eqHrs; equipment += eqAmt; }
       detail.push({ ...l, name: l.item_id, hours, rate, amount, equipment: ae?.equipment ?? null, equipment_hours: eqHrs, equipment_amount: eqAmt, basis: a.basis, confidence: 'low', status: 'assumed' });
     } else if (l.kind === 'fee') {
-      const amount = c2(l.qty * kb.disposal.rules.tipping_usd_per_cuyd); fees += amount;
-      detail.push({ ...l, name: 'Tipping fee (spoils)', unit_cost: kb.disposal.rules.tipping_usd_per_cuyd, amount, basis: 'assumed', confidence: 'low', status: 'assumed' });
+      const fee = l.item_id === 'FEE-CONC-TIPPING' ? kb.demolition.disposal.concrete_tipping_usd_per_cuyd : kb.disposal.rules.tipping_usd_per_cuyd;
+      const amount = c2(l.qty * fee); fees += amount;
+      detail.push({ ...l, name: l.item_id === 'FEE-CONC-TIPPING' ? 'Tipping fee (broken concrete)' : 'Tipping fee (spoils)', unit_cost: fee, amount, basis: 'assumed', confidence: 'low', status: 'assumed' });
     }
   }
   const phases = new Set(L.map((l) => l.group)).size; const mob = kb.mobilization.rules;
-  const mobilization = c2(mob.base_usd + mob.per_phase_trip_usd * phases + (equipHours > 0 ? mob.equipment_haul_usd : 0));
+  const mobilization = c2(opts.marginal ? mob.per_phase_trip_usd * phases : mob.base_usd + mob.per_phase_trip_usd * phases + (equipHours > 0 ? mob.equipment_haul_usd : 0));
   materials = c2(materials); labor = c2(labor); equipment = c2(equipment); fees = c2(fees);
   const mk = kb.markup;
   const mkM = c2(materials * mk.materials_pct / 100), mkL = c2(labor * mk.labor_pct / 100), mkE = c2(equipment * mk.equipment_pct / 100);
@@ -169,7 +204,7 @@ export function priceTier(lines, kb, tierId, opts = {}) {
   const taxBase = c2(materials + mkM); const tax = c2(taxBase * kb.tax.rate_pct / 100);
   const total = c2(afterMarkup + contingency + tax);
   if (unpriced.length) flags.push(`Unpriced items (needs-quote): ${[...new Set(unpriced)].join(', ')}`);
-  const minJob = kb.mobilization.rules.minimum_job_usd; if (total < minJob) flags.push(`Total below minimum job ${minJob}`);
+  const minJob = kb.mobilization.rules.minimum_job_usd; if (!opts.marginal && total < minJob) flags.push(`Total below minimum job ${minJob}`);
   return {
     tier: tierId, risk_class: risk, labor_rate_usd_hr: rate, phases,
     lines: detail,
@@ -190,6 +225,11 @@ export function recomputeTotals(tierResult, kb) {
   return { materials: mat, labor: lab, equipment: eqp, fees: fee, subtotal_after_markup: after, total, matches: mat === t.materials && lab === t.labor && eqp === t.equipment && fee === t.fees && after === t.subtotal_after_markup && total === t.total };
 }
 
+/** Optional alternates (tier label alt:<object id>): each priced on its own as a delta on top of the job. Never included in a tier total. */
+export function priceAlternates(lines, kb, opts = {}) {
+  const ids = [...new Set(lines.filter((l) => /^alt:/.test(l.tier)).map((l) => l.tier))].sort();
+  return ids.map((tier) => { const r = priceSet(lines.filter((l) => l.tier === tier), kb, tier, { ...opts, marginal: true }); return { id: tier.slice(4), tier, delta_total: r.totals.total, totals: r.totals, lines: r.lines, flags: r.flags }; });
+}
 export function priceAllTiers(lines, kb, opts = {}) {
   const out = {}; for (const t of TIERS) out[t.id] = priceTier(lines, kb, t.id, opts); return out;
 }

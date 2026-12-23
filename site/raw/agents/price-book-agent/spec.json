@@ -1,0 +1,109 @@
+{
+  "id": "price-book-agent",
+  "name": "Price Book Agent",
+  "squad": "knowledge",
+  "summary": "Finds reference prices online for every catalog item (source, date, basis, confidence) and normalizes them into unit costs; owner invoices override any online value. Online prices are references, not SilverScapes' costs.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "materials",
+    "plants",
+    "suppliers",
+    "ext-supplier-pages",
+    "owner-decisions"
+  ],
+  "produces": [
+    "online-prices",
+    "material-costs"
+  ],
+  "stages": [
+    {
+      "name": "online-price-research",
+      "consumes": [
+        "materials",
+        "plants",
+        "suppliers",
+        "ext-supplier-pages"
+      ],
+      "produces": [
+        "online-prices"
+      ]
+    },
+    {
+      "name": "material-cost",
+      "consumes": [
+        "online-prices",
+        "materials",
+        "owner-decisions"
+      ],
+      "produces": [
+        "material-costs"
+      ]
+    }
+  ],
+  "procedure": [
+    "For each id, search public pages; record price, unit, URL, date.",
+    "If none found, record basis=assumed with reason and confidence=low, or needs-quote.",
+    "Write the sources list; never scrape past blocks.",
+    "Convert each price to the catalog unit.",
+    "Apply owner overrides (invoice > online).",
+    "Keep status per row: proposed, approved, needs-quote."
+  ],
+  "gate": [
+    {
+      "id": "GATE-OPR-1",
+      "text": "every priced row has source_url or basis=assumed with note",
+      "automated": true
+    },
+    {
+      "id": "GATE-OPR-2",
+      "text": "every materials.csv id has a price row",
+      "automated": true
+    },
+    {
+      "id": "GATE-MCO-1",
+      "text": "every catalog id appears with unit_cost or needs-quote",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "knowledge/materials.csv",
+      "knowledge/plants.csv",
+      "knowledge/suppliers.csv",
+      "public supplier and retailer web pages",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/online-prices.csv",
+      "knowledge/material-costs.json",
+      "knowledge/online-prices.sources.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Replace any row with an invoice price",
+    "Wholesale accounts",
+    "Actual supplier invoices",
+    "Contractor discounts"
+  ],
+  "principles": [
+    2,
+    3,
+    6,
+    7
+  ],
+  "example_artifact": "knowledge/online-prices.csv",
+  "build_recipe": [
+    "Create an agent named \"price-book-agent\" in your harness; use agents/price-book-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: knowledge/materials.csv, knowledge/plants.csv, knowledge/suppliers.csv, public supplier and retailer web pages, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/online-prices.csv, knowledge/material-costs.json, knowledge/online-prices.sources.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs price-book-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/price-book-agent/spec.json example_artifact."
+  ]
+}

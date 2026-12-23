@@ -1,0 +1,117 @@
+{
+  "id": "verification-agent",
+  "name": "Verification Agent",
+  "squad": "existing",
+  "summary": "Gate before design. Checks that the as-is drawing matches the as-is plan, computes how much of it is field-measured vs approximate, lists what must be confirmed, and records the client's or estimator's confirmation. Also owns the measurement-accuracy table and its calibration. Nothing downstream runs until this passes.",
+  "status": "designed",
+  "model_class": "different-from-writer",
+  "autonomy": "owner-led",
+  "autonomy_notes": "The owner supplies the facts. The agent structures and validates them. Missing facts stay [CONFIRM]; the agent cannot approve its own numbers.",
+  "consumes": [
+    "existing-plan",
+    "existing-render",
+    "site",
+    "photos",
+    "public-site",
+    "ext-client-answers",
+    "ext-site-data",
+    "owner-decisions"
+  ],
+  "produces": [
+    "measurement-accuracy",
+    "existing-verified"
+  ],
+  "stages": [
+    {
+      "name": "calibrate",
+      "consumes": [
+        "ext-site-data",
+        "owner-decisions"
+      ],
+      "produces": [
+        "measurement-accuracy"
+      ]
+    },
+    {
+      "name": "verify",
+      "consumes": [
+        "existing-plan",
+        "existing-render",
+        "site",
+        "photos",
+        "public-site",
+        "ext-client-answers",
+        "measurement-accuracy",
+        "owner-decisions"
+      ],
+      "produces": [
+        "existing-verified"
+      ]
+    }
+  ],
+  "procedure": [
+    "CALIBRATE: compare public-derived and photo-derived measurements to tape measurements on pilot lots and update tolerances.",
+    "Check the as-is drawing draws exactly the as-is plan objects.",
+    "Compute the share of plan area by method (field-measured, photo-scaled, aerial-traced) and list every [CONFIRM] that blocks design.",
+    "Record the confirmation (who, when, what was corrected); set status verified, verified-with-flags, or blocked."
+  ],
+  "expertise": [
+    "An unverified fact may support a concept but never a firm quantity.",
+    "Corrections from the client are recorded as owner decisions and override the plan."
+  ],
+  "gate": [
+    {
+      "id": "GATE-VER-1",
+      "text": "status is verified or verified-with-flags and every blocker is listed",
+      "automated": true
+    },
+    {
+      "id": "GATE-VER-2",
+      "text": "method shares sum to 100% and tolerances come from measurement-accuracy",
+      "automated": true
+    },
+    {
+      "id": "GATE-VER-3",
+      "text": "the design program consumed the verified as-is plan",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02d-existing-plan.json",
+      "work/jobs/<job>/02e-existing/as-is.svg",
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/01b-photos.json",
+      "work/jobs/<job>/01a-public-site.json",
+      "client questionnaire and confirmations",
+      "site photos, measurements, survey",
+      "knowledge/owner-decisions.jsonl"
+    ],
+    "write": [
+      "knowledge/measurement-accuracy.json",
+      "work/jobs/<job>/02f-existing-verified.json"
+    ]
+  },
+  "escalation": "If a required value is missing, write [CONFIRM: <what>] and ask the owner through owner-input-agent. Do not proceed to price or publish it.",
+  "failure_behavior": "On any failed check return verdict=fail with check ids and object ids. Never edit the reviewed artifact.",
+  "owner_inputs": [
+    "Client or estimator confirmation of the as-is drawing",
+    "Tape measurements from the site visit"
+  ],
+  "principles": [
+    2,
+    3,
+    6,
+    7
+  ],
+  "example_artifact": "knowledge/measurement-accuracy.json",
+  "build_recipe": [
+    "Create an agent named \"verification-agent\" in your harness; use agents/verification-agent/instructions.md as its system prompt.",
+    "Set model class \"different-from-writer\" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02e-existing/as-is.svg, work/jobs/<job>/02-site.json, work/jobs/<job>/01b-photos.json, work/jobs/<job>/01a-public-site.json, client questionnaire and confirmations, site photos, measurements, survey, knowledge/owner-decisions.jsonl.",
+    "Grant write access only to: knowledge/measurement-accuracy.json, work/jobs/<job>/02f-existing-verified.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs verification-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/verification-agent/spec.json example_artifact."
+  ]
+}

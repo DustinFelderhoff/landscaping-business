@@ -1,0 +1,82 @@
+{
+  "id": "demolition-decision-agent",
+  "name": "Demolition Decision Agent",
+  "squad": "existing",
+  "summary": "Lists every existing element that could be removed. Each defaults to retain, states the evidence and conditions needed to remove it, and shows the cost delta (from the pricing script) as an alternate so the client can choose.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "existing-verified",
+    "existing-plan",
+    "existing-trees",
+    "existing-hardscape",
+    "appetite",
+    "demolition",
+    "concrete-rubric",
+    "tree-rubric",
+    "design-rules"
+  ],
+  "produces": [
+    "removal-candidates"
+  ],
+  "procedure": [
+    "For each existing element start at retain; pull its grade and evidence.",
+    "Mark it a removal candidate only if grade D, or grade C with a design conflict or client request.",
+    "List the conditions still needed (evidence, ownership, approval) and the options (repair, overlay, remove, reuse as base).",
+    "Attach the priced delta from the script as an alternate; never choose removal on cost alone."
+  ],
+  "expertise": [
+    "Default retain: keeping concrete saves demolition, haul-off, and new base.",
+    "Removal is forced only by a design conflict or hazard; those become priced scope, the rest stay alternates."
+  ],
+  "gate": [
+    {
+      "id": "GATE-DEM-1",
+      "text": "every candidate defaults to retain and lists conditions to remove",
+      "automated": true
+    },
+    {
+      "id": "GATE-DEM-2",
+      "text": "no removal is recommended without evidence and approval",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02f-existing-verified.json",
+      "work/jobs/<job>/02d-existing-plan.json",
+      "work/jobs/<job>/02a-existing-trees.json",
+      "work/jobs/<job>/02b-existing-hardscape.json",
+      "work/jobs/<job>/03a-client-appetite.json",
+      "knowledge/demolition.json",
+      "knowledge/concrete-rubric.json",
+      "knowledge/tree-rubric.json",
+      "knowledge/design-rules.md"
+    ],
+    "write": [
+      "work/jobs/<job>/03b-removal-candidates.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "When SilverScapes recommends replacing vs overlaying concrete"
+  ],
+  "principles": [
+    2,
+    3,
+    5
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/03b-removal-candidates.json",
+  "build_recipe": [
+    "Create an agent named \"demolition-decision-agent\" in your harness; use agents/demolition-decision-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02f-existing-verified.json, work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02a-existing-trees.json, work/jobs/<job>/02b-existing-hardscape.json, work/jobs/<job>/03a-client-appetite.json, knowledge/demolition.json, knowledge/concrete-rubric.json, knowledge/tree-rubric.json, knowledge/design-rules.md.",
+    "Grant write access only to: work/jobs/<job>/03b-removal-candidates.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs demolition-decision-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/demolition-decision-agent/spec.json example_artifact."
+  ]
+}

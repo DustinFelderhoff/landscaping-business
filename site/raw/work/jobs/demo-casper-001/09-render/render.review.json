@@ -17,7 +17,7 @@
     {
       "id": "CHK-IDS",
       "pass": true,
-      "detail": "171 drawn ids vs 171 plan objects; missing 0, extra 0, duplicates 0",
+      "detail": "177 drawn ids vs 177 plan objects; missing 0, extra 0, duplicates 0",
       "objects": []
     },
     {

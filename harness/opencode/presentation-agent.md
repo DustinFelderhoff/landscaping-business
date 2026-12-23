@@ -39,6 +39,8 @@ Assembles the one-page client sheet: colored-pencil plan, tier options, price su
 | `brief` | `work/jobs/<job>/01-brief.json` | Structured client brief: client, site, requested services, budget tier. |
 | `design-tokens` | `knowledge/web/design-tokens.json` | Design tokens derived from the website theme. |
 | `render-review` | `work/jobs/<job>/09-render/render.review.json` | Independent render gate verdict. |
+| `existing-render` | `work/jobs/<job>/02e-existing/as-is.svg` | The as-is drawing: what exists, condition-coded, with approximate vs measured edges marked. |
+| `existing-verified` | `work/jobs/<job>/02f-existing-verified.json` | The gate before design: confirmation status, provenance statistics, blocking [CONFIRM] items. Nothing downstream runs until this passes. |
 
 ## Produces
 
@@ -90,7 +92,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "presentation-agent" in your harness; use agents/presentation-agent/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/14-estimate.json, work/jobs/<job>/15-proposal.md, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/01-brief.json, knowledge/web/design-tokens.json, work/jobs/<job>/09-render/render.review.json.
+3. Grant read access to: work/jobs/<job>/09-render/plan.svg, work/jobs/<job>/14-estimate.json, work/jobs/<job>/15-proposal.md, work/jobs/<job>/08-master-plan.json, work/jobs/<job>/01-brief.json, knowledge/web/design-tokens.json, work/jobs/<job>/09-render/render.review.json, work/jobs/<job>/02e-existing/as-is.svg, work/jobs/<job>/02f-existing-verified.json.
 4. Grant write access only to: work/jobs/<job>/16-client-sheet.html. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs presentation-agent --job demo-casper-001`; the stage is done only if the gate passes.

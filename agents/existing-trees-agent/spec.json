@@ -1,0 +1,105 @@
+{
+  "id": "existing-trees-agent",
+  "name": "Existing Trees Agent",
+  "squad": "existing",
+  "summary": "Inventories existing trees: position, species, trunk size, health grade, ownership, protection zone. Default is retain; removal needs a grade, a reason, confirmed ownership, and client approval.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "owner-decisions",
+    "ext-owner-notes"
+  ],
+  "produces": [
+    "tree-rubric",
+    "existing-trees"
+  ],
+  "stages": [
+    {
+      "name": "rubric",
+      "consumes": [
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "tree-rubric"
+      ]
+    },
+    {
+      "name": "inspect",
+      "consumes": [
+        "site",
+        "public-site",
+        "photos",
+        "ext-site-data",
+        "tree-rubric",
+        "owner-decisions"
+      ],
+      "produces": [
+        "existing-trees"
+      ]
+    }
+  ],
+  "procedure": [
+    "RUBRIC: keep the tree condition grades, protection-zone rule, and removal requirements.",
+    "List each tree from aerial canopy plus photos; mark species, trunk, and grade or [CONFIRM].",
+    "Compute the root-protection radius; confirm who owns the tree.",
+    "Set disposition: retain by default; a removal needs evidence and appears as a candidate, never silently."
+  ],
+  "expertise": [
+    "Casper conditions: wind-damaged limbs and drought dieback are the common defects.",
+    "A neighbor's overhanging tree is not removable by the client.",
+    "Trees up to 15 ft are serviced in-house per the website; larger work goes to an arborist [CONFIRM]."
+  ],
+  "gate": [
+    {
+      "id": "GATE-ETR-1",
+      "text": "every tree has species and trunk or [CONFIRM], a grade, ownership, and default disposition retain",
+      "automated": true
+    },
+    {
+      "id": "GATE-ETR-2",
+      "text": "any removal has a grade D or C-with-conflict reason",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/01a-public-site.json",
+      "work/jobs/<job>/01b-photos.json",
+      "site photos, measurements, survey",
+      "knowledge/owner-decisions.jsonl",
+      "knowledge/owner-inbox/"
+    ],
+    "write": [
+      "knowledge/tree-rubric.json",
+      "work/jobs/<job>/02a-existing-trees.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Arborist partner",
+    "City tree-removal rules"
+  ],
+  "principles": [
+    2,
+    3,
+    5
+  ],
+  "example_artifact": "knowledge/tree-rubric.json",
+  "build_recipe": [
+    "Create an agent named \"existing-trees-agent\" in your harness; use agents/existing-trees-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02-site.json, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/01b-photos.json, site photos, measurements, survey, knowledge/owner-decisions.jsonl, knowledge/owner-inbox/.",
+    "Grant write access only to: knowledge/tree-rubric.json, work/jobs/<job>/02a-existing-trees.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs existing-trees-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/existing-trees-agent/spec.json example_artifact."
+  ]
+}

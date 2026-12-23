@@ -33,6 +33,11 @@ The main designer. Writes the design program, proposes 2-3 concepts and selects 
 | `water-fire` | `work/jobs/<job>/07-water-fire.json` | Fire pit and water feature design (or skipped). |
 | `structures` | `work/jobs/<job>/07-structures.json` | Pergola / kitchen structures (or skipped). |
 | `recreation` | `work/jobs/<job>/07-recreation.json` | Play and sport areas (or skipped). |
+| `existing-verified` | `work/jobs/<job>/02f-existing-verified.json` | The gate before design: confirmation status, provenance statistics, blocking [CONFIRM] items. Nothing downstream runs until this passes. |
+| `appetite` | `work/jobs/<job>/03a-client-appetite.json` | How much change the client will take on: budget ceiling, must-keep, willing-to-remove, disruption tolerance; mapped to option tiers. |
+| `removal-candidates` | `work/jobs/<job>/03b-removal-candidates.json` | Existing elements that could be removed, each defaulting to retain, with evidence needed and the priced delta shown as an alternate. |
+| `existing-plan` | `work/jobs/<job>/02d-existing-plan.json` | The as-is plan: site, house, and every existing object with provenance and tolerance. |
+| `access-context` | `work/jobs/<job>/02c-access-context.json` | Ingress (gates, widths, machine access, staging) and context (alley, view, privacy, neighbors). |
 
 ## Produces
 
@@ -44,9 +49,9 @@ The main designer. Writes the design program, proposes 2-3 concepts and selects 
 
 ## Stages
 
-- **program:** reads `brief`, `site`, `constraints`, `capabilities` → writes `program`
-- **concept:** reads `program`, `zoning`, `circulation`, `climate`, `sun`, `soil-grading`, `layout-patterns`, `design-rules` → writes `concept`
-- **reconcile:** reads `concept`, `palette`, `hardscape`, `retaining`, `planting`, `trees-shrubs`, `perennials`, `turf`, `irrigation`, `lighting`, `water-fire`, `structures`, `recreation`, `design-rules` → writes `design-decisions`
+- **program:** reads `brief`, `site`, `constraints`, `capabilities`, `existing-verified`, `appetite`, `removal-candidates` → writes `program`
+- **concept:** reads `program`, `zoning`, `circulation`, `climate`, `sun`, `soil-grading`, `layout-patterns`, `design-rules`, `existing-plan`, `access-context` → writes `concept`
+- **reconcile:** reads `concept`, `palette`, `hardscape`, `retaining`, `planting`, `trees-shrubs`, `perennials`, `turf`, `irrigation`, `lighting`, `water-fire`, `structures`, `recreation`, `design-rules`, `existing-plan`, `removal-candidates` → writes `design-decisions`
 
 ## Procedure
 
@@ -97,7 +102,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "lead-designer" in your harness; use agents/lead-designer/instructions.md as its system prompt.
 2. Set model class "heavy" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/03-constraints.json, knowledge/capabilities.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/07-palette.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json.
+3. Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/03-constraints.json, knowledge/capabilities.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-circulation.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/07-palette.json, work/jobs/<job>/07-hardscape.json, work/jobs/<job>/07-retaining.json, work/jobs/<job>/07-planting.json, work/jobs/<job>/07-trees-shrubs.json, work/jobs/<job>/07-perennials.json, work/jobs/<job>/07-turf.json, work/jobs/<job>/07-irrigation.json, work/jobs/<job>/07-lighting.json, work/jobs/<job>/07-water-fire.json, work/jobs/<job>/07-structures.json, work/jobs/<job>/07-recreation.json, work/jobs/<job>/02f-existing-verified.json, work/jobs/<job>/03a-client-appetite.json, work/jobs/<job>/03b-removal-candidates.json, work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02c-access-context.json.
 4. Grant write access only to: work/jobs/<job>/04-program.json, work/jobs/<job>/06-concept.json, work/jobs/<job>/08-design-decisions.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs lead-designer --job demo-casper-001`; the stage is done only if the gate passes.

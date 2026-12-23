@@ -2,7 +2,7 @@
   "name": "silverscapes-agent-framework-demo",
   "private": true,
   "type": "module",
-  "description": "Portable multi-agent design-to-price framework demo for SilverScapes Landscaping (synthetic data).",
+  "description": "Portable multi-agent design-to-price framework demo for SilverScapes Landscaping (synthetic data): as-is verification first, then colored-pencil plan and priced options.",
   "engines": { "node": ">=22" },
   "scripts": {
     "build": "node scripts/build-all.mjs",

@@ -1,0 +1,63 @@
+{
+  "$comment": "photo-intake-agent (protocol stage). Photos the client or estimator provides. Their own photos only: Google Maps and Street View screenshots are NOT accepted as pipeline inputs (see knowledge/public-data-sources.json).",
+  "schema": 1,
+  "status": "proposed",
+  "required": [
+    {
+      "id": "P01",
+      "view": "whole back yard from the back door, panning left to right (4-6 photos)",
+      "why": "layout, slope, existing features"
+    },
+    {
+      "id": "P02",
+      "view": "each existing concrete area, close-up with a tape or 12-inch ruler laid beside it",
+      "why": "condition grade and a scale reference"
+    },
+    {
+      "id": "P03",
+      "view": "each tree: whole tree, trunk, and any damage",
+      "why": "species, size, health, removal decision"
+    },
+    {
+      "id": "P04",
+      "view": "every gate and the narrowest path from the street or alley to the yard, with a tape across it",
+      "why": "machine and material access"
+    },
+    {
+      "id": "P05",
+      "view": "the alley or the view beyond the back fence",
+      "why": "exposure, privacy, view"
+    },
+    {
+      "id": "P06",
+      "view": "each side fence and the neighboring yards",
+      "why": "privacy and ownership"
+    },
+    {
+      "id": "P07",
+      "view": "hose bibs, electric outlets, gas meter, AC pad, existing sprinklers",
+      "why": "utilities and existing systems"
+    },
+    {
+      "id": "P08",
+      "view": "the house wall and the back door steps",
+      "why": "door positions and grade at the house"
+    }
+  ],
+  "optional": [
+    {
+      "id": "O01",
+      "view": "a 60-second video walk of the yard",
+      "why": "catches what stills miss"
+    },
+    {
+      "id": "O02",
+      "view": "photos of inspiration images the client likes",
+      "why": "style"
+    }
+  ],
+  "rules": [
+    "Each photo records capture date, who took it, and what reference scale (if any) appears.",
+    "No measurement is taken from a photo without a reference object."
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "id": "existing-hardscape-agent",
+  "name": "Existing Hardscape Agent",
+  "squad": "existing",
+  "summary": "Inventories existing concrete, fences, steps, and structures with a condition grade from the rubric. Default is retain; removal needs grade D (or C with a conflict or client request), evidence, and approval, and is priced as an alternate.",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "owner-decisions",
+    "ext-owner-notes"
+  ],
+  "produces": [
+    "concrete-rubric",
+    "existing-hardscape"
+  ],
+  "stages": [
+    {
+      "name": "rubric",
+      "consumes": [
+        "ext-owner-notes"
+      ],
+      "produces": [
+        "concrete-rubric"
+      ]
+    },
+    {
+      "name": "inspect",
+      "consumes": [
+        "site",
+        "public-site",
+        "photos",
+        "ext-site-data",
+        "concrete-rubric",
+        "owner-decisions"
+      ],
+      "produces": [
+        "existing-hardscape"
+      ]
+    }
+  ],
+  "procedure": [
+    "RUBRIC: keep the concrete condition grades and the six disposition options.",
+    "Outline each slab, walk, fence, and step from aerial plus photos with method and tolerance.",
+    "Grade each from photo evidence (crack width, offset, settlement, drainage) or [CONFIRM]; thickness stays unknown unless a broken edge shows.",
+    "Default disposition retain; list removal candidates with the evidence still needed."
+  ],
+  "expertise": [
+    "Offset over about 1/2 in between slabs is a trip hazard; cracks wider than 1/4 in or settlement point to replacement.",
+    "Concrete can often be kept, overlaid, or crushed for base: replacement is not automatic.",
+    "Slab thickness and reinforcement are rarely visible; do not guess."
+  ],
+  "gate": [
+    {
+      "id": "GATE-EHS-1",
+      "text": "every element has a rubric grade or [CONFIRM], tolerance, and default disposition retain",
+      "automated": true
+    },
+    {
+      "id": "GATE-EHS-2",
+      "text": "any removal candidate lists the evidence required",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/01a-public-site.json",
+      "work/jobs/<job>/01b-photos.json",
+      "site photos, measurements, survey",
+      "knowledge/owner-decisions.jsonl",
+      "knowledge/owner-inbox/"
+    ],
+    "write": [
+      "knowledge/concrete-rubric.json",
+      "work/jobs/<job>/02b-existing-hardscape.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "SilverScapes standard for replace vs overlay",
+    "Reuse of crushed concrete as base"
+  ],
+  "principles": [
+    2,
+    3,
+    5
+  ],
+  "example_artifact": "knowledge/concrete-rubric.json",
+  "build_recipe": [
+    "Create an agent named \"existing-hardscape-agent\" in your harness; use agents/existing-hardscape-agent/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/02-site.json, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/01b-photos.json, site photos, measurements, survey, knowledge/owner-decisions.jsonl, knowledge/owner-inbox/.",
+    "Grant write access only to: knowledge/concrete-rubric.json, work/jobs/<job>/02b-existing-hardscape.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs existing-hardscape-agent --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/existing-hardscape-agent/spec.json example_artifact."
+  ]
+}

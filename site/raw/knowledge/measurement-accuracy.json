@@ -1,0 +1,96 @@
+{
+  "$comment": "verification-agent. How far each measurement method can be trusted. Tolerances drive the price tolerance band and which facts need field verification. NAIP values derive from its published pixel size; every other value is ASSUMED and UNCALIBRATED until a pilot compares public/photo measurements to tape measurements on real lots (principle 6/7).",
+  "schema": 1,
+  "status": "uncalibrated",
+  "methods": {
+    "parcel-line": {
+      "edge_tolerance_ft": null,
+      "basis": "tax-map parcel layer; not a survey. Tolerance unknown until calibrated",
+      "usable_for": [
+        "lot shape",
+        "approximate frontage"
+      ],
+      "not_usable_for": [
+        "final quantities",
+        "fence or setback decisions"
+      ]
+    },
+    "naip-trace": {
+      "edge_tolerance_ft": 2,
+      "basis": "derived: NAIP pixel about 0.3-0.6 m (1-2 ft); one pixel per edge",
+      "usable_for": [
+        "house footprint",
+        "large canopy",
+        "large flatwork outline"
+      ],
+      "not_usable_for": [
+        "condition",
+        "fences",
+        "steps",
+        "small features"
+      ]
+    },
+    "osm-outline": {
+      "edge_tolerance_ft": 2,
+      "basis": "assumed: OpenStreetMap building footprint (varies by source; not a survey)",
+      "usable_for": [
+        "test house outline",
+        "approximate building area"
+      ],
+      "not_usable_for": [
+        "final quantities",
+        "condition",
+        "fences",
+        "steps",
+        "small features"
+      ]
+    },
+    "county-ortho-3in": {
+      "edge_tolerance_ft": 0.5,
+      "basis": "assumed from 3-6 in county/city ortho; access and license not yet confirmed",
+      "usable_for": [
+        "flatwork outline",
+        "tree canopy",
+        "fence lines"
+      ],
+      "not_usable_for": [
+        "condition"
+      ]
+    },
+    "client-photo-scaled": {
+      "edge_tolerance_ft": 1,
+      "basis": "assumed: scaled from a known reference object",
+      "usable_for": [
+        "condition grading",
+        "presence of features"
+      ],
+      "not_usable_for": [
+        "final quantities"
+      ]
+    },
+    "tape-measure": {
+      "edge_tolerance_ft": 0.1,
+      "basis": "assumed",
+      "usable_for": [
+        "all quantities"
+      ],
+      "not_usable_for": []
+    },
+    "laser-or-wheel": {
+      "edge_tolerance_ft": 0.1,
+      "basis": "assumed",
+      "usable_for": [
+        "all quantities"
+      ],
+      "not_usable_for": []
+    }
+  },
+  "rules": [
+    "A quantity from a method with edge tolerance above 0.5 ft cannot appear in a firm quote.",
+    "Price tolerance = recomputed price with each edge moved by the method tolerance (script), never an invented percentage."
+  ],
+  "calibration": {
+    "status": "not started",
+    "plan": "Measure 3 pilot lots with tape and compare to naip-trace and photo-scaled; write observed error here."
+  }
+}

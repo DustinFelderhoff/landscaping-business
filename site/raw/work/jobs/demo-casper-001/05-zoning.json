@@ -10,7 +10,9 @@
     "sun",
     "layout-patterns",
     "design-rules",
-    "constraints"
+    "constraints",
+    "existing-plan",
+    "access-context"
   ],
   "flags": [],
   "zones": [

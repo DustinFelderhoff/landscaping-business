@@ -23,6 +23,7 @@ Reads soil, slope, and water flow; proposes grading intent and flags drainage ri
 | `climate` | `work/jobs/<job>/05-climate.json` | Climate analysis: zone, wind, snow, season, plant implications. |
 | `ext-site-data` | `site photos, measurements, survey` | Field measurements, photos, or survey for the property. Demo uses a synthetic lot. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
+| `public-site` | `work/jobs/<job>/01a-public-site.json` | Parcel, building outline, terrain, soil, flood, and aerial for the address, each datum with source, date, method, and tolerance. |
 
 ## Produces
 
@@ -75,7 +76,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "soil-grading-drainage-agent" in your harness; use agents/soil-grading-drainage-agent/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/02-site.json, work/jobs/<job>/05-climate.json, site photos, measurements, survey, knowledge/design-rules.md.
+3. Grant read access to: work/jobs/<job>/02-site.json, work/jobs/<job>/05-climate.json, site photos, measurements, survey, knowledge/design-rules.md, work/jobs/<job>/01a-public-site.json.
 4. Grant write access only to: work/jobs/<job>/05-soil-grading.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs soil-grading-drainage-agent --job demo-casper-001`; the stage is done only if the gate passes.

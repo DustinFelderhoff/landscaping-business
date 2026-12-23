@@ -1,0 +1,75 @@
+{
+  "id": "access-context-analyst",
+  "name": "Access & Context Analyst",
+  "squad": "existing",
+  "summary": "Works out how crews and materials get in (gate widths, side yards, alley, steps, overhead lines, staging) and what surrounds the yard (alley, open view, fences, privacy, neighbors).",
+  "status": "designed",
+  "model_class": "medium",
+  "autonomy": "assisted",
+  "autonomy_notes": "The agent may research or propose values from public sources, always with source, date, confidence and status=proposed. Owner approval promotes proposed to approved.",
+  "consumes": [
+    "brief",
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data"
+  ],
+  "produces": [
+    "access-context"
+  ],
+  "procedure": [
+    "List each ingress route with the narrowest width (measured or [CONFIRM]) and obstacles.",
+    "Decide machine access (skid steer, dump trailer, hand only) and staging area; flag a temporary fence-panel removal if needed.",
+    "Classify each of the four sides: alley, street, neighbor, or open view, with fence height and privacy.",
+    "Note what the access limits do to cost (hand-carry vs machine)."
+  ],
+  "expertise": [
+    "A 36 in gate means hand work unless a fence panel comes out.",
+    "Alley frontage helps delivery but exposes the yard; an open view is a design asset and a privacy question.",
+    "Overhead lines limit dump-truck and tree work."
+  ],
+  "gate": [
+    {
+      "id": "GATE-ACC-1",
+      "text": "access has gate width, machine-access verdict, and staging",
+      "automated": true
+    },
+    {
+      "id": "GATE-ACC-2",
+      "text": "context classifies all four sides",
+      "automated": true
+    }
+  ],
+  "permissions": {
+    "read": [
+      "work/jobs/<job>/01-brief.json",
+      "work/jobs/<job>/02-site.json",
+      "work/jobs/<job>/01a-public-site.json",
+      "work/jobs/<job>/01b-photos.json",
+      "site photos, measurements, survey"
+    ],
+    "write": [
+      "work/jobs/<job>/02c-access-context.json"
+    ]
+  },
+  "escalation": "If inputs are missing or a gate fails, stop and report NEED MORE: <missing>; do not guess.",
+  "failure_behavior": "Write the artifact with status=blocked and the failed gate ids; the orchestrator stops the stage. Retries are bounded to 2.",
+  "owner_inputs": [
+    "Equipment dimensions",
+    "Local delivery restrictions"
+  ],
+  "principles": [
+    2,
+    3
+  ],
+  "example_artifact": "work/jobs/demo-casper-001/02c-access-context.json",
+  "build_recipe": [
+    "Create an agent named \"access-context-analyst\" in your harness; use agents/access-context-analyst/instructions.md as its system prompt.",
+    "Set model class \"medium\" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.",
+    "Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/01b-photos.json, site photos, measurements, survey.",
+    "Grant write access only to: work/jobs/<job>/02c-access-context.json. Deny everything else, including shell and sub-agents.",
+    "Supply it only the consumed artifacts as inputs; never pass chat history.",
+    "After it runs, execute `node scripts/gate.mjs access-context-analyst --job demo-casper-001`; the stage is done only if the gate passes.",
+    "Test against the demo job: compare output to agents/access-context-analyst/spec.json example_artifact."
+  ]
+}

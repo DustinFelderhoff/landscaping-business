@@ -12,6 +12,9 @@ Builds the site model: lot geometry, house footprint, existing features, doors, 
 |---|---|---|
 | `brief` | `work/jobs/<job>/01-brief.json` | Structured client brief: client, site, requested services, budget tier. |
 | `ext-site-data` | `site photos, measurements, survey` | Field measurements, photos, or survey for the property. Demo uses a synthetic lot. |
+| `public-site` | `work/jobs/<job>/01a-public-site.json` | Parcel, building outline, terrain, soil, flood, and aerial for the address, each datum with source, date, method, and tolerance. |
+| `photos` | `work/jobs/<job>/01b-photos.json` | Client/estimator photos classified against the shot list, with observations, scale references, and missing views. |
+| `measurement-accuracy` | `knowledge/measurement-accuracy.json` | Tolerance of each measurement method; drives price tolerance and what must be field-verified. |
 
 ## Produces
 
@@ -64,7 +67,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "site-analyst" in your harness; use agents/site-analyst/instructions.md as its system prompt.
 2. Set model class "fast" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/01-brief.json, site photos, measurements, survey.
+3. Grant read access to: work/jobs/<job>/01-brief.json, site photos, measurements, survey, work/jobs/<job>/01a-public-site.json, work/jobs/<job>/01b-photos.json, knowledge/measurement-accuracy.json.
 4. Grant write access only to: work/jobs/<job>/02-site.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs site-analyst --job demo-casper-001`; the stage is done only if the gate passes.

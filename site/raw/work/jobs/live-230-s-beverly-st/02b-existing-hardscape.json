@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "produced_by": "existing-hardscape-agent",
+  "artifact": "existing-hardscape",
+  "status": "blocked-awaiting-photos",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "site",
+    "public-site",
+    "photos",
+    "ext-site-data",
+    "concrete-rubric",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: existing concrete, fences, and flatwork require photos and a site visit]"
+  ],
+  "rubric": "knowledge/concrete-rubric.json",
+  "elements": [],
+  "temporary_works": [],
+  "notes": [
+    "NAIP at 1-2 ft pixels cannot show concrete condition, slabs, fences, steps, or drains; OpenStreetMap does not map driveways, slabs, or fences here.",
+    "No slab, fence, or driveway is recorded from imagery alone. Request P02, P06, and P08 photos and a site visit."
+  ]
+}

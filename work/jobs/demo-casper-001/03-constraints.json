@@ -9,7 +9,8 @@
     "site",
     "ext-jurisdiction-rules",
     "design-rules",
-    "owner-decisions"
+    "owner-decisions",
+    "public-site"
   ],
   "flags": [
     "[CONFIRM: 811]",

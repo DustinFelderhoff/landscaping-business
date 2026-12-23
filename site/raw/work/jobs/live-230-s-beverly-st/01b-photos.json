@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "produced_by": "photo-intake-agent",
+  "artifact": "photos",
+  "status": "awaiting-client-photos",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "brief",
+    "ext-client-photos",
+    "photo-shot-list",
+    "measurement-accuracy"
+  ],
+  "flags": [
+    "[CONFIRM: no photos received; P01-P08 all missing]"
+  ],
+  "note": "No photos yet. Client or estimator photos are required for condition grades, doors, utilities, and access widths.",
+  "photos": [],
+  "coverage": {
+    "required": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "covered": [],
+    "missing": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ]
+  },
+  "requests": [
+    "Please send P01: whole back yard from the back door, panning left to right (4-6 photos)",
+    "Please send P02: each existing concrete area, close-up with a tape or 12-inch ruler laid beside it",
+    "Please send P03: each tree: whole tree, trunk, and any damage",
+    "Please send P04: every gate and the narrowest path from the street or alley to the yard, with a tape across it",
+    "Please send P05: the alley or the view beyond the back fence",
+    "Please send P06: each side fence and the neighboring yards",
+    "Please send P07: hose bibs, electric outlets, gas meter, AC pad, existing sprinklers",
+    "Please send P08: the house wall and the back door steps"
+  ]
+}

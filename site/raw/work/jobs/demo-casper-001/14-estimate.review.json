@@ -20,37 +20,37 @@
     {
       "id": "CHK-RECOMP-good",
       "pass": true,
-      "detail": "good: recomputed total 24890.84 vs 24890.84"
+      "detail": "good: recomputed total 26001.8 vs 26001.8"
     },
     {
       "id": "CHK-RECOMP-better",
       "pass": true,
-      "detail": "better: recomputed total 33332.18 vs 33332.18"
+      "detail": "better: recomputed total 34443.12 vs 34443.12"
     },
     {
       "id": "CHK-RECOMP-best",
       "pass": true,
-      "detail": "best: recomputed total 41278.21 vs 41278.21"
+      "detail": "best: recomputed total 42389.16 vs 42389.16"
     },
     {
       "id": "CHK-ADDITIVE",
       "pass": true,
-      "detail": "good 24890.84 <= better 33332.18 <= best 41278.21"
+      "detail": "good 26001.8 <= better 34443.12 <= best 42389.16"
     },
     {
       "id": "CHK-BAND-good",
       "pass": true,
-      "detail": "good total 24890.84 falls in published band: medium (sanity only)"
+      "detail": "good total 26001.8 falls in published band: medium (sanity only)"
     },
     {
       "id": "CHK-BAND-better",
       "pass": true,
-      "detail": "better total 33332.18 falls in published band: medium (sanity only)"
+      "detail": "better total 34443.12 falls in published band: medium (sanity only)"
     },
     {
       "id": "CHK-BAND-best",
       "pass": true,
-      "detail": "best total 41278.21 falls in published band: medium (sanity only)"
+      "detail": "best total 42389.16 falls in published band: medium (sanity only)"
     },
     {
       "id": "CHK-TAKEOFF-PATIO",

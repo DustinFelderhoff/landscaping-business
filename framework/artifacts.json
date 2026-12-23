@@ -27,7 +27,10 @@
       "external": true,
       "producer": null,
       "consumers": [
-        "owner-input-agent"
+        "owner-input-agent",
+        "photo-intake-agent",
+        "existing-trees-agent",
+        "existing-hardscape-agent"
       ]
     },
     {
@@ -55,7 +58,7 @@
         "material-list-agent",
         "supplier-availability-agent",
         "plant-catalog-agent",
-        "online-price-research-agent"
+        "price-book-agent"
       ]
     },
     {
@@ -67,13 +70,13 @@
       "external": true,
       "producer": null,
       "consumers": [
-        "climate-zone-advisor",
         "plant-catalog-agent",
-        "labor-rate-agent",
-        "base-prep-agent",
-        "disposal-agent",
-        "tax-agent",
-        "design-rules-agent"
+        "design-rules-agent",
+        "commercial-terms-agent",
+        "site-operations-cost-agent",
+        "install-methods-agent",
+        "labor-agent",
+        "climate-microclimate-analyst"
       ]
     },
     {
@@ -99,8 +102,12 @@
       "producer": null,
       "consumers": [
         "site-analyst",
-        "sun-microclimate-analyst",
-        "soil-grading-drainage-agent"
+        "soil-grading-drainage-agent",
+        "climate-microclimate-analyst",
+        "existing-trees-agent",
+        "existing-hardscape-agent",
+        "access-context-analyst",
+        "verification-agent"
       ]
     },
     {
@@ -126,8 +133,7 @@
       "consumers": [
         "schema-steward",
         "harness-adapter-agent",
-        "portal-information-architect",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -167,11 +173,12 @@
         "lead-designer",
         "materials-palette-agent",
         "material-list-agent",
-        "labor-production-agent",
-        "mobilization-agent",
         "estimate-agent",
         "estimate-reviewer",
-        "proposal-agent"
+        "proposal-agent",
+        "site-operations-cost-agent",
+        "labor-agent",
+        "client-appetite-agent"
       ]
     },
     {
@@ -194,12 +201,10 @@
         "recreation-areas-designer",
         "design-reviewer",
         "supplier-availability-agent",
-        "online-price-research-agent",
-        "material-cost-agent",
-        "waste-factor-agent",
-        "labor-production-agent",
-        "base-prep-agent",
-        "takeoff-agent"
+        "takeoff-agent",
+        "install-methods-agent",
+        "labor-agent",
+        "price-book-agent"
       ]
     },
     {
@@ -211,8 +216,8 @@
       "external": false,
       "producer": "supplier-availability-agent",
       "consumers": [
-        "online-price-research-agent",
-        "material-pricing-agent"
+        "price-book-agent",
+        "cost-build-agent"
       ]
     },
     {
@@ -225,7 +230,7 @@
       "producer": "supplier-availability-agent",
       "consumers": [
         "materials-palette-agent",
-        "material-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -241,8 +246,8 @@
         "tree-shrub-specialist",
         "perennial-color-specialist",
         "design-reviewer",
-        "online-price-research-agent",
-        "takeoff-agent"
+        "takeoff-agent",
+        "price-book-agent"
       ]
     },
     {
@@ -252,10 +257,9 @@
       "scope": "knowledge",
       "description": "Reference prices found online, each with source URL, date, basis, confidence, status. Also writes knowledge/online-prices.sources.json.",
       "external": false,
-      "producer": "online-price-research-agent",
+      "producer": "price-book-agent",
       "consumers": [
-        "material-cost-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -265,10 +269,10 @@
       "scope": "knowledge",
       "description": "Normalized unit costs per catalog id, derived from online-prices and owner invoices.",
       "external": false,
-      "producer": "material-cost-agent",
+      "producer": "price-book-agent",
       "consumers": [
-        "material-pricing-agent",
-        "artifact-publisher-agent"
+        "cost-build-agent",
+        "portal-composer-agent"
       ]
     },
     {
@@ -278,10 +282,10 @@
       "scope": "knowledge",
       "description": "Waste percentage by material class.",
       "external": false,
-      "producer": "waste-factor-agent",
+      "producer": "install-methods-agent",
       "consumers": [
         "takeoff-agent",
-        "material-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -291,9 +295,9 @@
       "scope": "knowledge",
       "description": "Wages, burden, and crew composition.",
       "external": false,
-      "producer": "labor-rate-agent",
+      "producer": "labor-agent",
       "consumers": [
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -303,11 +307,11 @@
       "scope": "knowledge",
       "description": "Crew-hours per unit for each install assembly.",
       "external": false,
-      "producer": "labor-production-agent",
+      "producer": "labor-agent",
       "consumers": [
-        "equipment-agent",
         "takeoff-agent",
-        "labor-equipment-pricing-agent"
+        "site-operations-cost-agent",
+        "cost-build-agent"
       ]
     },
     {
@@ -317,9 +321,9 @@
       "scope": "knowledge",
       "description": "Equipment rates and per-assembly equipment hours.",
       "external": false,
-      "producer": "equipment-agent",
+      "producer": "site-operations-cost-agent",
       "consumers": [
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -329,10 +333,10 @@
       "scope": "knowledge",
       "description": "Excavation and base cross-sections per surface type.",
       "external": false,
-      "producer": "base-prep-agent",
+      "producer": "install-methods-agent",
       "consumers": [
         "takeoff-agent",
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -342,9 +346,9 @@
       "scope": "knowledge",
       "description": "Haul-off and tipping rules.",
       "external": false,
-      "producer": "disposal-agent",
+      "producer": "site-operations-cost-agent",
       "consumers": [
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -354,9 +358,9 @@
       "scope": "knowledge",
       "description": "Mobilization, trip charges, minimum job.",
       "external": false,
-      "producer": "mobilization-agent",
+      "producer": "site-operations-cost-agent",
       "consumers": [
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -366,7 +370,7 @@
       "scope": "knowledge",
       "description": "Markup policy by cost category.",
       "external": false,
-      "producer": "markup-agent",
+      "producer": "commercial-terms-agent",
       "consumers": [
         "estimate-agent"
       ]
@@ -378,7 +382,7 @@
       "scope": "knowledge",
       "description": "Contingency percentages by risk class.",
       "external": false,
-      "producer": "contingency-agent",
+      "producer": "commercial-terms-agent",
       "consumers": [
         "estimate-agent"
       ]
@@ -390,7 +394,7 @@
       "scope": "knowledge",
       "description": "Sales tax rate and taxable base.",
       "external": false,
-      "producer": "tax-agent",
+      "producer": "commercial-terms-agent",
       "consumers": [
         "estimate-agent"
       ]
@@ -422,7 +426,6 @@
       "consumers": [
         "constraints-agent",
         "lead-designer",
-        "climate-zone-advisor",
         "soil-grading-drainage-agent",
         "spatial-zoning-agent",
         "circulation-agent",
@@ -436,7 +439,9 @@
         "lighting-designer",
         "water-feature-fire-pit-designer",
         "structures-designer",
-        "design-reviewer"
+        "design-reviewer",
+        "climate-microclimate-analyst",
+        "demolition-decision-agent"
       ]
     },
     {
@@ -469,20 +474,18 @@
         "material-list-agent",
         "supplier-availability-agent",
         "plant-catalog-agent",
-        "material-cost-agent",
-        "waste-factor-agent",
-        "labor-rate-agent",
-        "labor-production-agent",
-        "equipment-agent",
-        "base-prep-agent",
-        "disposal-agent",
-        "mobilization-agent",
-        "markup-agent",
-        "contingency-agent",
-        "tax-agent",
         "layout-pattern-agent",
         "design-rules-agent",
-        "reflection-agent"
+        "reflection-agent",
+        "commercial-terms-agent",
+        "site-operations-cost-agent",
+        "install-methods-agent",
+        "labor-agent",
+        "price-book-agent",
+        "existing-trees-agent",
+        "existing-hardscape-agent",
+        "verification-agent",
+        "client-appetite-agent"
       ]
     },
     {
@@ -508,8 +511,8 @@
       "consumers": [
         "presentation-agent",
         "component-library-agent",
-        "page-composer-agent",
-        "web-qa-agent"
+        "web-qa-agent",
+        "portal-composer-agent"
       ]
     },
     {
@@ -526,7 +529,11 @@
         "site-analyst",
         "presentation-agent",
         "proposal-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent",
+        "public-site-data-agent",
+        "photo-intake-agent",
+        "access-context-analyst",
+        "client-appetite-agent"
       ]
     },
     {
@@ -540,8 +547,6 @@
       "consumers": [
         "constraints-agent",
         "lead-designer",
-        "climate-zone-advisor",
-        "sun-microclimate-analyst",
         "soil-grading-drainage-agent",
         "spatial-zoning-agent",
         "circulation-agent",
@@ -549,7 +554,12 @@
         "irrigation-designer",
         "recreation-areas-designer",
         "master-planner",
-        "labor-equipment-pricing-agent"
+        "climate-microclimate-analyst",
+        "cost-build-agent",
+        "existing-trees-agent",
+        "existing-hardscape-agent",
+        "access-context-analyst",
+        "verification-agent"
       ]
     },
     {
@@ -570,7 +580,7 @@
         "structures-designer",
         "recreation-areas-designer",
         "design-reviewer",
-        "labor-equipment-pricing-agent"
+        "cost-build-agent"
       ]
     },
     {
@@ -593,7 +603,7 @@
       "scope": "job",
       "description": "Climate analysis: zone, wind, snow, season, plant implications.",
       "external": false,
-      "producer": "climate-zone-advisor",
+      "producer": "climate-microclimate-analyst",
       "consumers": [
         "lead-designer",
         "soil-grading-drainage-agent",
@@ -610,7 +620,7 @@
       "scope": "job",
       "description": "Sun and microclimate map by area.",
       "external": false,
-      "producer": "sun-microclimate-analyst",
+      "producer": "climate-microclimate-analyst",
       "consumers": [
         "lead-designer",
         "spatial-zoning-agent",
@@ -890,7 +900,7 @@
         "takeoff-agent",
         "estimate-reviewer",
         "proposal-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -918,7 +928,7 @@
         "render-reviewer",
         "presentation-agent",
         "proposal-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -944,10 +954,9 @@
       "external": false,
       "producer": "takeoff-agent",
       "consumers": [
-        "material-pricing-agent",
-        "labor-equipment-pricing-agent",
         "estimate-agent",
-        "estimate-reviewer"
+        "estimate-reviewer",
+        "cost-build-agent"
       ]
     },
     {
@@ -957,7 +966,7 @@
       "scope": "job",
       "description": "Materials priced with waste, source, and status per line.",
       "external": false,
-      "producer": "material-pricing-agent",
+      "producer": "cost-build-agent",
       "consumers": [
         "estimate-agent",
         "estimate-reviewer"
@@ -970,7 +979,7 @@
       "scope": "job",
       "description": "Labor hours, equipment, base prep, disposal, mobilization.",
       "external": false,
-      "producer": "labor-equipment-pricing-agent",
+      "producer": "cost-build-agent",
       "consumers": [
         "estimate-agent",
         "estimate-reviewer"
@@ -988,7 +997,7 @@
         "presentation-agent",
         "estimate-reviewer",
         "proposal-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1025,7 +1034,7 @@
       "producer": "proposal-agent",
       "consumers": [
         "presentation-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1037,7 +1046,7 @@
       "external": false,
       "producer": "presentation-agent",
       "consumers": [
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1050,7 +1059,7 @@
       "producer": "job-orchestrator",
       "consumers": [
         "eval-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1065,8 +1074,7 @@
         "job-orchestrator",
         "harness-adapter-agent",
         "eval-agent",
-        "portal-information-architect",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1089,7 +1097,7 @@
       "producer": "eval-agent",
       "consumers": [
         "reflection-agent",
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1101,7 +1109,7 @@
       "external": false,
       "producer": "eval-agent",
       "consumers": [
-        "artifact-publisher-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1123,8 +1131,7 @@
       "external": false,
       "producer": "component-library-agent",
       "consumers": [
-        "portal-information-architect",
-        "page-composer-agent"
+        "portal-composer-agent"
       ]
     },
     {
@@ -1134,10 +1141,8 @@
       "scope": "web",
       "description": "Portal information architecture: pages, nav, drill-down levels.",
       "external": false,
-      "producer": "portal-information-architect",
-      "consumers": [
-        "page-composer-agent"
-      ]
+      "producer": "portal-composer-agent",
+      "consumers": []
     },
     {
       "id": "site-data",
@@ -1146,9 +1151,8 @@
       "scope": "web",
       "description": "Data the pages read: agents, artifacts, demo job, verdicts.",
       "external": false,
-      "producer": "artifact-publisher-agent",
+      "producer": "portal-composer-agent",
       "consumers": [
-        "page-composer-agent",
         "web-qa-agent"
       ]
     },
@@ -1159,7 +1163,7 @@
       "scope": "web",
       "description": "Generated static pages (GitHub Pages root).",
       "external": false,
-      "producer": "page-composer-agent",
+      "producer": "portal-composer-agent",
       "consumers": [
         "web-qa-agent",
         "deploy-agent"
@@ -1186,6 +1190,280 @@
       "external": false,
       "producer": "deploy-agent",
       "consumers": []
+    },
+    {
+      "id": "ext-public-data",
+      "path": "public geodata services (parcel, NAIP, 3DEP, soils, flood, OSM)",
+      "format": "json",
+      "scope": "external",
+      "description": "Free public map services queried for an address: parcel polygon, aerial, elevation, soil, flood zone, building outlines.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "public-site-data-agent"
+      ]
+    },
+    {
+      "id": "ext-client-photos",
+      "path": "client or estimator photos and video",
+      "format": "jpeg",
+      "scope": "external",
+      "description": "The client's or estimator's own photos following the shot list. Never Google Maps or Street View screenshots.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "photo-intake-agent"
+      ]
+    },
+    {
+      "id": "ext-client-answers",
+      "path": "client questionnaire and confirmations",
+      "format": "json",
+      "scope": "external",
+      "description": "The client's answers (goals, budget ceiling, must-keep, willing-to-remove, disruption tolerance) and their confirmation of the as-is drawing.",
+      "external": true,
+      "producer": null,
+      "consumers": [
+        "verification-agent",
+        "client-appetite-agent"
+      ]
+    },
+    {
+      "id": "demolition",
+      "path": "knowledge/demolition.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Removal and demolition production rates, equipment, and disposal for concrete, trees, stumps, fence panels.",
+      "external": false,
+      "producer": "site-operations-cost-agent",
+      "consumers": [
+        "takeoff-agent",
+        "cost-build-agent",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "measurement-accuracy",
+      "path": "knowledge/measurement-accuracy.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Tolerance of each measurement method; drives price tolerance and what must be field-verified.",
+      "external": false,
+      "producer": "verification-agent",
+      "consumers": [
+        "site-analyst",
+        "public-site-data-agent",
+        "photo-intake-agent"
+      ]
+    },
+    {
+      "id": "concrete-rubric",
+      "path": "knowledge/concrete-rubric.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Condition grades and removal rules for existing concrete.",
+      "external": false,
+      "producer": "existing-hardscape-agent",
+      "consumers": [
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "tree-rubric",
+      "path": "knowledge/tree-rubric.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Condition grades, protection zone, and removal rules for existing trees.",
+      "external": false,
+      "producer": "existing-trees-agent",
+      "consumers": [
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "photo-shot-list",
+      "path": "knowledge/photo-shot-list.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Photos required from the client or estimator, with a reference scale in each.",
+      "external": false,
+      "producer": "photo-intake-agent",
+      "consumers": []
+    },
+    {
+      "id": "public-data-sources",
+      "path": "knowledge/public-data-sources.json",
+      "format": "json",
+      "scope": "knowledge",
+      "description": "Public data sources tested live, with cost, accuracy, and what is not allowed as a pipeline input.",
+      "external": false,
+      "producer": "public-site-data-agent",
+      "consumers": [
+        "portal-composer-agent"
+      ]
+    },
+    {
+      "id": "public-site",
+      "path": "work/jobs/<job>/01a-public-site.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Parcel, building outline, terrain, soil, flood, and aerial for the address, each datum with source, date, method, and tolerance.",
+      "external": false,
+      "producer": "public-site-data-agent",
+      "consumers": [
+        "constraints-agent",
+        "site-analyst",
+        "soil-grading-drainage-agent",
+        "climate-microclimate-analyst",
+        "existing-trees-agent",
+        "existing-hardscape-agent",
+        "access-context-analyst",
+        "verification-agent"
+      ]
+    },
+    {
+      "id": "photos",
+      "path": "work/jobs/<job>/01b-photos.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Client/estimator photos classified against the shot list, with observations, scale references, and missing views.",
+      "external": false,
+      "producer": "photo-intake-agent",
+      "consumers": [
+        "site-analyst",
+        "existing-trees-agent",
+        "existing-hardscape-agent",
+        "access-context-analyst",
+        "verification-agent"
+      ]
+    },
+    {
+      "id": "existing-trees",
+      "path": "work/jobs/<job>/02a-existing-trees.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Inventory of existing trees: position, species, trunk, health grade, ownership, protection zone, default disposition.",
+      "external": false,
+      "producer": "existing-trees-agent",
+      "consumers": [
+        "planting-designer",
+        "tree-shrub-specialist",
+        "lawn-turf-specialist",
+        "master-planner",
+        "climate-microclimate-analyst",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "existing-hardscape",
+      "path": "work/jobs/<job>/02b-existing-hardscape.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Inventory of existing concrete, fences, steps, and structures with condition grade and default disposition (retain).",
+      "external": false,
+      "producer": "existing-hardscape-agent",
+      "consumers": [
+        "master-planner",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "access-context",
+      "path": "work/jobs/<job>/02c-access-context.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Ingress (gates, widths, machine access, staging) and context (alley, view, privacy, neighbors).",
+      "external": false,
+      "producer": "access-context-analyst",
+      "consumers": [
+        "lead-designer",
+        "spatial-zoning-agent",
+        "circulation-agent",
+        "master-planner"
+      ]
+    },
+    {
+      "id": "existing-plan",
+      "path": "work/jobs/<job>/02d-existing-plan.json",
+      "format": "json",
+      "scope": "job",
+      "description": "The as-is plan: site, house, and every existing object with provenance and tolerance.",
+      "external": false,
+      "producer": "master-planner",
+      "consumers": [
+        "lead-designer",
+        "spatial-zoning-agent",
+        "circulation-agent",
+        "hardscape-designer",
+        "retaining-wall-terrace-designer",
+        "irrigation-designer",
+        "design-reviewer",
+        "pencil-renderer",
+        "verification-agent",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "existing-render",
+      "path": "work/jobs/<job>/02e-existing/as-is.svg",
+      "format": "svg",
+      "scope": "job",
+      "description": "The as-is drawing: what exists, condition-coded, with approximate vs measured edges marked.",
+      "external": false,
+      "producer": "pencil-renderer",
+      "consumers": [
+        "presentation-agent",
+        "portal-composer-agent",
+        "verification-agent"
+      ]
+    },
+    {
+      "id": "existing-verified",
+      "path": "work/jobs/<job>/02f-existing-verified.json",
+      "format": "json",
+      "scope": "job",
+      "description": "The gate before design: confirmation status, provenance statistics, blocking [CONFIRM] items. Nothing downstream runs until this passes.",
+      "external": false,
+      "producer": "verification-agent",
+      "consumers": [
+        "lead-designer",
+        "presentation-agent",
+        "proposal-agent",
+        "portal-composer-agent",
+        "client-appetite-agent",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "appetite",
+      "path": "work/jobs/<job>/03a-client-appetite.json",
+      "format": "json",
+      "scope": "job",
+      "description": "How much change the client will take on: budget ceiling, must-keep, willing-to-remove, disruption tolerance; mapped to option tiers.",
+      "external": false,
+      "producer": "client-appetite-agent",
+      "consumers": [
+        "lead-designer",
+        "estimate-agent",
+        "demolition-decision-agent"
+      ]
+    },
+    {
+      "id": "removal-candidates",
+      "path": "work/jobs/<job>/03b-removal-candidates.json",
+      "format": "json",
+      "scope": "job",
+      "description": "Existing elements that could be removed, each defaulting to retain, with evidence needed and the priced delta shown as an alternate.",
+      "external": false,
+      "producer": "demolition-decision-agent",
+      "consumers": [
+        "lead-designer",
+        "master-planner",
+        "takeoff-agent",
+        "estimate-agent",
+        "proposal-agent",
+        "portal-composer-agent"
+      ]
     }
   ]
 }

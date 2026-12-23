@@ -25,6 +25,11 @@
       "depth": 1
     },
     {
+      "path": "squads/existing.html",
+      "title": "Site Discovery & Existing Conditions",
+      "depth": 1
+    },
+    {
       "path": "squads/knowledge.html",
       "title": "Knowledge & Pricing Experts",
       "depth": 1
@@ -55,13 +60,8 @@
       "depth": 1
     },
     {
-      "path": "agents/artifact-publisher-agent.html",
-      "title": "Artifact Publisher Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/base-prep-agent.html",
-      "title": "Base Prep Agent",
+      "path": "agents/access-context-analyst.html",
+      "title": "Access & Context Analyst",
       "depth": 2
     },
     {
@@ -75,8 +75,18 @@
       "depth": 2
     },
     {
-      "path": "agents/climate-zone-advisor.html",
-      "title": "Climate & Zone Advisor",
+      "path": "agents/client-appetite-agent.html",
+      "title": "Client Appetite Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/climate-microclimate-analyst.html",
+      "title": "Climate & Microclimate Analyst",
+      "depth": 2
+    },
+    {
+      "path": "agents/commercial-terms-agent.html",
+      "title": "Commercial Terms Agent",
       "depth": 2
     },
     {
@@ -90,8 +100,13 @@
       "depth": 2
     },
     {
-      "path": "agents/contingency-agent.html",
-      "title": "Contingency Agent",
+      "path": "agents/cost-build-agent.html",
+      "title": "Cost Build Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/demolition-decision-agent.html",
+      "title": "Demolition Decision Agent",
       "depth": 2
     },
     {
@@ -110,16 +125,6 @@
       "depth": 2
     },
     {
-      "path": "agents/disposal-agent.html",
-      "title": "Disposal Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/equipment-agent.html",
-      "title": "Equipment Agent",
-      "depth": 2
-    },
-    {
       "path": "agents/estimate-agent.html",
       "title": "Estimate Agent",
       "depth": 2
@@ -135,6 +140,16 @@
       "depth": 2
     },
     {
+      "path": "agents/existing-hardscape-agent.html",
+      "title": "Existing Hardscape Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/existing-trees-agent.html",
+      "title": "Existing Trees Agent",
+      "depth": 2
+    },
+    {
       "path": "agents/hardscape-designer.html",
       "title": "Hardscape Designer",
       "depth": 2
@@ -142,6 +157,11 @@
     {
       "path": "agents/harness-adapter-agent.html",
       "title": "Harness Adapter Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/install-methods-agent.html",
+      "title": "Install Methods Agent",
       "depth": 2
     },
     {
@@ -160,18 +180,8 @@
       "depth": 2
     },
     {
-      "path": "agents/labor-equipment-pricing-agent.html",
-      "title": "Labor & Equipment Pricing Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/labor-production-agent.html",
-      "title": "Labor Production Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/labor-rate-agent.html",
-      "title": "Labor Rate Agent",
+      "path": "agents/labor-agent.html",
+      "title": "Labor Agent",
       "depth": 2
     },
     {
@@ -195,18 +205,8 @@
       "depth": 2
     },
     {
-      "path": "agents/markup-agent.html",
-      "title": "Markup Agent",
-      "depth": 2
-    },
-    {
       "path": "agents/master-planner.html",
       "title": "Master Planner",
-      "depth": 2
-    },
-    {
-      "path": "agents/material-cost-agent.html",
-      "title": "Material Cost Agent",
       "depth": 2
     },
     {
@@ -215,33 +215,13 @@
       "depth": 2
     },
     {
-      "path": "agents/material-pricing-agent.html",
-      "title": "Material Pricing Agent",
-      "depth": 2
-    },
-    {
       "path": "agents/materials-palette-agent.html",
       "title": "Materials Palette Agent",
       "depth": 2
     },
     {
-      "path": "agents/mobilization-agent.html",
-      "title": "Mobilization Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/online-price-research-agent.html",
-      "title": "Online Price Research Agent",
-      "depth": 2
-    },
-    {
       "path": "agents/owner-input-agent.html",
       "title": "Owner Input Agent",
-      "depth": 2
-    },
-    {
-      "path": "agents/page-composer-agent.html",
-      "title": "Page Composer Agent",
       "depth": 2
     },
     {
@@ -255,6 +235,11 @@
       "depth": 2
     },
     {
+      "path": "agents/photo-intake-agent.html",
+      "title": "Photo Intake Agent",
+      "depth": 2
+    },
+    {
       "path": "agents/plant-catalog-agent.html",
       "title": "Plant Catalog Agent",
       "depth": 2
@@ -265,8 +250,8 @@
       "depth": 2
     },
     {
-      "path": "agents/portal-information-architect.html",
-      "title": "Portal Information Architect",
+      "path": "agents/portal-composer-agent.html",
+      "title": "Portal Composer Agent",
       "depth": 2
     },
     {
@@ -275,8 +260,18 @@
       "depth": 2
     },
     {
+      "path": "agents/price-book-agent.html",
+      "title": "Price Book Agent",
+      "depth": 2
+    },
+    {
       "path": "agents/proposal-agent.html",
       "title": "Proposal Agent",
+      "depth": 2
+    },
+    {
+      "path": "agents/public-site-data-agent.html",
+      "title": "Public Site Data Agent",
       "depth": 2
     },
     {
@@ -310,6 +305,11 @@
       "depth": 2
     },
     {
+      "path": "agents/site-operations-cost-agent.html",
+      "title": "Site Operations Cost Agent",
+      "depth": 2
+    },
+    {
       "path": "agents/soil-grading-drainage-agent.html",
       "title": "Soil, Grading & Drainage Agent",
       "depth": 2
@@ -330,11 +330,6 @@
       "depth": 2
     },
     {
-      "path": "agents/sun-microclimate-analyst.html",
-      "title": "Sun & Microclimate Analyst",
-      "depth": 2
-    },
-    {
       "path": "agents/supplier-availability-agent.html",
       "title": "Supplier & Availability Agent",
       "depth": 2
@@ -345,18 +340,13 @@
       "depth": 2
     },
     {
-      "path": "agents/tax-agent.html",
-      "title": "Tax Agent",
-      "depth": 2
-    },
-    {
       "path": "agents/tree-shrub-specialist.html",
       "title": "Tree & Shrub Specialist",
       "depth": 2
     },
     {
-      "path": "agents/waste-factor-agent.html",
-      "title": "Waste Factor Agent",
+      "path": "agents/verification-agent.html",
+      "title": "Verification Agent",
       "depth": 2
     },
     {
@@ -780,6 +770,101 @@
       "depth": 2
     },
     {
+      "path": "artifacts/ext-public-data.html",
+      "title": "ext-public-data",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-client-photos.html",
+      "title": "ext-client-photos",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/ext-client-answers.html",
+      "title": "ext-client-answers",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/demolition.html",
+      "title": "demolition",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/measurement-accuracy.html",
+      "title": "measurement-accuracy",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/concrete-rubric.html",
+      "title": "concrete-rubric",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/tree-rubric.html",
+      "title": "tree-rubric",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/photo-shot-list.html",
+      "title": "photo-shot-list",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/public-data-sources.html",
+      "title": "public-data-sources",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/public-site.html",
+      "title": "public-site",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/photos.html",
+      "title": "photos",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/existing-trees.html",
+      "title": "existing-trees",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/existing-hardscape.html",
+      "title": "existing-hardscape",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/access-context.html",
+      "title": "access-context",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/existing-plan.html",
+      "title": "existing-plan",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/existing-render.html",
+      "title": "existing-render",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/existing-verified.html",
+      "title": "existing-verified",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/appetite.html",
+      "title": "appetite",
+      "depth": 2
+    },
+    {
+      "path": "artifacts/removal-candidates.html",
+      "title": "removal-candidates",
+      "depth": 2
+    },
+    {
       "path": "artifacts/index.html",
       "title": "Artifact explorer",
       "depth": 1
@@ -808,6 +893,86 @@
       "path": "eval/index.html",
       "title": "Evaluation",
       "depth": 1
+    },
+    {
+      "path": "walkthrough/index.html",
+      "title": "Walkthrough · 230 S Beverly St",
+      "depth": 1
+    },
+    {
+      "path": "walkthrough/brief.html",
+      "title": "Intake brief · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/public-site.html",
+      "title": "Public site data · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/naip.html",
+      "title": "NAIP aerial image · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/photos.html",
+      "title": "Photo intake · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/site.html",
+      "title": "Site shell · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/constraints.html",
+      "title": "Constraints · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/existing-trees.html",
+      "title": "Existing trees · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/existing-hardscape.html",
+      "title": "Existing hardscape · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/access-context.html",
+      "title": "Access and context · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/existing-plan.html",
+      "title": "As-is plan (preliminary) · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/existing-render.html",
+      "title": "As-is drawing (preliminary) · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/render-review.html",
+      "title": "As-is drawing checks · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/existing-verified.html",
+      "title": "As-is verification gate · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/run-log.html",
+      "title": "Run log · 230 S Beverly St walkthrough",
+      "depth": 2
+    },
+    {
+      "path": "walkthrough/walkthrough.html",
+      "title": "Walkthrough summary · 230 S Beverly St walkthrough",
+      "depth": 2
     }
   ]
 }

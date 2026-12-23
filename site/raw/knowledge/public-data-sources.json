@@ -1,0 +1,113 @@
+{
+  "$comment": "public-site-data-agent (catalog stage). Sources tested live on 2026-12-22 against a neutral public address (Casper city offices), not a client or project address. Run scripts/fetch-public-site.mjs to use them.",
+  "schema": 1,
+  "tested": "2026-12-22",
+  "test_address": "200 N David St, Casper, WY (public building)",
+  "sources": [
+    {
+      "id": "geocode",
+      "name": "US Census Geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress",
+      "gives": "lat/lon from an address",
+      "cost": "free, no key",
+      "test": "ok",
+      "accuracy": "address range interpolation"
+    },
+    {
+      "id": "parcel",
+      "name": "Wyoming State Lands statewide parcels (Parcels2025)",
+      "url": "https://gis2.statelands.wyo.gov/arcgis/rest/services/oslisde/Parcels2025/MapServer/0",
+      "gives": "parcel polygon, parcel number, owner, site address, legal description, assessed value, land area",
+      "cost": "free, no key",
+      "test": "ok (metadata fast; point query slow, up to about 90 s)",
+      "accuracy": "tax-map, not a survey; no building data in this layer"
+    },
+    {
+      "id": "naip",
+      "name": "USGS/USDA NAIP aerial imagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+      "gives": "aerial photo, about 0.3-0.6 m pixels, 2-3 years old",
+      "cost": "free, public domain",
+      "test": "ok (returned a JPEG)",
+      "accuracy": "shows buildings, parking, tree canopy blobs; cannot show concrete condition, fences, steps, small plantings"
+    },
+    {
+      "id": "elevation",
+      "name": "USGS 3DEP elevation point service",
+      "url": "https://epqs.nationalmap.gov/v1/json",
+      "gives": "ground elevation at a point (1 m resolution)",
+      "cost": "free, no key",
+      "test": "ok (5125 ft at the test point)",
+      "accuracy": "good for slope direction and rough grade; not a topo survey"
+    },
+    {
+      "id": "soil",
+      "name": "NRCS SSURGO via Soil Data Access",
+      "url": "https://sdmdataaccess.nrcs.usda.gov/Tabular/post.rest",
+      "gives": "soil map unit, drainage class",
+      "cost": "free, no key",
+      "test": "ok (urban land complex at the test point)",
+      "accuracy": "general; urban land is often disturbed; needs a soil test"
+    },
+    {
+      "id": "flood",
+      "name": "FEMA National Flood Hazard Layer",
+      "url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28",
+      "gives": "flood zone",
+      "cost": "free, no key",
+      "test": "ok (zone X)",
+      "accuracy": "regulatory flood zone only"
+    },
+    {
+      "id": "footprints",
+      "name": "OpenStreetMap buildings (Overpass)",
+      "url": "https://overpass-api.de/api/interpreter",
+      "gives": "building outlines",
+      "cost": "free (ODbL attribution)",
+      "test": "ok",
+      "accuracy": "varies; verify against NAIP"
+    },
+    {
+      "id": "casper-gis",
+      "name": "City of Casper GIS REST (maps.casperwy.gov)",
+      "url": "https://maps.casperwy.gov/arcgis/rest/services",
+      "gives": "city layers (zoning, utilities)",
+      "cost": "public",
+      "test": "FAILED (server error on the service root; use the GeoSMART viewer or ask the GIS office)",
+      "accuracy": "unknown"
+    },
+    {
+      "id": "county-ortho",
+      "name": "Casper/Natrona 3-6 in orthoimagery, lidar, 1 ft contours (EagleView contract)",
+      "url": "https://oilcity.news/community/city/2025/04/01/city-contracts-with-eagleview-for-geographic-imaging-tech-services/",
+      "gives": "much higher-resolution aerial and contours",
+      "cost": "unknown",
+      "test": "not tested; access and license for contractors unknown",
+      "accuracy": "best public-sector option if SilverScapes can use it [CONFIRM with the county/city GIS office]"
+    }
+  ],
+  "not_allowed_as_pipeline_inputs": [
+    {
+      "source": "Google Street View and Google aerial/satellite",
+      "why": "Google Maps Platform terms (as read 2026-12-22): no caching or storing Maps content, no screenshots of Street View, no tracing or digitizing from imagery, no 3D/terrain models, no use to train or test AI. Staff may look at it live as a human reference only. Have this reviewed before relying on it."
+    }
+  ],
+  "alternatives": [
+    {
+      "id": "client-photos",
+      "note": "Client-owned photos and a video walk: best source for the backyard and free of third-party terms."
+    },
+    {
+      "id": "site-visit",
+      "note": "Estimator visit with tape, laser, or wheel; optional drone flight (FAA Part 107) or phone scan."
+    },
+    {
+      "id": "mapillary",
+      "note": "Open street-level imagery (CC BY-SA); coverage follows contributors and may not exist for a given street; share-alike needs review."
+    },
+    {
+      "id": "nearmap-eagleview",
+      "note": "Paid high-resolution aerial with APIs and measurement tools; confirm Casper coverage and license before relying on it."
+    }
+  ]
+}

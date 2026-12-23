@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "produced_by": "verification-agent",
+  "artifact": "existing-verified",
+  "status": "verified-with-flags",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "existing-plan",
+    "existing-render",
+    "site",
+    "photos",
+    "public-site",
+    "ext-client-answers",
+    "measurement-accuracy",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: slab thickness]",
+    "[CONFIRM: west tree species and ownership]",
+    "[CONFIRM: utilities and hose bib (photo P07 missing)]",
+    "[CONFIRM: field measurements replace this synthetic lot]",
+    "[CONFIRM: photo P07 missing, utilities and existing sprinklers]"
+  ],
+  "rule": "No design stage runs until this is verified or verified-with-flags. A blocked status stops the pipeline.",
+  "confirmations": [
+    {
+      "who": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "what": "walked the yard, taped the slabs, gates, and fence line",
+      "corrections": []
+    },
+    {
+      "who": "client (synthetic)",
+      "date": "2026-12-22",
+      "what": "confirmed the as-is drawing",
+      "corrections": [
+        "the west tree may belong to the neighbor [CONFIRM]"
+      ]
+    }
+  ],
+  "method_shares_pct": {
+    "tape-measure": 27.7,
+    "client-photo-scaled": 44.2,
+    "naip-trace": 28.1
+  },
+  "weighting": "footprint area for concrete, canopy area for trees, length x 1 ft for fence",
+  "drawing_checks": [
+    {
+      "id": "CHK-IDS",
+      "pass": true,
+      "detail": "10 drawn ids vs 10 plan objects; missing 0, extra 0, duplicates 0",
+      "objects": []
+    },
+    {
+      "id": "CHK-NORTH",
+      "pass": true,
+      "detail": "north arrow present",
+      "objects": []
+    },
+    {
+      "id": "CHK-SCALE",
+      "pass": true,
+      "detail": "scale bar present",
+      "objects": []
+    },
+    {
+      "id": "CHK-LEGEND",
+      "pass": true,
+      "detail": "legend present",
+      "objects": []
+    },
+    {
+      "id": "CHK-STYLE",
+      "pass": true,
+      "detail": "style tokens used: lawn hatch and paper grain",
+      "objects": []
+    },
+    {
+      "id": "CHK-A11Y",
+      "pass": true,
+      "detail": "svg has role=img and title",
+      "objects": []
+    }
+  ],
+  "photo_coverage": {
+    "required": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "covered": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P08"
+    ],
+    "missing": [
+      "P07"
+    ]
+  },
+  "blockers": [],
+  "downstream": "the design program may start; quantities from approximate methods stay flagged until verified"
+}

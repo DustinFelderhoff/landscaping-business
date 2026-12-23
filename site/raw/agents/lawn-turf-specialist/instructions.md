@@ -16,6 +16,7 @@ Defines lawn areas that are mowable, sun-appropriate, and graded; sets soil prep
 | `soil-grading` | `work/jobs/<job>/05-soil-grading.json` | Soil, grade, and drainage analysis with grading intent. |
 | `materials` | `knowledge/materials.csv` | Catalog of installable materials with units, labor assembly, waste class. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
+| `existing-trees` | `work/jobs/<job>/02a-existing-trees.json` | Inventory of existing trees: position, species, trunk, health grade, ownership, protection zone, default disposition. |
 
 ## Produces
 
@@ -66,7 +67,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "lawn-turf-specialist" in your harness; use agents/lawn-turf-specialist/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/materials.csv, knowledge/design-rules.md.
+3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-zoning.json, work/jobs/<job>/05-sun.json, work/jobs/<job>/05-soil-grading.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/02a-existing-trees.json.
 4. Grant write access only to: work/jobs/<job>/07-turf.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs lawn-turf-specialist --job demo-casper-001`; the stage is done only if the gate passes.

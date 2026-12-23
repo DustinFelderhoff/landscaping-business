@@ -6,9 +6,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadKB, readJSON } from './lib/knowledge.mjs';
 import { loadSpecs, makeCtx } from './lib/ctx.mjs';
-import { buildLayers, site as siteFx, pathCL, patio, lawn, bedA, bedB, bedC, bedD, pathPoly, pergolaRect, firePit } from './demo/layers.mjs';
+import { buildLayers, site as siteFx, pathCL, patio, lawn, bedA, bedB, bedC, bedD, pathPoly, pergolaRect, firePit, slab1, slab2, tree1, tree2 } from './demo/layers.mjs';
 import { polygonArea, polylineLength, round, centroid } from './lib/geometry.mjs';
-import { takeoffFromPlan, checkTakeoff, priceAllTiers, takeoffToCSV, bandFor, fmtUSD, TIERS } from './lib/price-plan.mjs';
+import { takeoffFromPlan, checkTakeoff, priceAllTiers, priceAlternates, priceSet, takeoffToCSV, bandFor, fmtUSD, TIERS } from './lib/price-plan.mjs';
 import { renderPlan } from './lib/pencil-render.mjs';
 import { design_checks, render_checks, estimate_checks, makeGates } from './lib/gates.mjs';
 
@@ -45,13 +45,52 @@ const brief = env('intake-agent', 'brief', {
 });
 wj('01-brief.json', brief);
 
+// ------------- 01a public site data (public-site-data-agent) -------------
+const stubSrc = (name, extra) => ({ source: `SYNTHETIC fixture standing in for ${name}; a real job runs scripts/fetch-public-site.mjs`, retrieved: '2026-12-22', ...extra });
+wj('01a-public-site.json', env('public-site-data-agent', 'public-site', {
+  note: 'SYNTHETIC. The tested live sources are listed in knowledge/public-data-sources.json.',
+  address: '[CONFIRM: street address] (synthetic)',
+  data: {
+    parcel: { value: { polygon: siteFx.lot, parcel_number: '[synthetic]', site_address: '[synthetic]', area_sqft: A(siteFx.lot) }, ...stubSrc('Wyoming State Lands Parcels2025'), method: 'parcel-line', tolerance_ft: null, uncalibrated: true },
+    building_footprint: { value: { rect: siteFx.house }, ...stubSrc('a NAIP trace or OpenStreetMap outline'), method: 'naip-trace', tolerance_ft: 2 },
+    terrain: { value: { fall_direction: 'south', drop_ft_across_yard: 3 }, ...stubSrc('USGS 3DEP 1 m elevation'), method: '3dep-1m', tolerance_ft: null, uncalibrated: true },
+    soil: { value: { map_unit: '[CONFIRM: lookup at the real address]', note: 'general only; a soil test is still needed' }, ...stubSrc('NRCS SSURGO'), method: 'ssurgo', tolerance_ft: null },
+    flood: { value: { zone: '[CONFIRM: lookup at the real address]' }, ...stubSrc('FEMA NFHL'), method: 'fema-nfhl', tolerance_ft: null },
+    imagery: { value: { naip: 'aerial image not fetched in the synthetic job', pixel_ft: '1-2' }, ...stubSrc('USGS NAIP'), method: 'naip-trace', tolerance_ft: 2 },
+  },
+  not_fetched: ['county/city 3-inch orthoimagery and 1 ft contours (access and license unconfirmed)', 'building year, size, and condition (assessor tool; not in the state parcel layer)'],
+  source_check: { not_allowed_used: [], rule: 'Google Maps and Street View content is not a pipeline input' },
+}));
+
+// ------------- 01b photos (photo-intake-agent) -------------
+const shotList = readJSON(root, 'knowledge/photo-shot-list.json'); const coveredShots = ['P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P08'];
+const photoRow = (id, shot, what, scale, obs) => ({ id, shot, what, taken_by: 'estimator (synthetic)', date: '2026-12-22', scale_ref: scale, source: 'own camera (synthetic placeholder; no image is stored)', observations: obs });
+wj('01b-photos.json', env('photo-intake-agent', 'photos', {
+  note: 'SYNTHETIC: photo records stand in for real client or estimator photos.',
+  photos: [
+    photoRow('P01-a', 'P01', 'back yard from the back door, left to right', 'none', ['bare soil, sparse weeds', 'slope falls south toward the fence']),
+    photoRow('P02-a', 'P02', 'concrete pad at the back door', 'tape laid beside it', ['pad about 12 x 10 ft', '3/4 in offset at the threshold', 'water ponds toward the house']),
+    photoRow('P02-b', 'P02', 'pad edge, close-up', 'ruler', ['cracks wider than 1/4 in', 'broken edge: thickness not readable']),
+    photoRow('P02-c', 'P02', 'old pad on the east side', 'tape', ['cracked about 1/4 in', 'no offset', 'drains toward the east fence']),
+    photoRow('P03-a', 'P03', 'tree on the west side yard', 'none', ['deciduous, trunk about 8 in', 'canopy leans toward the house', 'species not identifiable in winter']),
+    photoRow('P03-b', 'P03', 'dead tree on the slope', 'none', ['no leaves or buds on any branch', 'bark loose at the base']),
+    photoRow('P04-a', 'P04', 'south alley gate', 'tape across the gate', ['gate 3 ft wide', 'alley about 14 ft wide']),
+    photoRow('P05-a', 'P05', 'alley and view beyond the south fence', 'none', ['open view south', 'no overhead lines visible at the gate']),
+    photoRow('P06-a', 'P06', 'west and east fences', 'none', ['west: wood privacy', 'east: chain link, open to neighbor']),
+    photoRow('P08-a', 'P08', 'house wall and back door steps', 'ruler', ['single step to the pad', 'door threshold about 6 in above the pad']),
+  ],
+  coverage: { required: shotList.required.map((r) => r.id), covered: coveredShots, missing: shotList.required.map((r) => r.id).filter((i) => !coveredShots.includes(i)) },
+  requests: ['Please send P07: hose bibs, outlets, gas meter, AC pad, and any existing sprinklers.'],
+}));
+
 // ------------- 02 site (site-analyst) -------------
 const siteArt = env('site-analyst', 'site', {
   coordinate_frame: 'x east, y south, origin at NW lot corner, units feet', measured_by: 'SYNTHETIC lot for the demo; real jobs use field measurements',
   lot_polygon: siteFx.lot, lot_area_sqft: A(siteFx.lot), usable_yard_polygon: siteFx.usable_yard, usable_yard_sqft: A(siteFx.usable_yard),
   house: siteFx.house, doors: siteFx.doors, gates: siteFx.gates, fences: siteFx.fences, slope: siteFx.slope,
-  existing: { surface: 'bare soil with sparse weeds', irrigation: 'none', trees: 'none', removal: 'none assumed', access: '[CONFIRM: gate width for machine access]' },
-  unmeasured: ['[CONFIRM: exact fence line and property corners]', '[CONFIRM: spot elevations on the south slope]', '[CONFIRM: location of hose bib, gas, electric, and buried utilities]'],
+  provenance: { lot_polygon: { method: 'tape-measure', tolerance_ft: 0.1, note: 'estimator taped the fence line (synthetic)' }, house: { method: 'tape-measure', tolerance_ft: 0.1 }, doors_gates: { method: 'tape-measure', tolerance_ft: 0.1 }, slope: { method: '3dep-1m', tolerance_ft: null, uncalibrated: true } },
+  surface: 'bare soil with sparse weeds', existing_irrigation: 'none seen [CONFIRM: photo P07 missing]', existing_items: 'see 02a-02b: two trees, two concrete pads, fence',
+  unmeasured: ['[CONFIRM: spot elevations on the south slope]', '[CONFIRM: location of hose bib, gas, electric, and buried utilities]'],
   flags: ['[CONFIRM: field measurements replace this synthetic lot]'],
 });
 wj('02-site.json', siteArt);
@@ -73,6 +112,69 @@ const constraints = env('constraints-agent', 'constraints', {
 });
 wj('03-constraints.json', constraints);
 
+// ================= EXISTING CONDITIONS: the as-is gauge that comes before any design =================
+const exObj = (id) => L.objects.find((o) => o.id === id); const exOf = (t) => L.objects.filter((o) => o.type === t);
+wj('02a-existing-trees.json', env('existing-trees-agent', 'existing-trees', {
+  rubric: 'knowledge/tree-rubric.json', trees: exOf('existing-tree').map(slim),
+  notes: ['Default disposition is retain. The dead tree is the only removal, and it is a hazard (grade D).', 'Root protection radius = 1 ft per inch of trunk; no trenching inside it.'],
+  flags: ['[CONFIRM: species of the west tree]', '[CONFIRM: ownership of the west tree (may straddle the property line)]'],
+}));
+wj('02b-existing-hardscape.json', env('existing-hardscape-agent', 'existing-hardscape', {
+  rubric: 'knowledge/concrete-rubric.json', elements: [...exOf('existing-concrete'), ...exOf('existing-fence')].map(slim),
+  temporary_works: [...exOf('fence-panel-temp')].map(slim),
+  notes: ['Default disposition is retain. The back-door pad is removed only because the new patio replaces it and the offset is a trip hazard.', 'The old east pad is kept; removal is priced as an alternate.'],
+  flags: ['[CONFIRM: slab thickness (no broken edge shows it)]'],
+}));
+wj('02c-access-context.json', env('access-context-analyst', 'access-context', {
+  access: { routes: [{ name: 'south alley gate', kind: 'gate', narrowest_ft: 3, measured: true }, { name: 'east side yard', kind: 'side yard', narrowest_ft: '[CONFIRM]', measured: false }], machine_access: { verdict: 'temporary fence-panel removal (one 8 ft panel at the south fence)', alternative: 'hand-carry through the 3 ft gate: slower and costs more labor', priced_as: 'ASM-FENCE-PANEL x 1 (ex-fence-panel)' }, staging: 'alley outside the south fence; dump-trailer delivery', overhead: '[CONFIRM: service lines near the NE corner]' },
+  context: { north: { type: 'house', note: 'back door opens to the planned patio' }, south: { type: 'alley', width_ft: 14, exposure: 'public alley, open view south (Casper Mountain) [CONFIRM]', fence: '6 ft privacy (synthetic)' }, east: { type: 'neighbor', fence: '4 ft chain link', privacy: 'low: open to the neighbor yard' }, west: { type: 'neighbor', fence: '6 ft wood privacy', privacy: 'high' } },
+  design_implications: ['Keep the south view open at the slope; screen the east side with planting.', 'Material staging in the alley saves hand-carrying but requires the panel removal line.', 'Alley frontage means the south fence is the security and privacy line.'],
+  flags: ['[CONFIRM: east side-yard width]'],
+}));
+const contextLabels = [{ text: 'ALLEY (public, about 14 ft wide)', x: 32, y: 55.2 }, { text: 'open view south over the alley [CONFIRM]', x: 32, y: 57.2 }, { text: 'neighbor: 6 ft wood privacy fence', x: -2.6, y: 31, rot: -90 }, { text: 'neighbor: chain link, open', x: 66.6, y: 31, rot: 90 }];
+const exObjs = L.objects.filter((o) => o.layer === 'site' || o.layer === 'existing').map((o) => ({ ...slim(o), layer: o.layer }));
+const weight = (o) => (o.type === 'existing-concrete' ? polygonArea(o.geometry.points) : o.type === 'existing-tree' ? Math.PI * o.props.canopy_r_ft ** 2 : o.type === 'existing-fence' ? polylineLength(o.geometry.points) : o.type === 'fence-panel-temp' ? 8 : 0);
+const shareByMethod = (() => { const w = {}; for (const o of exObjs.filter((x) => x.layer === 'existing')) { const m = o.props.provenance.method; w[m] = (w[m] ?? 0) + weight(o); } const tot = Object.values(w).reduce((s, x) => s + x, 0); const out = Object.fromEntries(Object.entries(w).map(([k, v]) => [k, Math.round((v / tot) * 1000) / 10])); const diff = Math.round((100 - Object.values(out).reduce((s, x) => s + x, 0)) * 10) / 10; const big = Object.entries(out).sort((a, b) => b[1] - a[1])[0][0]; out[big] = Math.round((out[big] + diff) * 10) / 10; return out; })();
+const existingPlan = env('master-planner', 'existing-plan', {
+  units: 'ft', coordinate_frame: 'x east, y south, origin NW lot corner', synthetic: true, lot: { w: 64, h: 52 }, objects: exObjs, context_labels: contextLabels,
+  summary: { existing_objects: exObjs.filter((o) => o.layer === 'existing').length, concrete_sqft: round(exOf('existing-concrete').reduce((s, o) => s + polygonArea(o.geometry.points), 0), 1), trees: exOf('existing-tree').length, fence_lf: round(polylineLength(fenceLineOf()), 1), weighting: 'footprint area for concrete, canopy area for trees, length x 1 ft for fence', method_share_pct: shareByMethod },
+  flags: ['[CONFIRM: slab thickness]', '[CONFIRM: west tree species and ownership]', '[CONFIRM: utilities and hose bib (photo P07 missing)]', '[CONFIRM: field measurements replace this synthetic lot]'],
+});
+function fenceLineOf() { return exObj('ex-fence').geometry.points; }
+wj('02d-existing-plan.json', existingPlan);
+const svgAsIs = renderPlan(existingPlan, style, { mode: 'as-is' }); W(`${jobRel}/02e-existing/as-is.svg`, svgAsIs);
+const asIsChecks = render_checks(svgAsIs, existingPlan);
+const openFlags = [...new Set([...existingPlan.flags, ...siteArt.flags, '[CONFIRM: photo P07 missing, utilities and existing sprinklers]'])];
+wj('02f-existing-verified.json', env('verification-agent', 'existing-verified', {
+  status: asIsChecks.every((c) => c.pass) ? 'verified-with-flags' : 'blocked',
+  rule: 'No design stage runs until this is verified or verified-with-flags. A blocked status stops the pipeline.',
+  confirmations: [{ who: 'estimator (synthetic)', date: '2026-12-22', what: 'walked the yard, taped the slabs, gates, and fence line', corrections: [] }, { who: 'client (synthetic)', date: '2026-12-22', what: 'confirmed the as-is drawing', corrections: ['the west tree may belong to the neighbor [CONFIRM]'] }],
+  method_shares_pct: shareByMethod, weighting: existingPlan.summary.weighting,
+  drawing_checks: asIsChecks, photo_coverage: readJSON(root, jobRel + '/01b-photos.json').coverage,
+  flags: openFlags, blockers: asIsChecks.filter((c) => !c.pass).map((c) => c.id),
+  downstream: 'the design program may start; quantities from approximate methods stay flagged until verified',
+}));
+const appetite = env('client-appetite-agent', 'appetite', {
+  source: 'client questionnaire (synthetic)', budget: { ceiling: '[CONFIRM: client said flexible]', band: 'medium (published $10,000-$60,000)', note: 'price decides how much of the existing yard gets changed; alternates show the cost of each extra change' },
+  must_keep: ['west side tree (if it is the client\'s)', 'existing fence', 'old east pad unless it is cheap to remove'], willing_to_remove: ['the heaved pad at the back door', 'the dead tree'],
+  disruption_tolerance: 'moderate: a few weeks of work is fine; no work in winter', timeline: 'spring [CONFIRM owner install window]',
+  tiers: [{ id: 'good', statement: 'Keep and enhance: keep everything that works; remove only what the design forces or what is a hazard.' }, { id: 'better', statement: 'Refresh: Good plus the path, slope planting, boulder terrace, and lighting; still keeps the old east pad (see alternates).' }, { id: 'best', statement: 'Transform: Better plus pergola, fire pit, and uplighting; the client may also choose the removal alternates.' }],
+  conflicts: [], flags: ['[CONFIRM: budget ceiling]'],
+});
+wj('03a-client-appetite.json', appetite);
+const objPrice = (o) => priceSet(takeoffFromPlan({ objects: [o] }, kb), kb, 'x', { riskClass: constraints.risk_class, marginal: true });
+const altDeltaSlab2 = priceAlternates(takeoffFromPlan({ objects: [exObj('ex-slab-2')] }, kb), kb, { riskClass: constraints.risk_class })[0];
+const cand = (o, extra) => ({ object_id: o.id, label: o.props.label, grade: o.props.grade, default_disposition: 'retain', evidence: o.props.evidence, approval_required: true, ...extra });
+wj('03b-removal-candidates.json', env('demolition-decision-agent', 'removal-candidates', {
+  rule: 'Everything defaults to retain. Cost alone never triggers removal. A removal needs grade D, or grade C with a design conflict or client request, plus evidence and approval.',
+  candidates: [
+    cand(exObj('ex-slab-1'), { forced_by: 'design conflict (the new patio covers it) and trip hazard', recommendation: 'remove', included_in_price: 'every tier', cost_delta_usd: objPrice(exObj('ex-slab-1')).totals.total, options: ['retain (not possible: patio footprint)', 'repair or overlay (not viable: offset and ponding)', 'remove and reuse crushed concrete as base [CONFIRM owner policy]'], conditions_to_remove: ['client approval of the patio plan', 'thickness confirmed when the edge is broken out'] }),
+    cand(exObj('ex-tree-2'), { forced_by: 'dead tree, hazard on the slope', recommendation: 'remove', included_in_price: 'every tier', cost_delta_usd: objPrice(exObj('ex-tree-2')).totals.total, options: ['retain (hazard: not recommended)', 'remove and grind the stump'], conditions_to_remove: ['ownership confirmed as the client\'s', 'local tree-removal rules checked [CONFIRM]', 'client approval'] }),
+    cand(exObj('ex-slab-2'), { recommendation: 'retain', alternate: { id: 'ex-slab-2', label: 'Remove the old east pad and plant the area', delta_total_usd: altDeltaSlab2.delta_total, priced_as: 'optional alternate, not in any tier' }, options: ['retain (default)', 'repair the cracks', 'remove and plant (alternate)'], conditions_to_remove: ['client request or a design conflict', 'photo evidence on file (P02-c)', 'client approval'] }),
+  ],
+  retained_without_question: [{ object_id: 'ex-tree-1', why: 'grade B, outside the work area, root zone protected' }, { object_id: 'ex-fence', why: 'grade B, defines the lot; one panel is removed temporarily and re-hung' }],
+}));
+
 // ------------- 04 program (lead-designer: program) -------------
 const program = env('lead-designer', 'program', {
   uses: [
@@ -83,19 +185,20 @@ const program = env('lead-designer', 'program', {
   ],
   tiers: TIERS.map((t) => ({ id: t.id, name: t.name, scope: t.blurb })),
   priorities: ['safety and code', 'function', 'budget tier', 'appearance'],
-  note: 'Tier scopes are additive (better includes good; best includes better).',
+  existing: { start_from: 'the verified as-is plan (02d); status ' + 'verified-with-flags', retain_by_default: ['ex-tree-1', 'ex-fence', 'ex-slab-2'], remove_required: ['ex-slab-1', 'ex-tree-2'], alternates: ['ex-slab-2'], client_appetite: appetite.must_keep },
+  note: 'Tier scopes are additive (better includes good; best includes better). Existing elements are kept unless forced; optional removals are priced as alternates.',
 });
 wj('04-program.json', program);
 
 // ------------- 05 analysis layers -------------
-wj('05-climate.json', env('climate-zone-advisor', 'climate', {
+wj('05-climate.json', env('climate-microclimate-analyst', 'climate', {
   zone: 'USDA ~4b-5a (Casper) [CONFIRM current map for the address]', zone_ceiling: 5,
   sources: [{ url: 'https://www.uwyo.edu/barnbackyard/resources/native-plants.html', note: 'UW extension native plant guidance' }],
   wind: { prevailing: 'west', note: 'persistent strong wind; anchor structures, use windbreak planting on the west side' },
   frost: 'short season; late spring and early fall frosts [CONFIRM dates]', snow: 'snow load applies to the pergola [CONFIRM]',
   implications: ['Only zone 5 or hardier plants', 'Prefer drought-tolerant natives and adapted cultivars', 'Evergreen windbreak on the west', 'Winterize irrigation'],
 }));
-wj('05-sun.json', env('sun-microclimate-analyst', 'sun', { areas: [
+wj('05-sun.json', env('climate-microclimate-analyst', 'sun', { areas: [
   { id: 'sun-patio', class: 'full', polygon: patio, note: 'south-facing; reflected heat from house wall' }, { id: 'sun-lawn', class: 'full', polygon: lawn, note: 'open, wind exposed' },
   { id: 'sun-east', class: 'full', polygon: bedA, note: 'full sun; afternoon heat' }, { id: 'sun-west', class: 'part', polygon: bedB, note: 'partial shade morning from the house' },
   { id: 'sun-slope', class: 'full', polygon: bedC, note: 'exposed slope, driest area' }, { id: 'sun-path-bed', class: 'full', polygon: bedD, note: 'open' } ] }));
@@ -208,19 +311,25 @@ wj('09-render/render.review.json', env('render-reviewer', 'render-review', { rev
 const lines = takeoffFromPlan(master, kb); const tk = checkTakeoff(lines, kb); if (!tk.pass) throw new Error('takeoff gate failed: ' + tk.failures.join('; '));
 W(`${jobRel}/11-takeoff.csv`, takeoffToCSV(lines));
 const est = priceAllTiers(lines, kb, { riskClass: constraints.risk_class });
+const alts = priceAlternates(lines, kb, { riskClass: constraints.risk_class });
+const altByKey = Object.fromEntries(alts.map((a) => [a.id, a]));
+const altLabel = { 'ex-slab-2': 'Remove the old east concrete pad and plant the area' };
+const altLines = alts.flatMap((a) => a.lines);
 const best = est.best; const bands = kb.capabilities.published_price_bands;
-wj('12-material-costs.json', env('material-pricing-agent', 'material-costs-job', {
-  basis: 'REFERENCE prices found online (see knowledge/online-prices.csv); not SilverScapes costs', lines: best.lines.filter((l) => l.kind === 'material'),
-  by_tier: Object.fromEntries(TIERS.map((t) => [t.id, est[t.id].totals.materials])), unpriced: best.unpriced, flags: best.unpriced.length ? [`needs-quote: ${best.unpriced.join(', ')}`] : [],
+wj('12-material-costs.json', env('cost-build-agent', 'material-costs-job', {
+  basis: 'REFERENCE prices found online (see knowledge/online-prices.csv); not SilverScapes costs', lines: [...best.lines, ...altLines].filter((l) => l.kind === 'material'),
+  by_tier: Object.fromEntries(TIERS.map((t) => [t.id, est[t.id].totals.materials])), alternates: alts.map((a) => ({ id: a.id, materials: a.totals.materials })), unpriced: best.unpriced, flags: best.unpriced.length ? [`needs-quote: ${best.unpriced.join(', ')}`] : [],
 }));
-wj('13-labor-equipment.json', env('labor-equipment-pricing-agent', 'labor-equipment', {
+wj('13-labor-equipment.json', env('cost-build-agent', 'labor-equipment', {
   basis: 'ASSUMED labor production, wages, equipment, disposal, mobilization (see knowledge/*.json status fields)', labor_rate_usd_hr: best.labor_rate_usd_hr,
-  lines: best.lines.filter((l) => l.kind === 'labor' || l.kind === 'fee'),
+  lines: [...best.lines, ...altLines].filter((l) => l.kind === 'labor' || l.kind === 'fee'),
   by_tier: Object.fromEntries(TIERS.map((t) => [t.id, { labor: est[t.id].totals.labor, equipment: est[t.id].totals.equipment, fees: est[t.id].totals.fees, mobilization: est[t.id].totals.mobilization, labor_hours: est[t.id].totals.labor_hours }])),
+  alternates: alts.map((a) => ({ id: a.id, labor: a.totals.labor, equipment: a.totals.equipment, fees: a.totals.fees, mobilization: a.totals.mobilization, labor_hours: a.totals.labor_hours })),
 }));
 const estimate = env('estimate-agent', 'estimate', {
   basis: 'REFERENCE ESTIMATE for a SYNTHETIC job. Material prices are online reference prices, not SilverScapes costs. Labor, equipment, markup, contingency and tax are labeled assumptions awaiting owner input.',
   script: 'scripts/lib/price-plan.mjs', tiers: est, price_bands: bands, band_check: Object.fromEntries(TIERS.map((t) => [t.id, bandFor(est[t.id].totals.total, bands)])),
+  alternates: alts.map((a) => ({ id: a.id, label: altLabel[a.id] ?? a.id, delta_total: a.delta_total, totals: a.totals, lines: a.lines, flags: a.flags, note: 'Optional add-on priced on top of any tier; not included in any tier total.' })),
   assumptions: { markup: kb.markup.status, labor_rates: kb.labor.status, production: kb.production.status, tax: kb.tax.status, contingency: kb.contingency.status, risk_class: constraints.risk_class },
 });
 wj('14-estimate.json', estimate);
@@ -234,6 +343,12 @@ const estMd = `# Estimate (REFERENCE, SYNTHETIC JOB ${JOB})
 ${TIERS.map(tierRow).join('\n')}
 
 Published SilverScapes bands for comparison (sanity only): small $1,500-$10,000; medium $10,000-$60,000; large $60,000+. Band check: ${TIERS.map((t) => `${t.name}: ${estimate.band_check[t.id]}`).join('; ')}.
+
+## Optional alternates (not included in any tier)
+
+${estimate.alternates.length ? estimate.alternates.map((a) => `- **${a.label}** (\`${a.id}\`): **+${fmtUSD(a.delta_total)}** adder on any tier (marginal: no base mobilization or haul). Priced as lines tagged \`${a.tier}\`, excluded from tier totals.`).join('\n') : '- none'}
+
+Existing elements default to KEEP. Required removals (back-door pad replaced by the new patio; dead tree, hazard) are inside every tier. Demolition production rates, concrete bulking, and break-out waste are assumed (knowledge/demolition.json, status assumed). Slab thickness and reinforcement are unknown [CONFIRM: thickness]; removal carries an explicit thickness assumption.
 
 ## What is in each tier
 
@@ -314,7 +429,7 @@ if (!existsSync(join(root, 'memory/learned-patterns.jsonl'))) W('memory/learned-
 ].map((x) => JSON.stringify(x)).join('\n') + '\n');
 
 // ------------- run-log (job-orchestrator) with gate verdicts -------------
-const order = [['intake-agent', 'brief'], ['site-analyst', 'site'], ['constraints-agent', 'constraints'], ['lead-designer', 'program'], ['climate-zone-advisor', 'climate'], ['sun-microclimate-analyst', 'sun'], ['soil-grading-drainage-agent', 'soil-grading'], ['spatial-zoning-agent', 'zoning'], ['circulation-agent', 'circulation'], ['lead-designer', 'concept'], ['materials-palette-agent', 'palette'], ['hardscape-designer', 'hardscape'], ['retaining-wall-terrace-designer', 'retaining'], ['planting-designer', 'planting'], ['tree-shrub-specialist', 'trees-shrubs'], ['perennial-color-specialist', 'perennials'], ['lawn-turf-specialist', 'turf'], ['structures-designer', 'structures'], ['water-feature-fire-pit-designer', 'water-fire'], ['irrigation-designer', 'irrigation'], ['lighting-designer', 'lighting'], ['recreation-areas-designer', 'recreation'], ['lead-designer', 'design-decisions'], ['master-planner', 'master-plan'], ['design-reviewer', 'design-review'], ['pencil-renderer', 'render'], ['render-reviewer', 'render-review'], ['takeoff-agent', 'takeoff'], ['material-pricing-agent', 'material-costs-job'], ['labor-equipment-pricing-agent', 'labor-equipment'], ['estimate-agent', 'estimate'], ['estimate-reviewer', 'estimate-review'], ['proposal-agent', 'proposal'], ['presentation-agent', 'client-sheet']];
+const order = [['intake-agent', 'brief'], ['public-site-data-agent', 'public-site'], ['photo-intake-agent', 'photos'], ['site-analyst', 'site'], ['constraints-agent', 'constraints'], ['existing-trees-agent', 'existing-trees'], ['existing-hardscape-agent', 'existing-hardscape'], ['access-context-analyst', 'access-context'], ['master-planner', 'existing-plan'], ['pencil-renderer', 'existing-render'], ['verification-agent', 'existing-verified'], ['client-appetite-agent', 'appetite'], ['demolition-decision-agent', 'removal-candidates'], ['lead-designer', 'program'], ['climate-microclimate-analyst', 'climate'], ['climate-microclimate-analyst', 'sun'], ['soil-grading-drainage-agent', 'soil-grading'], ['spatial-zoning-agent', 'zoning'], ['circulation-agent', 'circulation'], ['lead-designer', 'concept'], ['materials-palette-agent', 'palette'], ['hardscape-designer', 'hardscape'], ['retaining-wall-terrace-designer', 'retaining'], ['planting-designer', 'planting'], ['tree-shrub-specialist', 'trees-shrubs'], ['perennial-color-specialist', 'perennials'], ['lawn-turf-specialist', 'turf'], ['structures-designer', 'structures'], ['water-feature-fire-pit-designer', 'water-fire'], ['irrigation-designer', 'irrigation'], ['lighting-designer', 'lighting'], ['recreation-areas-designer', 'recreation'], ['lead-designer', 'design-decisions'], ['master-planner', 'master-plan'], ['design-reviewer', 'design-review'], ['pencil-renderer', 'render'], ['render-reviewer', 'render-review'], ['takeoff-agent', 'takeoff'], ['cost-build-agent', 'material-costs-job'], ['cost-build-agent', 'labor-equipment'], ['estimate-agent', 'estimate'], ['estimate-reviewer', 'estimate-review'], ['proposal-agent', 'proposal'], ['presentation-agent', 'client-sheet']];
 // write a provisional run-log so ORCH gates can read; then compute verdicts with a real ctx
 W(`${jobRel}/logs/run-log.jsonl`, order.map(([agent, artifact], i) => JSON.stringify({ ts: NOW(i), agent, artifact, verdict: 'pending', inputs_present: true })).join('\n') + '\n');
 const ctx = makeCtx(root, JOB); const G = makeGates(ctx); const runLog = [];

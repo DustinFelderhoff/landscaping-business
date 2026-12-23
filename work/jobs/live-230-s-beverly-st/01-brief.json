@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "produced_by": "intake-agent",
+  "artifact": "brief",
+  "status": "draft",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "ext-client-request",
+    "capabilities",
+    "owner-decisions"
+  ],
+  "flags": [
+    "[CONFIRM: property owner contact and consent — no client contact yet]",
+    "[CONFIRM: property use and assessor building details]"
+  ],
+  "note": "LIVE PUBLIC-DATA WALKTHROUGH (not a client job). Built from free public records; owner personal fields omitted; no site visit yet.",
+  "client": {
+    "name": "[CONFIRM: property owner not contacted]",
+    "contact": "[CONFIRM]",
+    "decision_maker": "[CONFIRM]"
+  },
+  "site": {
+    "address": "230 S Beverly St, Casper, WY 82601",
+    "property_type": "[CONFIRM: assessor use code not fetched]",
+    "area": "whole parcel"
+  },
+  "source_text": "Public-data walkthrough requested for a residential property near SilverScapes (308 N McKinley St): 230 S Beverly St, Casper, WY 82601. No client contact yet. Data from Census geocoder, Wyoming State Lands parcel layer, USGS 3DEP, NRCS SSURGO, FEMA NFHL, OpenStreetMap, and USGS NAIP.",
+  "services": [
+    {
+      "request": "Existing-conditions walkthrough from public data (scope not yet set)",
+      "capability_id": "SVC-DESIGN"
+    }
+  ],
+  "budget": {
+    "band": "[CONFIRM]",
+    "note": "no client budget yet"
+  },
+  "timeline": "[CONFIRM]"
+}

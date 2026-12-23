@@ -14,7 +14,8 @@
     "plants",
     "materials",
     "constraints",
-    "climate"
+    "climate",
+    "existing-plan"
   ],
   "produces": [
     "design-review"
@@ -38,6 +39,11 @@
       "id": "GATE-DRV-2",
       "text": "reviewer model class differs from writer",
       "automated": true
+    },
+    {
+      "id": "GATE-DRV-3",
+      "text": "no new object overlaps a retained existing object; every removal has a reason",
+      "automated": true
     }
   ],
   "permissions": {
@@ -48,7 +54,8 @@
       "knowledge/plants.csv",
       "knowledge/materials.csv",
       "work/jobs/<job>/03-constraints.json",
-      "work/jobs/<job>/05-climate.json"
+      "work/jobs/<job>/05-climate.json",
+      "work/jobs/<job>/02d-existing-plan.json"
     ],
     "write": [
       "work/jobs/<job>/08-master-plan.review.json"
@@ -69,7 +76,7 @@
   "build_recipe": [
     "Create an agent named \"design-reviewer\" in your harness; use agents/design-reviewer/instructions.md as its system prompt.",
     "Set model class \"different-from-writer\" (a model from a different family/tier than the agent whose output is reviewed); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/08-master-plan.json, work/jobs/<job>/08-design-decisions.json, knowledge/design-rules.md, knowledge/plants.csv, knowledge/materials.csv, work/jobs/<job>/03-constraints.json, work/jobs/<job>/05-climate.json.",
+    "Grant read access to: work/jobs/<job>/08-master-plan.json, work/jobs/<job>/08-design-decisions.json, knowledge/design-rules.md, knowledge/plants.csv, knowledge/materials.csv, work/jobs/<job>/03-constraints.json, work/jobs/<job>/05-climate.json, work/jobs/<job>/02d-existing-plan.json.",
     "Grant write access only to: work/jobs/<job>/08-master-plan.review.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs design-reviewer --job demo-casper-001`; the stage is done only if the gate passes.",

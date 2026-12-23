@@ -27,6 +27,6 @@ export function loadKB(root) {
     equipment: readJSON(root, 'knowledge/equipment.json'), basePrep: readJSON(root, 'knowledge/base-prep.json'),
     disposal: readJSON(root, 'knowledge/disposal.json'), mobilization: readJSON(root, 'knowledge/mobilization.json'),
     markup: readJSON(root, 'knowledge/markup.json'), contingency: readJSON(root, 'knowledge/contingency.json'), tax: readJSON(root, 'knowledge/tax.json'),
-    capabilities: readJSON(root, 'knowledge/capabilities.json'),
+    capabilities: readJSON(root, 'knowledge/capabilities.json'), demolition: readJSON(root, 'knowledge/demolition.json'),
   });
 }

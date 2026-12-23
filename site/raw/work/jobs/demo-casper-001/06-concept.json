@@ -12,7 +12,9 @@
     "sun",
     "soil-grading",
     "layout-patterns",
-    "design-rules"
+    "design-rules",
+    "existing-plan",
+    "access-context"
   ],
   "flags": [],
   "options": [

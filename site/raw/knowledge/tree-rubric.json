@@ -1,0 +1,25 @@
+{
+  "$comment": "existing-trees-agent (rubric stage). Tree condition and protection rules; thresholds ASSUMED until an arborist or the owner sets them.",
+  "schema": 1,
+  "status": "assumed",
+  "grades": {
+    "A": "healthy, good structure",
+    "B": "fair: minor deadwood or lean",
+    "C": "declining: dieback, decay, or poor structure",
+    "D": "dead or hazardous"
+  },
+  "default_disposition": "retain",
+  "removal_requires": [
+    "grade D, or grade C with a design conflict or client request",
+    "ownership confirmed (not a neighbor or public tree)",
+    "local tree-removal rules checked [CONFIRM]",
+    "client approval"
+  ],
+  "protection": {
+    "root_zone_radius_ft_per_trunk_in": 1,
+    "note": "common guidance: about 1 ft of radius per inch of trunk diameter; no cut, fill, or trenching inside it"
+  },
+  "owner_inputs": [
+    "Arborist partner and the point where work goes to an arborist (website says trees up to 15 ft are serviced in-house)"
+  ]
+}

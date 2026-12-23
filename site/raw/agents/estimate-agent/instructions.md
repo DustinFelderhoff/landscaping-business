@@ -17,6 +17,8 @@ Runs the pricing script for good/better/best and writes the estimate with every 
 | `contingency` | `knowledge/contingency.json` | Contingency percentages by risk class. |
 | `tax` | `knowledge/tax.json` | Sales tax rate and taxable base. |
 | `capabilities` | `knowledge/capabilities.json` | What SilverScapes offers and what it publishes about price bands. Gate source for every design and quote line. |
+| `appetite` | `work/jobs/<job>/03a-client-appetite.json` | How much change the client will take on: budget ceiling, must-keep, willing-to-remove, disruption tolerance; mapped to option tiers. |
+| `removal-candidates` | `work/jobs/<job>/03b-removal-candidates.json` | Existing elements that could be removed, each defaulting to retain, with evidence needed and the priced delta shown as an alternate. |
 
 ## Produces
 
@@ -35,6 +37,7 @@ Runs the pricing script for good/better/best and writes the estimate with every 
 
 - `GATE-EST-1` estimate.md totals equal estimate.json totals *(automated in scripts/lib/gates.mjs)*
 - `GATE-EST-2` tiers are additive: good <= better <= best *(automated in scripts/lib/gates.mjs)*
+- `GATE-EST-3` alternates are priced separately and are not included in any tier total *(automated in scripts/lib/gates.mjs)*
 
 ## Rules
 
@@ -63,7 +66,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "estimate-agent" in your harness; use agents/estimate-agent/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/12-material-costs.json, work/jobs/<job>/13-labor-equipment.json, work/jobs/<job>/11-takeoff.csv, knowledge/markup.json, knowledge/contingency.json, knowledge/tax.json, knowledge/capabilities.json.
+3. Grant read access to: work/jobs/<job>/12-material-costs.json, work/jobs/<job>/13-labor-equipment.json, work/jobs/<job>/11-takeoff.csv, knowledge/markup.json, knowledge/contingency.json, knowledge/tax.json, knowledge/capabilities.json, work/jobs/<job>/03a-client-appetite.json, work/jobs/<job>/03b-removal-candidates.json.
 4. Grant write access only to: work/jobs/<job>/14-estimate.json, work/jobs/<job>/14-estimate.md. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs estimate-agent --job demo-casper-001`; the stage is done only if the gate passes.

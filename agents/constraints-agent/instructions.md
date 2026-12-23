@@ -15,6 +15,7 @@ Collects the rules that limit design: utilities, setbacks, permits, HOA, access,
 | `ext-jurisdiction-rules` | `HOA / utility / permit information` | Local rules the design must respect. Demo uses placeholders flagged [CONFIRM]. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
 | `owner-decisions` | `knowledge/owner-decisions.jsonl` | Append-only owner rulings and inputs. Owner input always wins. |
+| `public-site` | `work/jobs/<job>/01a-public-site.json` | Parcel, building outline, terrain, soil, flood, and aerial for the address, each datum with source, date, method, and tolerance. |
 
 ## Produces
 
@@ -61,7 +62,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "constraints-agent" in your harness; use agents/constraints-agent/instructions.md as its system prompt.
 2. Set model class "fast" (cheap, quick model: extraction, lookup, mechanical checks); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, HOA / utility / permit information, knowledge/design-rules.md, knowledge/owner-decisions.jsonl.
+3. Grant read access to: work/jobs/<job>/01-brief.json, work/jobs/<job>/02-site.json, HOA / utility / permit information, knowledge/design-rules.md, knowledge/owner-decisions.jsonl, work/jobs/<job>/01a-public-site.json.
 4. Grant write access only to: work/jobs/<job>/03-constraints.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs constraints-agent --job demo-casper-001`; the stage is done only if the gate passes.

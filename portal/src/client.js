@@ -38,7 +38,7 @@
   // ---- demo: tier switch, layer toggles, takeoff filter, price cards ----
   var sw = document.querySelector('[data-tierswitch]');
   if (sw) {
-    var order = ['good', 'better', 'best']; var svg = document.querySelector('.plan svg');
+    var order = ['good', 'better', 'best']; var svg = document.querySelector('[data-plan="proposed"] svg');
     function setTier(t) {
       sw.querySelectorAll('.tier-btn').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-tier') === t); });
       if (svg) svg.setAttribute('class', 'tier-' + t);
@@ -53,6 +53,6 @@
   var lt = document.querySelector('[data-layertoggles]');
   if (lt) lt.addEventListener('change', function (e) {
     var l = e.target.getAttribute('data-layer'); if (!l) return;
-    document.querySelectorAll('.plan svg [data-layer="' + l + '"]').forEach(function (n) { n.style.display = e.target.checked ? '' : 'none'; });
+    document.querySelectorAll('[data-plan="proposed"] [data-layer="' + l + '"]').forEach(function (n) { n.style.display = e.target.checked ? '' : 'none'; });
   });
 })();

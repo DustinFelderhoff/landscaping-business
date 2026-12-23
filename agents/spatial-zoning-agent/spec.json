@@ -13,7 +13,9 @@
     "sun",
     "layout-patterns",
     "design-rules",
-    "constraints"
+    "constraints",
+    "existing-plan",
+    "access-context"
   ],
   "produces": [
     "zoning"
@@ -47,7 +49,9 @@
       "work/jobs/<job>/05-sun.json",
       "knowledge/layout-patterns.json",
       "knowledge/design-rules.md",
-      "work/jobs/<job>/03-constraints.json"
+      "work/jobs/<job>/03-constraints.json",
+      "work/jobs/<job>/02d-existing-plan.json",
+      "work/jobs/<job>/02c-access-context.json"
     ],
     "write": [
       "work/jobs/<job>/05-zoning.json"
@@ -66,7 +70,7 @@
   "build_recipe": [
     "Create an agent named \"spatial-zoning-agent\" in your harness; use agents/spatial-zoning-agent/instructions.md as its system prompt.",
     "Set model class \"heavy\" (strongest model: design judgment, conflict resolution, synthesis); map it in framework/model-classes.json for your harness.",
-    "Grant read access to: work/jobs/<job>/04-program.json, work/jobs/<job>/02-site.json, work/jobs/<job>/05-sun.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json.",
+    "Grant read access to: work/jobs/<job>/04-program.json, work/jobs/<job>/02-site.json, work/jobs/<job>/05-sun.json, knowledge/layout-patterns.json, knowledge/design-rules.md, work/jobs/<job>/03-constraints.json, work/jobs/<job>/02d-existing-plan.json, work/jobs/<job>/02c-access-context.json.",
     "Grant write access only to: work/jobs/<job>/05-zoning.json. Deny everything else, including shell and sub-agents.",
     "Supply it only the consumed artifacts as inputs; never pass chat history.",
     "After it runs, execute `node scripts/gate.mjs spatial-zoning-agent --job demo-casper-001`; the stage is done only if the gate passes.",

@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "produced_by": "photo-intake-agent",
+  "artifact": "photos",
+  "status": "complete",
+  "generated": "2026-12-22T15:00:00.000Z",
+  "inputs": [
+    "brief",
+    "ext-client-photos",
+    "photo-shot-list",
+    "measurement-accuracy"
+  ],
+  "flags": [],
+  "note": "SYNTHETIC: photo records stand in for real client or estimator photos.",
+  "photos": [
+    {
+      "id": "P01-a",
+      "shot": "P01",
+      "what": "back yard from the back door, left to right",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "none",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "bare soil, sparse weeds",
+        "slope falls south toward the fence"
+      ]
+    },
+    {
+      "id": "P02-a",
+      "shot": "P02",
+      "what": "concrete pad at the back door",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "tape laid beside it",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "pad about 12 x 10 ft",
+        "3/4 in offset at the threshold",
+        "water ponds toward the house"
+      ]
+    },
+    {
+      "id": "P02-b",
+      "shot": "P02",
+      "what": "pad edge, close-up",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "ruler",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "cracks wider than 1/4 in",
+        "broken edge: thickness not readable"
+      ]
+    },
+    {
+      "id": "P02-c",
+      "shot": "P02",
+      "what": "old pad on the east side",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "tape",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "cracked about 1/4 in",
+        "no offset",
+        "drains toward the east fence"
+      ]
+    },
+    {
+      "id": "P03-a",
+      "shot": "P03",
+      "what": "tree on the west side yard",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "none",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "deciduous, trunk about 8 in",
+        "canopy leans toward the house",
+        "species not identifiable in winter"
+      ]
+    },
+    {
+      "id": "P03-b",
+      "shot": "P03",
+      "what": "dead tree on the slope",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "none",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "no leaves or buds on any branch",
+        "bark loose at the base"
+      ]
+    },
+    {
+      "id": "P04-a",
+      "shot": "P04",
+      "what": "south alley gate",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "tape across the gate",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "gate 3 ft wide",
+        "alley about 14 ft wide"
+      ]
+    },
+    {
+      "id": "P05-a",
+      "shot": "P05",
+      "what": "alley and view beyond the south fence",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "none",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "open view south",
+        "no overhead lines visible at the gate"
+      ]
+    },
+    {
+      "id": "P06-a",
+      "shot": "P06",
+      "what": "west and east fences",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "none",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "west: wood privacy",
+        "east: chain link, open to neighbor"
+      ]
+    },
+    {
+      "id": "P08-a",
+      "shot": "P08",
+      "what": "house wall and back door steps",
+      "taken_by": "estimator (synthetic)",
+      "date": "2026-12-22",
+      "scale_ref": "ruler",
+      "source": "own camera (synthetic placeholder; no image is stored)",
+      "observations": [
+        "single step to the pad",
+        "door threshold about 6 in above the pad"
+      ]
+    }
+  ],
+  "coverage": {
+    "required": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P07",
+      "P08"
+    ],
+    "covered": [
+      "P01",
+      "P02",
+      "P03",
+      "P04",
+      "P05",
+      "P06",
+      "P08"
+    ],
+    "missing": [
+      "P07"
+    ]
+  },
+  "requests": [
+    "Please send P07: hose bibs, outlets, gas meter, AC pad, and any existing sprinklers."
+  ]
+}

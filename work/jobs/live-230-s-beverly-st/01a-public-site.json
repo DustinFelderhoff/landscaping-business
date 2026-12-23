@@ -1,0 +1,285 @@
+{
+  "schema": 1,
+  "produced_by": "public-site-data-agent",
+  "artifact": "public-site",
+  "status": "complete",
+  "generated": "2026-12-23T03:13:33.297Z",
+  "inputs": [
+    "brief",
+    "ext-public-data",
+    "public-data-sources",
+    "measurement-accuracy"
+  ],
+  "flags": [
+    "[CONFIRM: verify parcel lines and building outline against a field measurement]",
+    "[CONFIRM: city/county high-resolution imagery access]"
+  ],
+  "address": "230 S Beverly St, Casper, WY 82601",
+  "data": {
+    "geocode": {
+      "value": {
+        "lon": -106.298165,
+        "lat": 42.848278,
+        "matched_address": "230 S BEVERLY ST, CASPER, WY, 82609",
+        "address_range": {
+          "zip": "82609",
+          "streetName": "BEVERLY",
+          "preType": "",
+          "city": "CASPER",
+          "preDirection": "S",
+          "suffixDirection": "",
+          "fromAddress": "200",
+          "state": "WY",
+          "suffixType": "ST",
+          "toAddress": "298",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        }
+      },
+      "source": "US Census Geocoder",
+      "url": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=230%20S%20Beverly%20St%2C%20Casper%2C%20WY%2082601&benchmark=Public_AR_Current&format=json",
+      "retrieved": "2026-12-23",
+      "method": "census-geocode",
+      "tolerance_ft": null,
+      "note": "interpolated within an address range; not a survey point"
+    },
+    "parcel": {
+      "value": {
+        "attributes": {
+          "parcelnb": "33791011500500",
+          "locationad": "230 S BEVERLY ST",
+          "legal": "BEVERLY BLK 1 LOT 11 N 40' & 12 S 10' & 17.5' STRIP VAC BEVERLY ST ADJ ON E",
+          "landgrossa": 0.180785,
+          "assessedva": 12624,
+          "taxyear": "2025",
+          "jurisdicti": "NATRONA"
+        },
+        "polygon": {
+          "rings": [
+            [
+              [
+                -106.29892401992309,
+                42.84802134108968
+              ],
+              [
+                -106.29892400993069,
+                42.84810361810396
+              ],
+              [
+                -106.29892400556803,
+                42.84813105487431
+              ],
+              [
+                -106.298402095353,
+                42.84813101266498
+              ],
+              [
+                -106.29833715482783,
+                42.84813100732071
+              ],
+              [
+                -106.29833714596975,
+                42.84810357130927
+              ],
+              [
+                -106.29833711231984,
+                42.847993861511966
+              ],
+              [
+                -106.29840211024539,
+                42.84799386656127
+              ],
+              [
+                -106.29892402428572,
+                42.84799390431895
+              ],
+              [
+                -106.29892401992309,
+                42.84802134108968
+              ]
+            ]
+          ]
+        }
+      },
+      "source": "Wyoming State Lands statewide parcels (Parcels2025)",
+      "url": "https://gis2.statelands.wyo.gov/arcgis/rest/services/oslisde/Parcels2025/MapServer/0/query?geometry=-106.298164925913,42.848278094865&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=parcelnb,locationad,legal,landgrossa,assessedva,taxyear,jurisdicti&returnGeometry=true&outSR=4326&f=json",
+      "retrieved": "2026-12-23",
+      "method": "parcel-line",
+      "tolerance_ft": null,
+      "note": "tax-map boundary, not a survey; no building data (matched by envelope; geocoded point fell outside the parcel, likely in the street)"
+    },
+    "elevation": {
+      "value": {
+        "elevation_ft": 5163.3
+      },
+      "source": "USGS 3DEP elevation point service",
+      "url": "https://epqs.nationalmap.gov/v1/json?x=-106.298164925913&y=42.848278094865&units=Feet&wkid=4326&includeDate=false",
+      "retrieved": "2026-12-23",
+      "method": "3dep-1m",
+      "tolerance_ft": null,
+      "note": "1 m grid; good for slope direction, not a topo survey"
+    },
+    "flood": {
+      "value": {
+        "zone": "AE",
+        "subtype": null
+      },
+      "source": "FEMA National Flood Hazard Layer",
+      "url": "https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer/28/query?geometry=-106.298164925913,42.848278094865&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=FLD_ZONE,ZONE_SUBTY&returnGeometry=false&f=json",
+      "retrieved": "2026-12-23",
+      "method": "fema-nfhl",
+      "tolerance_ft": null,
+      "note": "regulatory flood zone only"
+    },
+    "soil": {
+      "value": {
+        "map_units": [
+          {
+            "mukey": "502434",
+            "musym": "298",
+            "muname": "Urban land-Silhouette complex, 0 to 4 percent slopes",
+            "drainagecl": "Well drained"
+          },
+          {
+            "mukey": "502434",
+            "musym": "298",
+            "muname": "Urban land-Silhouette complex, 0 to 4 percent slopes",
+            "drainagecl": null
+          }
+        ]
+      },
+      "source": "NRCS SSURGO (Soil Data Access)",
+      "url": "https://sdmdataaccess.nrcs.usda.gov/Tabular/post.rest",
+      "retrieved": "2026-12-23",
+      "method": "ssurgo",
+      "tolerance_ft": null,
+      "note": "general only; urban land is often disturbed; a soil test is still needed"
+    },
+    "building_footprint": {
+      "value": {
+        "buildings": [
+          {
+            "id": 1234768261,
+            "tags": {
+              "building": "yes"
+            },
+            "geometry": [
+              {
+                "lat": 42.8484216,
+                "lon": -106.2985495
+              },
+              {
+                "lat": 42.8485506,
+                "lon": -106.2985495
+              },
+              {
+                "lat": 42.8485506,
+                "lon": -106.2983496
+              },
+              {
+                "lat": 42.8484216,
+                "lon": -106.2983496
+              },
+              {
+                "lat": 42.8484216,
+                "lon": -106.2985495
+              }
+            ]
+          },
+          {
+            "id": 1376911438,
+            "tags": {
+              "building": "house"
+            },
+            "geometry": [
+              {
+                "lat": 42.8481311,
+                "lon": -106.2986477
+              },
+              {
+                "lat": 42.8481315,
+                "lon": -106.2985034
+              },
+              {
+                "lat": 42.848049,
+                "lon": -106.298503
+              },
+              {
+                "lat": 42.8480486,
+                "lon": -106.2986473
+              },
+              {
+                "lat": 42.8481311,
+                "lon": -106.2986477
+              }
+            ]
+          },
+          {
+            "id": 1376911439,
+            "tags": {
+              "building": "house"
+            },
+            "geometry": [
+              {
+                "lat": 42.8482684,
+                "lon": -106.2985883
+              },
+              {
+                "lat": 42.8482681,
+                "lon": -106.2984934
+              },
+              {
+                "lat": 42.8481854,
+                "lon": -106.2984939
+              },
+              {
+                "lat": 42.8481861,
+                "lon": -106.2986822
+              },
+              {
+                "lat": 42.8482401,
+                "lon": -106.2986818
+              },
+              {
+                "lat": 42.8482398,
+                "lon": -106.2985885
+              },
+              {
+                "lat": 42.8482684,
+                "lon": -106.2985883
+              }
+            ]
+          }
+        ]
+      },
+      "source": "OpenStreetMap buildings (Overpass, ODbL attribution)",
+      "url": "https://overpass-api.de/api/interpreter",
+      "retrieved": "2026-12-23",
+      "method": "osm-outline",
+      "tolerance_ft": 2,
+      "note": "varies; verify against NAIP or a field measurement"
+    },
+    "naip": {
+      "value": {
+        "export_url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-106.298714925913,42.847878094865,-106.297614925913,42.848678094865&bboxSR=4326&imageSR=4326&size=800,800&format=jpg&f=image",
+        "bytes": 67687,
+        "content_type": "image/jpeg",
+        "local_image": "01a-naip.jpg"
+      },
+      "source": "USGS/USDA NAIP aerial imagery",
+      "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-106.298714925913,42.847878094865,-106.297614925913,42.848678094865&bboxSR=4326&imageSR=4326&size=800,800&format=jpg&f=image",
+      "retrieved": "2026-12-23",
+      "method": "naip-trace",
+      "tolerance_ft": 2,
+      "note": "about 0.3-0.6 m pixels, 2-3 years old; cannot show concrete condition, fences, steps, or small plantings"
+    }
+  },
+  "not_fetched": [
+    "county/city 3-6 inch orthoimagery, lidar, and 1 ft contours (Casper/Natrona EagleView contract; access and license [CONFIRM])",
+    "building year, size, and condition (assessor tool; not in the state parcel layer)"
+  ],
+  "source_check": {
+    "not_allowed_used": [],
+    "rule": "Google Maps and Street View content is not a pipeline input"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$comment": "site-operations-cost-agent. Removal and demolition production and disposal. ALL ASSUMED planning values (no SilverScapes history, no published Casper tipping fees); owner-led. Never used to price anything unless an existing element is marked for removal.",
+  "schema": 1,
+  "status": "assumed",
+  "confidence": "low",
+  "assemblies": {
+    "ASM-CONC-DEMO": {
+      "unit": "sqft",
+      "crew_hr_per_unit": 0.05,
+      "basis": "assumed",
+      "rationale": "break out, load: 4 in unreinforced slab with skid steer and breaker"
+    },
+    "ASM-TREE-REMOVE-S": {
+      "unit": "each",
+      "crew_hr_per_unit": 3,
+      "basis": "assumed",
+      "rationale": "tree up to 8 in trunk: fell, limb, chip/haul"
+    },
+    "ASM-TREE-REMOVE-M": {
+      "unit": "each",
+      "crew_hr_per_unit": 8,
+      "basis": "assumed",
+      "rationale": "tree 8-16 in trunk: crew, rigging, chipper"
+    },
+    "ASM-TREE-REMOVE-L": {
+      "unit": "each",
+      "crew_hr_per_unit": 20,
+      "basis": "assumed",
+      "rationale": "tree over 16 in trunk: likely arborist subcontract [CONFIRM]"
+    },
+    "ASM-STUMP": {
+      "unit": "each",
+      "crew_hr_per_unit": 1.5,
+      "basis": "assumed",
+      "rationale": "stump grinder setup and grind (per stump, mid size)"
+    },
+    "ASM-FENCE-PANEL": {
+      "unit": "each",
+      "crew_hr_per_unit": 0.75,
+      "basis": "assumed",
+      "rationale": "temporary removal and re-hang of one fence panel for machine access"
+    }
+  },
+  "assembly_equipment": {
+    "ASM-CONC-DEMO": {
+      "equipment": "EQP-SKID",
+      "hr_per_unit": 0.02
+    },
+    "ASM-TREE-REMOVE-S": {
+      "equipment": "EQP-DUMP",
+      "hr_per_unit": 1
+    },
+    "ASM-TREE-REMOVE-M": {
+      "equipment": "EQP-DUMP",
+      "hr_per_unit": 3
+    },
+    "ASM-TREE-REMOVE-L": {
+      "equipment": "EQP-DUMP",
+      "hr_per_unit": 8
+    },
+    "ASM-STUMP": {
+      "equipment": "EQP-DUMP",
+      "hr_per_unit": 0.5
+    }
+  },
+  "disposal": {
+    "concrete_bulking_factor": 1.5,
+    "concrete_tipping_usd_per_cuyd": 25,
+    "brush_cuyd_per_tree": {
+      "S": 3,
+      "M": 8,
+      "L": 20
+    },
+    "note": "Concrete bulks about 1.5x when broken. Tipping fees are placeholders. Crushed concrete may be reused as base if the owner approves."
+  },
+  "tree_size_class": {
+    "S": {
+      "trunk_in_max": 8
+    },
+    "M": {
+      "trunk_in_max": 16
+    },
+    "L": {
+      "trunk_in_max": 999
+    }
+  },
+  "owner_inputs": [
+    "Actual concrete demo and tree removal crew-hours",
+    "Landfill/concrete recycler fees",
+    "Which tree work is subcontracted to an arborist"
+  ]
+}

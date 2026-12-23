@@ -27,6 +27,7 @@ Designs boulder terraces and walls for slopes, with drainage and engineering fla
 | `materials` | `knowledge/materials.csv` | Catalog of installable materials with units, labor assembly, waste class. |
 | `design-rules` | `knowledge/design-rules.md` | Rule library with ids (DR-*) that layers cite and the design-reviewer checks. |
 | `site` | `work/jobs/<job>/02-site.json` | Site model: lot dimensions, house, grades, features, existing conditions. |
+| `existing-plan` | `work/jobs/<job>/02d-existing-plan.json` | The as-is plan: site, house, and every existing object with provenance and tolerance. |
 
 ## Produces
 
@@ -78,7 +79,7 @@ Owner input is recorded by `owner-input-agent` in `knowledge/owner-decisions.jso
 
 1. Create an agent named "retaining-wall-terrace-designer" in your harness; use agents/retaining-wall-terrace-designer/instructions.md as its system prompt.
 2. Set model class "medium" (mid-tier model: structured generation and domain reasoning); map it in framework/model-classes.json for your harness.
-3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/02-site.json.
+3. Grant read access to: work/jobs/<job>/06-concept.json, work/jobs/<job>/05-soil-grading.json, work/jobs/<job>/07-palette.json, knowledge/materials.csv, knowledge/design-rules.md, work/jobs/<job>/02-site.json, work/jobs/<job>/02d-existing-plan.json.
 4. Grant write access only to: work/jobs/<job>/07-retaining.json. Deny everything else, including shell and sub-agents.
 5. Supply it only the consumed artifacts as inputs; never pass chat history.
 6. After it runs, execute `node scripts/gate.mjs retaining-wall-terrace-designer --job demo-casper-001`; the stage is done only if the gate passes.

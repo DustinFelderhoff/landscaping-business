@@ -1,22 +1,34 @@
 {
   "job": "demo-casper-001",
   "totals": {
-    "good": 24890.84,
-    "better": 33332.18,
-    "best": 41278.21
+    "good": 26001.8,
+    "better": 34443.12,
+    "best": 42389.16
   },
+  "alternates": [
+    {
+      "id": "ex-slab-2",
+      "label": "Remove the old east concrete pad and plant the area",
+      "delta_total": 298.12
+    }
+  ],
   "band_check": {
     "good": "medium",
     "better": "medium",
     "best": "medium"
   },
+  "existing_verified": "verified-with-flags",
   "flags": [
     "[CONFIRM: 811 utility locate before any dig]",
     "[CONFIRM: fire pit - Casper fire code and burn restrictions]",
     "[CONFIRM: pergola - permit, footing depth, wind/snow load]",
     "[CONFIRM: backflow device type and requirement]",
     "[CONFIRM: soil test]",
-    "[CONFIRM: field measurements replace this synthetic lot]"
+    "[CONFIRM: field measurements replace this synthetic lot]",
+    "[CONFIRM: slab thickness]",
+    "[CONFIRM: west tree species and ownership]",
+    "[CONFIRM: utilities and hose bib (photo P07 missing)]",
+    "[CONFIRM: photo P07 missing, utilities and existing sprinklers]"
   ],
   "summary": {
     "patio_sqft": 557.4,
@@ -52,6 +64,6 @@
     },
     "boulders": 9,
     "rotor_heads": 5,
-    "object_count": 171
+    "object_count": 177
   }
 }

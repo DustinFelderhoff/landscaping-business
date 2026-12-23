@@ -31,6 +31,13 @@ export const terraceLine = [[9, 44.6], [14, 45.4], [21, 46.2], [28, 45.3], [33, 
 export const pergolaRect = { x1: 19, y1: 11, x2: 31, y2: 23 };
 export const firePit = { cx: 43.2, cy: 22, r: 1.5, clear_r: 4.5 };
 
+// ---- existing conditions (SYNTHETIC) ----
+export const slab1 = [[33, 10], [45, 10], [45, 20], [33, 20]];            // builder's pad at the back door: heaved, in the way of the new patio
+export const slab2 = [[53.5, 37], [58, 37], [58, 41], [53.5, 41]];        // old cracked pad inside the east bed: retained by default
+export const tree1 = { x: 4, y: 5, trunk_in: 8, canopy_r: 7 };            // west side yard, retained
+export const tree2 = { x: 38, y: 48, trunk_in: 7, canopy_r: 5 };          // dead tree on the slope: removal required (hazard)
+export const fenceLine = [[0, 10], [0, 52], [64, 52], [64, 10]];
+export const fencePanel = { x1: 44, x2: 52, y: 52 };
 const R = (rules) => rules;
 let _id = 0; const nid = (p) => `${p}-${String(++_id).padStart(3, '0')}`;
 export const reset = () => { _id = 0; };
@@ -46,6 +53,15 @@ export function buildLayers(kb) {
   put('site', { id: 'site-house', type: 'house', tier: 'good', geometry: { kind: 'rect', ...site.house }, props: {} });
   put('site', { id: 'site-door', type: 'door', tier: 'good', geometry: { kind: 'line', points: [[33, 10], [37, 10]] }, props: { label: 'back door' } });
   put('site', { id: 'site-gate', type: 'gate', tier: 'good', geometry: { kind: 'line', points: [[54.5, 52], [57.5, 52]] }, props: { label: 'gate' } });
+
+  // ---------- existing conditions (as-is). Provenance says how each edge was obtained. ----------
+  const prov = (method, tol, extra = {}) => ({ method, tolerance_ft: tol, ...extra });
+  put('existing', { id: 'ex-slab-1', type: 'existing-concrete', tier: 'good', geometry: { kind: 'polygon', points: slab1 }, props: { label: 'existing concrete pad', grade: 'D', evidence: ['P02-a', 'P02-b'], thickness_in: null, thickness_note: '[CONFIRM: thickness not visible]', condition: 'heaved, 3/4 in offset at the door threshold, ponds toward the house', provenance: prov('tape-measure', 0.1, { by: 'estimator (synthetic)' }), disposition: 'remove-required', reason: 'design-conflict + hazard: new flagstone patio replaces it; offset is a trip hazard' } });
+  put('existing', { id: 'ex-slab-2', type: 'existing-concrete', tier: 'good', geometry: { kind: 'polygon', points: slab2 }, props: { label: 'old concrete pad', grade: 'C', evidence: ['P02-c'], thickness_in: null, thickness_note: '[CONFIRM: thickness not visible]', condition: 'cracked, 1/4 in wide, drains toward the east bed, no offset', provenance: prov('tape-measure', 0.1, { by: 'estimator (synthetic)' }), disposition: 'retain', alternate_remove: { reason: 'cracked pad sits inside the planting bed; client may prefer it gone', add_planting: true } } });
+  put('existing', { id: 'ex-tree-1', type: 'existing-tree', tier: 'good', geometry: { kind: 'point', x: tree1.x, y: tree1.y }, props: { label: 'existing tree', species: '[CONFIRM: deciduous, elm or cottonwood likely]', trunk_in: tree1.trunk_in, canopy_r_ft: tree1.canopy_r, grade: 'B', evidence: ['P03-a'], ownership: '[CONFIRM: may straddle the west property line]', protect_r_ft: tree1.trunk_in * 1, provenance: prov('client-photo-scaled', 1, { by: 'client (synthetic)' }), disposition: 'retain' } });
+  put('existing', { id: 'ex-tree-2', type: 'existing-tree', tier: 'good', geometry: { kind: 'point', x: tree2.x, y: tree2.y }, props: { label: 'dead tree', species: '[CONFIRM]', trunk_in: tree2.trunk_in, canopy_r_ft: tree2.canopy_r, grade: 'D', evidence: ['P03-b'], ownership: 'client', protect_r_ft: 0, provenance: prov('client-photo-scaled', 1, { by: 'client (synthetic)' }), disposition: 'remove-required', reason: 'grade D (dead), hazard on the slope' } });
+  put('existing', { id: 'ex-fence', type: 'existing-fence', tier: 'good', geometry: { kind: 'polyline', points: fenceLine }, props: { label: 'existing fence', grade: 'B', evidence: ['P06-a'], condition: 'wood privacy west and south, chain link east (synthetic)', provenance: prov('naip-trace', 2), disposition: 'retain' } });
+  put('existing', { id: 'ex-fence-panel', type: 'fence-panel-temp', tier: 'good', geometry: { kind: 'line', points: [[fencePanel.x1, fencePanel.y], [fencePanel.x2, fencePanel.y]] }, props: { label: 'temporary panel removal for machine access', panels: 1, reason: 'south gate is 3 ft wide; machine access needs one 8 ft panel out and re-hung', provenance: prov('tape-measure', 0.1), disposition: 'temporary' } });
 
   // ---------- hardscape ----------
   put('hardscape', { id: 'hs-patio', type: 'flagstone-area', catalog_id: 'MAT-FLG-001', tier: 'good', geometry: { kind: 'polygon', points: patio }, props: { detail: 'flagstone_patio', label: 'flagstone patio', stone_coverage: 1 }, rules: R(['DR-HRD-01', 'DR-HRD-02', 'DR-ZON-01']) });
@@ -77,7 +93,8 @@ export function buildLayers(kb) {
   const placed = [];
   const spread = (id) => Number(kb.plants.get(id).mature_spread_ft);
   const inHard = (p) => pointInPolygon(p, patio) || pointInPolygon(p, pathPoly);
-  const okAt = (poly, id, p) => pointInPolygon(p, poly) && distToPolygonEdge(p, poly) >= 0.4 && !inHard(p) && placed.every((q) => Math.hypot(q.x - p[0], q.y - p[1]) >= 0.55 * Math.min(spread(id), spread(q.catalog_id)) + 0.25);
+  const inExisting = (p) => (pointInPolygon(p, slab2) || distToPolygonEdge(p, slab2) < 1) || Math.hypot(p[0] - tree1.x, p[1] - tree1.y) < 2.5;
+  const okAt = (poly, id, p) => pointInPolygon(p, poly) && distToPolygonEdge(p, poly) >= 0.4 && !inHard(p) && !inExisting(p) && placed.every((q) => Math.hypot(q.x - p[0], q.y - p[1]) >= 0.55 * Math.min(spread(id), spread(q.catalog_id)) + 0.25);
   const place = (layer, bedId, plantId, tier, pts) => {
     for (const p of pts) {
       if (!okAt(polys[bedId], plantId, p)) throw new Error(`placement failed: ${plantId} at ${p} in bed ${bedId}`);
@@ -111,7 +128,7 @@ export function buildLayers(kb) {
   drift('perennials', 'B', 'PLT-PER-005', 'good', 4.8, 17, 5); drift('perennials', 'B', 'PLT-PER-010', 'good', 4.8, 25, 5); drift('perennials', 'B', 'PLT-PER-006', 'good', 5, 32, 5); drift('perennials', 'B', 'PLT-PER-009', 'good', 5, 40, 5);
   drift('perennials', 'C', 'PLT-GRS-001', 'better', 10.5, 50, 3); drift('perennials', 'C', 'PLT-GRS-003', 'better', 20, 50.2, 3); drift('perennials', 'C', 'PLT-GRS-004', 'better', 34, 49.5, 3);
   drift('perennials', 'D', 'PLT-PER-007', 'better', 38.5, 36.5, 5); drift('perennials', 'D', 'PLT-PER-008', 'better', 36, 33, 5); drift('perennials', 'D', 'PLT-PER-003', 'better', 42.5, 41.5, 5); drift('perennials', 'D', 'PLT-PER-006', 'better', 46.5, 49, 5);
-  drift('perennials', 'A', 'PLT-PER-004', 'best', 56, 44, 5); drift('perennials', 'A', 'PLT-PER-007', 'best', 59, 48.5, 5); drift('perennials', 'D', 'PLT-GRS-002', 'best', 37.5, 40.5, 3);
+  drift('perennials', 'A', 'PLT-PER-004', 'best', 60.5, 44.5, 5); drift('perennials', 'A', 'PLT-PER-007', 'best', 59, 48.5, 5); drift('perennials', 'D', 'PLT-GRS-002', 'best', 37.5, 40.5, 3);
 
   // ---------- irrigation ----------
   const heads = [[11.5, 13], [12.5, 25], [14, 37], [26, 34], [21, 41]];
