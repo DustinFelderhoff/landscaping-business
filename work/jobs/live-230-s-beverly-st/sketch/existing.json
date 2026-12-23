@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "produced_by": "sketch-options",
+  "adaptive_layout": true,
+  "units": "ft",
+  "coordinate_frame": "x east, y south, origin NW parcel corner",
+  "synthetic": false,
+  "source": "public parcel + OSM footprint + approximate relative placement for test",
+  "lot": {
+    "w": 157.4,
+    "h": 50
+  },
+  "objects": [
+    {
+      "id": "site-lot",
+      "type": "lot",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            140,
+            0
+          ],
+          [
+            157.4,
+            0
+          ],
+          [
+            157.4,
+            10
+          ],
+          [
+            157.4,
+            50
+          ],
+          [
+            140,
+            50
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "props": {
+        "label": "parcel "
+      }
+    },
+    {
+      "id": "site-house",
+      "type": "house",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 74.1,
+        "y1": 0,
+        "x2": 112.9,
+        "y2": 30.1
+      },
+      "props": {
+        "label": "house (OSM; unverified)"
+      }
+    },
+    {
+      "id": "site-garage",
+      "type": "garage",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 92,
+        "y1": 32,
+        "x2": 112,
+        "y2": 48
+      },
+      "props": {
+        "label": "garage [CONFIRM]"
+      }
+    },
+    {
+      "id": "concrete-slab-001",
+      "type": "concrete-slab",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            112,
+            33
+          ],
+          [
+            156.9,
+            33
+          ],
+          [
+            156.9,
+            47
+          ],
+          [
+            112,
+            47
+          ]
+        ]
+      },
+      "props": {
+        "label": "driveway [CONFIRM]",
+        "approximate": true
+      }
+    },
+    {
+      "id": "concrete-slab-002",
+      "type": "concrete-slab",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            113.2,
+            18
+          ],
+          [
+            117.5,
+            18
+          ],
+          [
+            117.5,
+            23
+          ],
+          [
+            113.2,
+            23
+          ]
+        ]
+      },
+      "props": {
+        "label": "step",
+        "approximate": true
+      }
+    },
+    {
+      "id": "site-door",
+      "type": "door",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            112.9,
+            19
+          ],
+          [
+            112.9,
+            22
+          ]
+        ]
+      },
+      "props": {
+        "label": "front door [CONFIRM]"
+      }
+    },
+    {
+      "id": "ex-tree-1",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 130,
+        "y": 9
+      },
+      "props": {
+        "label": "T1",
+        "grade": "?",
+        "canopy_r_ft": 17,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-2",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 130,
+        "y": 27
+      },
+      "props": {
+        "label": "T2",
+        "grade": "?",
+        "canopy_r_ft": 12,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-3",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 42,
+        "y": 36
+      },
+      "props": {
+        "label": "T3",
+        "grade": "?",
+        "canopy_r_ft": 13,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-4",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 35,
+        "y": 12
+      },
+      "props": {
+        "label": "T4",
+        "grade": "?",
+        "canopy_r_ft": 17,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "lawn-003",
+      "type": "lawn",
+      "layer": "turf",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            117.8,
+            0.5
+          ],
+          [
+            156.8,
+            0.5
+          ],
+          [
+            156.8,
+            32.6
+          ],
+          [
+            117.8,
+            32.6
+          ]
+        ]
+      },
+      "props": {
+        "label": "front lawn"
+      }
+    },
+    {
+      "id": "lawn-004",
+      "type": "lawn",
+      "layer": "turf",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            73.5,
+            0.5
+          ],
+          [
+            73.5,
+            49.5
+          ],
+          [
+            0.5,
+            49.5
+          ]
+        ]
+      },
+      "props": {
+        "label": "rear lawn"
+      }
+    }
+  ],
+  "context_labels": [
+    {
+      "text": "S BEVERLY ST (east side)",
+      "x": 78.7,
+      "y": 53.2
+    },
+    {
+      "text": "SCHEMATIC ONLY · positions approximate · verify all dimensions on site · not a survey",
+      "x": 78.7,
+      "y": 54.8
+    },
+    {
+      "text": "T1-T4 = existing trees to keep (positions approximate; species, grade, ownership [CONFIRM])",
+      "x": 78.7,
+      "y": 56.4
+    }
+  ],
+  "title": "EXISTING CONDITIONS — SCHEMATIC SKETCH",
+  "subtitle": "230 S Beverly St · parcel 33791011500500 · 157.4 x 50 ft tax-map lot · house/garage/trees approximate · NOT A SURVEY",
+  "doc_title": "Existing conditions schematic sketch, 230 S Beverly St",
+  "aria_label": "Pencil sketch of existing conditions for 230 S Beverly St (schematic)",
+  "flags": [
+    "[CONFIRM: house, garage, driveway, door, and tree positions are approximate relative placements; verify on site]"
+  ]
+}

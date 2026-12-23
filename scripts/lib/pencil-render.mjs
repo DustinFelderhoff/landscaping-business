@@ -40,12 +40,12 @@ export function symbolFor(kind, cx, cy, size, color, id, st) {
 }
 
 export function renderPlan(master, style, opts = {}) {
-  const st = style; const O = master.objects; const asIs = opts.mode === 'as-is'; const by = (t) => O.filter((o) => o.type === t); const tierCls = (o) => `t-${o.tier}`;
-  // As-is drawings adapt to the real parcel size; the demo's 64 x 52 lot keeps the original 112 x 70 sheet exactly.
+  const st = style; const O = master.objects; const asIs = opts.mode === 'as-is'; const adaptive = asIs || !!master.adaptive_layout; const by = (t) => O.filter((o) => o.type === t); const tierCls = (o) => `t-${o.tier}`;
+  // As-is and adaptive sketches size the sheet to the real parcel; the demo's 64 x 52 lot keeps the original 112 x 70 sheet exactly.
   const lotObj = by('lot')[0]; const lotB = lotObj?.geometry?.points ? bbox(lotObj.geometry.points) : null;
-  const lotW = asIs ? (master.lot?.w ?? (lotB ? lotB.maxX : 64)) : 64; const lotH = asIs ? (master.lot?.h ?? (lotB ? lotB.maxY : 52)) : 52;
-  const W = asIs ? Math.max(112, lotW + 48) : 112; const H = Math.max(70, asIs ? lotH + 18 : 70); const vb = `-4 -8 ${W} ${H}`;
-  const LX = asIs ? lotW + 4 : 68;
+  const lotW = adaptive ? (master.lot?.w ?? (lotB ? lotB.maxX : 64)) : 64; const lotH = adaptive ? (master.lot?.h ?? (lotB ? lotB.maxY : 52)) : 52;
+  const W = adaptive ? Math.max(112, lotW + 48) : 112; const H = Math.max(70, adaptive ? lotH + 18 : 70); const vb = `-4 -8 ${W} ${H}`;
+  const LX = adaptive ? lotW + 4 : 68;
   const parts = []; const push = (s) => parts.push(s);
   const el = (o, inner, extra = '') => `<g data-id="${esc(o.id)}" data-layer="${esc(o.layer)}" data-tier="${o.tier}" class="obj ${tierCls(o)}"${extra}>${inner}</g>`;
 
@@ -71,8 +71,9 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   // ---- site: house, fence ----
   const house = by('house')[0];
   if (house) { const hg = house.geometry; push(el(house, `<rect x="${hg.x1}" y="${hg.y1}" width="${hg.x2 - hg.x1}" height="${hg.y2 - hg.y1}" fill="#efe3c6" fill-opacity=".8"/>${pencilLine([[hg.x1, hg.y1], [hg.x2, hg.y1], [hg.x2, hg.y2], [hg.x1, hg.y2]], house.id, st, { w: 0.2 })}<text class="lbl" x="${(hg.x1 + hg.x2) / 2}" y="${hg.y2 - 3}" text-anchor="middle" letter-spacing=".3">HOUSE</text>`)); }
+  for (const o of by('garage')) { const g = o.geometry; push(el(o, `<rect x="${g.x1}" y="${g.y1}" width="${g.x2 - g.x1}" height="${g.y2 - g.y1}" fill="#efe3c6" fill-opacity=".85"/>${pencilLine([[g.x1, g.y1], [g.x2, g.y1], [g.x2, g.y2], [g.x1, g.y2]], o.id, st, { w: 0.18 })}<text class="lbl-s" x="${(g.x1 + g.x2) / 2}" y="${(g.y1 + g.y2) / 2 + 0.5}" text-anchor="middle" letter-spacing=".2">GARAGE</text>`)); }
   const lot = by('lot')[0];
-  if (asIs && lot?.geometry?.points) push(el(lot, `<path d="${pd(lot.geometry.points)}" fill="none" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="1.2 .5" opacity=".8"/>`));
+  if (adaptive && lot?.geometry?.points) push(el(lot, `<path d="${pd(lot.geometry.points)}" fill="${asIs ? 'none' : '#f8f2e4'}" fill-opacity="${asIs ? 0 : 0.6}" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="${asIs ? '1.2 .5' : '.8 1.2'}" opacity=".8"/>`));
   else push(el(lot, `<path d="M0 10V52H64V10" fill="none" stroke="${st.line.graphite}" stroke-width=".16" stroke-dasharray="1.2 .5" opacity=".8"/><path d="M-0.01 0H64" fill="none" stroke="${st.line.graphite}" stroke-width=".1" opacity=".0"/>`));
 
   // ---- lawn ----
@@ -110,6 +111,11 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   }
   for (const o of by('fence-panel-temp')) { const [a, b] = o.geometry.points; push(el(o, `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#e0801a" stroke-width=".5" stroke-dasharray=".8 .4"/><text class="lbl-s" x="${(a[0] + b[0]) / 2}" y="${a[1] - 1}" text-anchor="middle">panel out for machine access</text>`)); }
   for (const o of by('existing-fence')) push(el(o, `<path d="${pd(o.geometry.points, false)}" fill="none" stroke="#5b4a32" stroke-width=".28" stroke-dasharray=".9 .5"/>`));
+  // ---- concrete slabs (driveway, stoop, walks) ----
+  for (const o of by('concrete-slab')) {
+    const pts = o.geometry.points; const c = centroid(pts); const dash = o.props.approximate ? ' stroke-dasharray=".6 .4"' : '';
+    push(el(o, `<path d="${pd(pts)}" fill="${o.props.fill ?? '#d8d3c6'}" fill-opacity=".92" stroke="#6b6355" stroke-width=".14"${dash}/>` + (o.props.label ? `<text class="lbl-s" x="${f(c[0])}" y="${f(c[1] + 0.35)}" text-anchor="middle">${esc(o.props.label)}</text>` : '')));
+  }
   // ---- plants ----
   for (const o of by('plant')) { const g = o.geometry; const sp = o.props.symbol; const size = sp === 'tree-canopy' || sp === 'conifer' ? o.props.spread_ft * 0.42 : sp === 'round' || sp === 'mat' ? o.props.spread_ft * 0.7 : Math.max(1.4, o.props.spread_ft * 0.7); push(el(o, symbolFor(sp, g.x, g.y, size, o.props.color, o.id, st))); }
 
@@ -119,7 +125,7 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
     const canopy = `<circle cx="${g.x}" cy="${g.y}" r="${P.canopy_r_ft}" fill="${removing ? '#bbbbbb' : '#8aa86a'}" fill-opacity=".26" stroke="${removing ? '#b42222' : '#5f7f3a'}" stroke-width=".16" stroke-dasharray=".6 .4"/>`;
     const prot = P.protect_r_ft > 0 ? `<circle cx="${g.x}" cy="${g.y}" r="${P.protect_r_ft}" fill="none" stroke="#5f7f3a" stroke-width=".1" stroke-dasharray=".4 .3"/>` : '';
     const x = removing && !asIs ? `<path d="M${g.x - 1.5} ${g.y - 1.5}L${g.x + 1.5} ${g.y + 1.5}M${g.x + 1.5} ${g.y - 1.5}L${g.x - 1.5} ${g.y + 1.5}" stroke="#b42222" stroke-width=".3"/>` : '';
-    push(el(o, `${canopy}${prot}<circle cx="${g.x}" cy="${g.y}" r=".5" fill="#5a4630"/>${x}${gradeTag(g.x, g.y - Math.min(P.canopy_r_ft + 1.2, 6), P.grade)}<text class="lbl-s" x="${g.x}" y="${f(g.y + P.canopy_r_ft + 1.4)}" text-anchor="middle">${esc(P.label)}${removing ? ' (remove)' : ''}</text>`));
+    push(el(o, `${canopy}${prot}<circle cx="${g.x}" cy="${g.y}" r=".5" fill="#5a4630"/>${x}${['A', 'B', 'C', 'D'].includes(P.grade) ? gradeTag(g.x, g.y - Math.min(P.canopy_r_ft + 1.2, 6), P.grade) : ''}<text class="lbl-s" x="${g.x}" y="${f(g.y + P.canopy_r_ft + 1.4)}" text-anchor="middle">${esc(P.label)}${removing ? ' (remove)' : ''}</text>`));
   }
   // ---- irrigation ----
   for (const o of by('pipe-route')) push(el(o, `<path d="${pd(o.geometry.points, false)}" fill="none" stroke="#3f7fc4" stroke-width=".12" stroke-dasharray=".9 .35" opacity=".75"/>`));
@@ -137,9 +143,9 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   const label = (txt, x, y, cls = 'lbl', anchor = 'middle', rot = 0) => `<text class="${cls}" x="${f(x)}" y="${f(y)}" text-anchor="${anchor}"${rot ? ` transform="rotate(${rot} ${f(x)} ${f(y)})"` : ''}>${esc(txt)}</text>`;
   const labs = [];
   const lawn = by('lawn')[0]; if (lawn) { const c = centroid(lawn.geometry.points); labs.push(label('LAWN', c[0] - 1, c[1] + 4)); }
-  const pat = by('flagstone-area').find((o) => o.props.detail === 'flagstone_patio'); if (pat) labs.push(label('FLAGSTONE PATIO', 40, 14.2, 'lbl'));
-  for (const o of by('bed')) { const c = centroid(o.geometry.points); const bx = { 'bed-A': [57.5, 10.2 + 17.8], 'bed-B': [3.2, 13], 'bed-C': [21.5, 51.4], 'bed-D': [39, 38.8] }[o.id]; if (bx && false) labs.push(label(o.props.label.toUpperCase(), bx[0], bx[1], 'lbl-s')); void c; }
-  if (!asIs) { labs.push(label('East border bed', 61, 8.6, 'lbl-s')); labs.push(label('West bed', 3.2, 8.6, 'lbl-s')); labs.push(label('Boulder terrace', 21, 44, 'lbl-s')); labs.push(label('Stepping path', 43, 41.5, 'lbl-s', 'middle', 53)); }
+  const pat = by('flagstone-area').find((o) => o.props.detail === 'flagstone_patio'); if (pat) { const c = centroid(pat.geometry.points); labs.push(label(adaptive ? (pat.props.label ?? 'FLAGSTONE PATIO') : 'FLAGSTONE PATIO', adaptive ? c[0] : 40, adaptive ? c[1] : 14.2, 'lbl')); }
+  for (const o of by('bed')) { const c = centroid(o.geometry.points); const bx = { 'bed-A': [57.5, 10.2 + 17.8], 'bed-B': [3.2, 13], 'bed-C': [21.5, 51.4], 'bed-D': [39, 38.8] }[o.id]; if (bx && false) labs.push(label(o.props.label.toUpperCase(), bx[0], bx[1], 'lbl-s')); if (adaptive && o.props.label) labs.push(label(o.props.label, c[0], c[1], 'lbl-s')); }
+  if (!adaptive) { labs.push(label('East border bed', 61, 8.6, 'lbl-s')); labs.push(label('West bed', 3.2, 8.6, 'lbl-s')); labs.push(label('Boulder terrace', 21, 44, 'lbl-s')); labs.push(label('Stepping path', 43, 41.5, 'lbl-s', 'middle', 53)); }
   for (const c of master.context_labels ?? []) labs.push(label(c.text, c.x, c.y, 'lbl-s', 'middle', c.rot ?? 0));
   for (const o of by('pergola')) labs.push(label('PERGOLA', (o.geometry.x1 + o.geometry.x2) / 2, o.geometry.y2 + 1.2, 'lbl-s'));
   for (const o of by('fire-pit')) labs.push(label('FIRE PIT', o.geometry.cx, o.geometry.cy - 2.2, 'lbl-s'));
@@ -164,16 +170,16 @@ text{font-family:${st.annotations.font};fill:${st.annotations.color}}
   } else {
   const counts = {}; for (const o of by('plant')) counts[o.catalog_id] = (counts[o.catalog_id] ?? 0) + 1;
   const seen = new Map(); for (const o of by('plant')) if (!seen.has(o.catalog_id)) seen.set(o.catalog_id, o);
-  let ly = 12.5; const lg = [`<text class="lbl" x="68" y="${ly}">LEGEND</text>`]; ly += 1.6;
-  const sw = (fill, stroke = '#3b3b3b') => `<rect x="68" y="${ly - 1}" width="2.6" height="1.5" fill="${fill}" stroke="${stroke}" stroke-width=".08"/>`;
-  const row = (swatch, text) => { lg.push(swatch + `<text class="lbl-s" x="71.4" y="${ly + 0.2}">${esc(text)}</text>`); ly += 1.9; };
+  let ly = 12.5; const lg = [`<text class="lbl" x="${f(LX)}" y="${ly}">LEGEND</text>`]; ly += 1.6;
+  const sw = (fill, stroke = '#3b3b3b') => `<rect x="${f(LX)}" y="${ly - 1}" width="2.6" height="1.5" fill="${fill}" stroke="${stroke}" stroke-width=".08"/>`;
+  const row = (swatch, text) => { lg.push(swatch + `<text class="lbl-s" x="${f(LX + 3.4)}" y="${ly + 0.2}">${esc(text)}</text>`); ly += 1.9; };
   row(sw('#d5cdbb'), 'Flagstone (patio, path)'); row(sw(st.hatch.lawn.base), 'Sod lawn'); row(sw(st.hatch.bed.base), 'Bark mulch bed'); row(sw('#c9bfa6'), 'Rock mulch bed'); row(sw('#bdb8ad'), 'Boulder'); row(sw('#fff', '#2f6fb0'), 'Irrigation head / valve'); row(sw('#ffe07a'), 'Landscape light');
-  ly += 0.6; lg.push(`<text class="lbl" x="68" y="${ly}">PLANTS (all tiers)</text>`); ly += 1.9;
+  ly += 0.6; lg.push(`<text class="lbl" x="${f(LX)}" y="${ly}">PLANTS (all tiers)</text>`); ly += 1.9;
   const entries = [...seen.entries()].sort(); const half = Math.ceil(entries.length / 2); const ly0 = ly;
-  entries.forEach(([id, o], i) => { const col = i < half ? 0 : 1; const yy = ly0 + (i % half) * 2.1; const x0 = 68 + col * 20; const nm = o.props.common_name.length > 24 ? o.props.common_name.slice(0, 23) + '.' : o.props.common_name; lg.push(`<g>${symbolFor(o.props.symbol, x0 + 1.3, yy - 0.2, 1.7, o.props.color, 'lg-' + id, st)}</g><text class="lbl-s" x="${x0 + 3.2}" y="${f(yy + 0.1)}">${esc(nm)} x${counts[id]}</text>`); });
+  entries.forEach(([id, o], i) => { const col = i < half ? 0 : 1; const yy = ly0 + (i % half) * 2.1; const x0 = LX + col * 20; const nm = o.props.common_name.length > 24 ? o.props.common_name.slice(0, 23) + '.' : o.props.common_name; lg.push(`<g>${symbolFor(o.props.symbol, x0 + 1.3, yy - 0.2, 1.7, o.props.color, 'lg-' + id, st)}</g><text class="lbl-s" x="${f(x0 + 3.2)}" y="${f(yy + 0.1)}">${esc(nm)} x${counts[id]}</text>`); });
   ly = ly0 + half * 2.1;
   push(`<g id="legend" data-layer="labels">${lg.join('')}</g>`);
-  push(`<text class="lbl-s" x="68" y="${f(Math.max(ly + 1, 55))}">Plants are drawn at about half mature size.</text><text class="lbl-s" x="68" y="${f(Math.max(ly + 2.4, 56.4))}">Items marked [CONFIRM] are open: see proposal.</text>`);
+  push(`<text class="lbl-s" x="${f(LX)}" y="${f(Math.max(ly + 1, 55))}">Plants are drawn at about half mature size.</text><text class="lbl-s" x="${f(LX)}" y="${f(Math.max(ly + 2.4, 56.4))}">Items marked [CONFIRM] are open: see proposal.</text>`);
   }
 
   const cls = `tier-${opts.tier ?? 'best'}`;

@@ -1,0 +1,1656 @@
+{
+  "schema": 1,
+  "produced_by": "sketch-options",
+  "adaptive_layout": true,
+  "units": "ft",
+  "coordinate_frame": "x east, y south, origin NW parcel corner",
+  "synthetic": false,
+  "source": "public parcel + OSM footprint + approximate relative placement for test",
+  "lot": {
+    "w": 157.4,
+    "h": 50
+  },
+  "objects": [
+    {
+      "id": "site-lot",
+      "type": "lot",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0,
+            40
+          ],
+          [
+            0,
+            10
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            140,
+            0
+          ],
+          [
+            157.4,
+            0
+          ],
+          [
+            157.4,
+            10
+          ],
+          [
+            157.4,
+            50
+          ],
+          [
+            140,
+            50
+          ],
+          [
+            0,
+            50
+          ]
+        ]
+      },
+      "props": {
+        "label": "parcel "
+      }
+    },
+    {
+      "id": "site-house",
+      "type": "house",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 74.1,
+        "y1": 0,
+        "x2": 112.9,
+        "y2": 30.1
+      },
+      "props": {
+        "label": "house (OSM; unverified)"
+      }
+    },
+    {
+      "id": "site-garage",
+      "type": "garage",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 92,
+        "y1": 32,
+        "x2": 112,
+        "y2": 48
+      },
+      "props": {
+        "label": "garage [CONFIRM]"
+      }
+    },
+    {
+      "id": "concrete-slab-056",
+      "type": "concrete-slab",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            112,
+            33
+          ],
+          [
+            156.9,
+            33
+          ],
+          [
+            156.9,
+            47
+          ],
+          [
+            112,
+            47
+          ]
+        ]
+      },
+      "props": {
+        "label": "driveway [CONFIRM]",
+        "approximate": true
+      }
+    },
+    {
+      "id": "concrete-slab-057",
+      "type": "concrete-slab",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            113.2,
+            18
+          ],
+          [
+            117.5,
+            18
+          ],
+          [
+            117.5,
+            23
+          ],
+          [
+            113.2,
+            23
+          ]
+        ]
+      },
+      "props": {
+        "label": "step",
+        "approximate": true
+      }
+    },
+    {
+      "id": "site-door",
+      "type": "door",
+      "layer": "site",
+      "tier": "good",
+      "geometry": {
+        "kind": "line",
+        "points": [
+          [
+            112.9,
+            19
+          ],
+          [
+            112.9,
+            22
+          ]
+        ]
+      },
+      "props": {
+        "label": "front door [CONFIRM]"
+      }
+    },
+    {
+      "id": "ex-tree-1",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 130,
+        "y": 9
+      },
+      "props": {
+        "label": "T1",
+        "grade": "?",
+        "canopy_r_ft": 17,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-2",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 130,
+        "y": 27
+      },
+      "props": {
+        "label": "T2",
+        "grade": "?",
+        "canopy_r_ft": 12,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-3",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 42,
+        "y": 36
+      },
+      "props": {
+        "label": "T3",
+        "grade": "?",
+        "canopy_r_ft": 13,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "ex-tree-4",
+      "type": "existing-tree",
+      "layer": "existing",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 35,
+        "y": 12
+      },
+      "props": {
+        "label": "T4",
+        "grade": "?",
+        "canopy_r_ft": 17,
+        "protect_r_ft": 0,
+        "disposition": "retain",
+        "provenance": {
+          "method": "photo-relative",
+          "tolerance_ft": null,
+          "note": "approximate relative placement; [CONFIRM]"
+        }
+      }
+    },
+    {
+      "id": "lawn-058",
+      "type": "lawn",
+      "layer": "turf",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            117.8,
+            0.5
+          ],
+          [
+            156.8,
+            0.5
+          ],
+          [
+            156.8,
+            32.6
+          ],
+          [
+            117.8,
+            32.6
+          ]
+        ]
+      },
+      "props": {
+        "label": "front lawn"
+      }
+    },
+    {
+      "id": "lawn-059",
+      "type": "lawn",
+      "layer": "turf",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            0.5,
+            0.5
+          ],
+          [
+            73.5,
+            0.5
+          ],
+          [
+            73.5,
+            49.5
+          ],
+          [
+            0.5,
+            49.5
+          ]
+        ]
+      },
+      "props": {
+        "label": "rear lawn"
+      }
+    },
+    {
+      "id": "flagstone-area-060",
+      "type": "flagstone-area",
+      "layer": "hardscape",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            119.08428962536952,
+            34.17656959348609
+          ],
+          [
+            119.58245801275004,
+            33.71736422840182
+          ],
+          [
+            120.31740101161078,
+            33.06288083092932
+          ],
+          [
+            121.19723035423165,
+            32.24533677823749
+          ],
+          [
+            122.06667984591293,
+            31.352053363247727
+          ],
+          [
+            122.8103788421696,
+            30.418099825723914
+          ],
+          [
+            123.37733023433341,
+            29.48119748523694
+          ],
+          [
+            123.82688253949946,
+            28.548948836223698
+          ],
+          [
+            124.20158589528656,
+            27.58474878803796
+          ],
+          [
+            124.45854850776529,
+            26.59568271854395
+          ],
+          [
+            124.5952264427657,
+            25.623501402020576
+          ],
+          [
+            124.6078731349382,
+            24.64752912851932
+          ],
+          [
+            124.49533968673528,
+            23.670169924066748
+          ],
+          [
+            124.25133942084065,
+            22.684782754459633
+          ],
+          [
+            123.79497200733287,
+            21.705223731052634
+          ],
+          [
+            123.04492327575663,
+            20.788333648324745
+          ],
+          [
+            121.98629228614065,
+            20.136338057857934
+          ],
+          [
+            120.87383701563357,
+            19.774445431409326
+          ],
+          [
+            119.82875442506435,
+            19.54207282806187
+          ],
+          [
+            118.96176602153076,
+            19.38268808867275
+          ],
+          [
+            118.43756064179863,
+            19.260993604708293
+          ],
+          [
+            118.2228770067231,
+            19.1779273584724
+          ],
+          [
+            118.17933217793096,
+            19.157100146125888
+          ],
+          [
+            118.3095120760871,
+            19.240609904891166
+          ],
+          [
+            118.27318046441162,
+            19.20166832127469
+          ],
+          [
+            118.08752031396038,
+            19.06871952905946
+          ],
+          [
+            116.31247968603962,
+            21.731280470940536
+          ],
+          [
+            116.24681953558839,
+            21.678331678725314
+          ],
+          [
+            116.3104879239129,
+            21.73939009510883
+          ],
+          [
+            116.64066782206903,
+            21.96289985387411
+          ],
+          [
+            117.01712299327691,
+            22.1420726415276
+          ],
+          [
+            117.56243935820137,
+            22.339006395291708
+          ],
+          [
+            118.31823397846924,
+            22.517311911327248
+          ],
+          [
+            119.19124557493566,
+            22.67792717193813
+          ],
+          [
+            120.04616298436642,
+            22.865554568590674
+          ],
+          [
+            120.69370771385935,
+            23.06366194214207
+          ],
+          [
+            120.95507672424337,
+            23.211666351675255
+          ],
+          [
+            121.06502799266714,
+            23.374776268947365
+          ],
+          [
+            121.22866057915934,
+            23.73521724554037
+          ],
+          [
+            121.34466031326473,
+            24.22983007593325
+          ],
+          [
+            121.41212686506181,
+            24.81247087148068
+          ],
+          [
+            121.4047735572343,
+            25.376498597979424
+          ],
+          [
+            121.32145149223471,
+            25.96431728145605
+          ],
+          [
+            121.15841410471346,
+            26.59525121196204
+          ],
+          [
+            120.89311746050053,
+            27.271051163776303
+          ],
+          [
+            120.56266976566658,
+            27.958802514763057
+          ],
+          [
+            120.1896211578304,
+            28.581900174276086
+          ],
+          [
+            119.67332015408708,
+            29.22794663675227
+          ],
+          [
+            118.96276964576835,
+            29.954663221762516
+          ],
+          [
+            118.1625989883892,
+            30.697119169070675
+          ],
+          [
+            117.43754198724997,
+            31.342635771598182
+          ],
+          [
+            116.91571037463048,
+            31.82343040651391
+          ]
+        ]
+      },
+      "props": {
+        "detail": "stepping_path",
+        "label": "new flagstone walk",
+        "stone_coverage": 0.7
+      }
+    },
+    {
+      "id": "bed-061",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            113.4,
+            2
+          ],
+          [
+            117.6,
+            2
+          ],
+          [
+            117.6,
+            17
+          ],
+          [
+            113.4,
+            17
+          ]
+        ]
+      },
+      "props": {
+        "label": "front bed",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "drip"
+      }
+    },
+    {
+      "id": "bed-062",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            113.4,
+            24
+          ],
+          [
+            117.6,
+            24
+          ],
+          [
+            117.6,
+            29.5
+          ],
+          [
+            113.4,
+            29.5
+          ]
+        ]
+      },
+      "props": {
+        "label": "",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "drip"
+      }
+    },
+    {
+      "id": "bed-063",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            134.2,
+            9
+          ],
+          [
+            133.88,
+            10.61
+          ],
+          [
+            132.97,
+            11.97
+          ],
+          [
+            131.61,
+            12.88
+          ],
+          [
+            130,
+            13.2
+          ],
+          [
+            128.39,
+            12.88
+          ],
+          [
+            127.03,
+            11.97
+          ],
+          [
+            126.12,
+            10.61
+          ],
+          [
+            125.8,
+            9
+          ],
+          [
+            126.12,
+            7.39
+          ],
+          [
+            127.03,
+            6.03
+          ],
+          [
+            128.39,
+            5.12
+          ],
+          [
+            130,
+            4.8
+          ],
+          [
+            131.61,
+            5.12
+          ],
+          [
+            132.97,
+            6.03
+          ],
+          [
+            133.88,
+            7.39
+          ]
+        ]
+      },
+      "props": {
+        "label": "",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "none"
+      }
+    },
+    {
+      "id": "bed-064",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            134,
+            27
+          ],
+          [
+            133.7,
+            28.53
+          ],
+          [
+            132.83,
+            29.83
+          ],
+          [
+            131.53,
+            30.7
+          ],
+          [
+            130,
+            31
+          ],
+          [
+            128.47,
+            30.7
+          ],
+          [
+            127.17,
+            29.83
+          ],
+          [
+            126.3,
+            28.53
+          ],
+          [
+            126,
+            27
+          ],
+          [
+            126.3,
+            25.47
+          ],
+          [
+            127.17,
+            24.17
+          ],
+          [
+            128.47,
+            23.3
+          ],
+          [
+            130,
+            23
+          ],
+          [
+            131.53,
+            23.3
+          ],
+          [
+            132.83,
+            24.17
+          ],
+          [
+            133.7,
+            25.47
+          ]
+        ]
+      },
+      "props": {
+        "label": "",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "none"
+      }
+    },
+    {
+      "id": "plant-065",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 114.6,
+        "y": 4
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-066",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 116.2,
+        "y": 3
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-067",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 116.1,
+        "y": 8
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-068",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 114.6,
+        "y": 7
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-069",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 114.5,
+        "y": 12.5
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-070",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 116.2,
+        "y": 11.5
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-071",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 115.4,
+        "y": 15.8
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-072",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 114.8,
+        "y": 25.5
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-073",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 115.8,
+        "y": 27.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-074",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 116.4,
+        "y": 28.7
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "flagstone-area-075",
+      "type": "flagstone-area",
+      "layer": "hardscape",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            50,
+            12
+          ],
+          [
+            72,
+            12
+          ],
+          [
+            72,
+            32
+          ],
+          [
+            50,
+            32
+          ]
+        ]
+      },
+      "props": {
+        "detail": "flagstone_patio",
+        "label": "patio (shade)",
+        "stone_coverage": 1
+      }
+    },
+    {
+      "id": "pergola-076",
+      "type": "pergola",
+      "layer": "structures",
+      "tier": "good",
+      "geometry": {
+        "kind": "rect",
+        "x1": 53,
+        "y1": 15,
+        "x2": 65,
+        "y2": 27
+      },
+      "props": {
+        "label": "cedar pergola 12 x 12"
+      }
+    },
+    {
+      "id": "bed-077",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            45.5,
+            12
+          ],
+          [
+            50,
+            12
+          ],
+          [
+            50,
+            32
+          ],
+          [
+            45.5,
+            32
+          ]
+        ]
+      },
+      "props": {
+        "label": "shade beds",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "drip"
+      }
+    },
+    {
+      "id": "bed-078",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            50,
+            32
+          ],
+          [
+            72,
+            32
+          ],
+          [
+            72,
+            36
+          ],
+          [
+            50,
+            36
+          ]
+        ]
+      },
+      "props": {
+        "label": "",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "drip"
+      }
+    },
+    {
+      "id": "bed-079",
+      "type": "bed",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "polygon",
+        "points": [
+          [
+            50,
+            8.5
+          ],
+          [
+            72,
+            8.5
+          ],
+          [
+            72,
+            12
+          ],
+          [
+            50,
+            12
+          ]
+        ]
+      },
+      "props": {
+        "label": "",
+        "mulch": "bark",
+        "sun": "part",
+        "water_zone": "drip"
+      }
+    },
+    {
+      "id": "plant-080",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 47.7,
+        "y": 16
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 6,
+        "common_name": "Gro-Low fragrant sumac",
+        "botanical_name": "Rhus aromatica Gro-Low",
+        "plant_type": "shrub",
+        "symbol": "mat",
+        "color": "#8a5a2b",
+        "container": "5 gal"
+      },
+      "catalog_id": "PLT-SHR-003"
+    },
+    {
+      "id": "plant-081",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 47.7,
+        "y": 21
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-082",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 47.7,
+        "y": 24
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-083",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 47.7,
+        "y": 28
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 6,
+        "common_name": "Gro-Low fragrant sumac",
+        "botanical_name": "Rhus aromatica Gro-Low",
+        "plant_type": "shrub",
+        "symbol": "mat",
+        "color": "#8a5a2b",
+        "container": "5 gal"
+      },
+      "catalog_id": "PLT-SHR-003"
+    },
+    {
+      "id": "plant-084",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-085",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 56.5,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-086",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 60,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-087",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 63.5,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-088",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 67,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-089",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 70,
+        "y": 34.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-090",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 53,
+        "y": 10.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-091",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 57,
+        "y": 10.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-092",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 62,
+        "y": 10.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "plant-093",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 67,
+        "y": 10.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Stella de Oro daylily",
+        "botanical_name": "Hemerocallis Stella de Oro",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#f0b81c",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-009"
+    },
+    {
+      "id": "plant-094",
+      "type": "plant",
+      "layer": "planting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 70.5,
+        "y": 10.2
+      },
+      "props": {
+        "bed": "",
+        "spread_ft": 1.5,
+        "common_name": "Rocky Mountain columbine",
+        "botanical_name": "Aquilegia caerulea",
+        "plant_type": "perennial",
+        "symbol": "tuft",
+        "color": "#6b8de3",
+        "container": "1 gal"
+      },
+      "catalog_id": "PLT-PER-010"
+    },
+    {
+      "id": "boulder-095",
+      "type": "boulder",
+      "layer": "retaining",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 47,
+        "y": 32.5
+      },
+      "props": {
+        "size_ft": 2.2,
+        "tons": 0.2,
+        "label": "boulder"
+      }
+    },
+    {
+      "id": "boulder-096",
+      "type": "boulder",
+      "layer": "retaining",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 70.8,
+        "y": 12.2
+      },
+      "props": {
+        "size_ft": 2,
+        "tons": 0.15,
+        "label": "boulder"
+      }
+    },
+    {
+      "id": "boulder-097",
+      "type": "boulder",
+      "layer": "retaining",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 65,
+        "y": 35.2
+      },
+      "props": {
+        "size_ft": 1.8,
+        "tons": 0.1,
+        "label": "boulder"
+      }
+    },
+    {
+      "id": "light-path-098",
+      "type": "light-path",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 119.5,
+        "y": 31
+      },
+      "props": {
+        "watts": 3
+      }
+    },
+    {
+      "id": "light-path-099",
+      "type": "light-path",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 123.4,
+        "y": 25.5
+      },
+      "props": {
+        "watts": 3
+      }
+    },
+    {
+      "id": "light-path-100",
+      "type": "light-path",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 121,
+        "y": 22
+      },
+      "props": {
+        "watts": 3
+      }
+    },
+    {
+      "id": "light-up-101",
+      "type": "light-up",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 131.5,
+        "y": 11
+      },
+      "props": {
+        "watts": 5,
+        "target": "front tree"
+      }
+    },
+    {
+      "id": "light-up-102",
+      "type": "light-up",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 131.5,
+        "y": 27.5
+      },
+      "props": {
+        "watts": 5,
+        "target": "front tree"
+      }
+    },
+    {
+      "id": "light-up-103",
+      "type": "light-up",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 44,
+        "y": 36
+      },
+      "props": {
+        "watts": 5,
+        "target": "back tree"
+      }
+    },
+    {
+      "id": "light-up-104",
+      "type": "light-up",
+      "layer": "lighting",
+      "tier": "good",
+      "geometry": {
+        "kind": "point",
+        "x": 37,
+        "y": 12
+      },
+      "props": {
+        "watts": 5,
+        "target": "rear tree"
+      }
+    }
+  ],
+  "context_labels": [
+    {
+      "text": "S BEVERLY ST (east side)",
+      "x": 78.7,
+      "y": 53.2
+    },
+    {
+      "text": "SCHEMATIC ONLY · positions approximate · verify all dimensions on site · not a survey",
+      "x": 78.7,
+      "y": 54.8
+    },
+    {
+      "text": "T1-T4 = existing trees to keep (positions approximate; species, grade, ownership [CONFIRM])",
+      "x": 78.7,
+      "y": 56.4
+    }
+  ],
+  "title": "OPTION C — SHADE RETREAT (FULL)",
+  "subtitle": "adds a 12 x 12 cedar pergola over the patio, boulders, and low-voltage lighting · concept only, not priced",
+  "doc_title": "Option C shade retreat sketch, 230 S Beverly St",
+  "aria_label": "Pencil sketch of Option C, shade retreat with pergola, for 230 S Beverly St",
+  "flags": [
+    "[CONFIRM: house, garage, driveway, door, and tree positions are approximate relative placements; verify on site]"
+  ]
+}

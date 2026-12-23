@@ -113,3 +113,33 @@ No claims without a file behind them.
 - Site visit and client photos P01-P08 are needed to pass the as-is gate; trees, hardscape, doors/access, appetite, removal candidates, design, and pricing remain blocked by design.
 - FEMA zone AE on this parcel is as returned by the NFHL query; verify with a flood determination before any design advice.
 - OSM house footprint and parcel lines are not surveys; slope from 3DEP 1 m samples is noise-limited.
+
+---
+
+## 2026-12-22 — Schematics for 230 S Beverly St: existing pencil sketch + 3 concept options
+
+**Why:** The owner asked to move forward as a test and provide a pencil sketch of the existing conditions plus some options.
+
+**Built**
+
+- `scripts/sketch-options.mjs`: builds four schematic plans from the live parcel (`02d-existing-plan.json`) + OSM house footprint + approximate relative placements for garage (~20 x 16 ft, south side), driveway (~45 x 14 ft to S Beverly St), front door/step, and four tree canopies (T1-T4):
+  - `sketch/existing.svg`: existing conditions schematic (house, garage, driveway, step, trees, front/rear lawn).
+  - `sketch/option-a.svg`: Option A front-yard refresh (curved flagstone walk from driveway to front door, low-water foundation beds, mulch rings under front trees).
+  - `sketch/option-b.svg`: Option B adds a ~20 x 20 ft shaded flagstone patio behind the house with shade beds on west/south edges.
+  - `sketch/option-c.svg`: Option C adds a 12 x 12 cedar pergola over the patio, boulders, larger shade beds, path lights, and tree uplights.
+  - `sketch/sketch.json` + `sketch/OPTIONS.md` with assumptions. No quantities or prices.
+- `scripts/lib/pencil-render.mjs`: adaptive layout for any plan with `adaptive_layout` (sheet width/viewBox/legend/north/scale from real lot size), full parcel boundary path, garage and concrete-slab sketch types, short tree labels, bed labels, optional plant catalog counts fixed for adaptive legends. Demo 64 x 52 output unchanged.
+- Portal: added a "Schematic pencil sketch and concept options" section on the walkthrough index (4 sketch cards + confirm-vs-approximate callout) and output pages for `sketch-existing`, `option-a`, `option-b`, `option-c`, `options-notes`. 198 pages total.
+
+**Evidence**
+
+- `node scripts/sketch-options.mjs`: wrote 4 sketches + sketch.json + OPTIONS.md (existing 10.6 KB, option-a 34.6 KB, option-b 60.2 KB, option-c 75.2 KB SVGs).
+- Visually checked rendered PNGs (Edge headless) of all four sketches; fixed plant legend catalog counts, tree labels (T1-T4), and patio/bed label overlap.
+- `node scripts/build-all.mjs` exit 0: run-demo 44 stages 0 failing; gates 111 pass / 0 fail / 1 judged; framework valid (61 agents, 100 artifacts); web-qa 198 pages, 0 broken links, 0 issues, contrast 17/17.
+- `node --test "scripts/lib/*.test.mjs"`: 23 pass, 0 fail. `verify-project.ps1`: PASS.
+
+**Open**
+
+- These are schematic concepts, not verified as-is: garage, driveway, door/step, and tree positions are approximate; trees are ungraded (`[CONFIRM: species, trunk, grade, ownership]`); back door location unknown.
+- No quantities or prices were computed; the walkthrough remains blocked at `02f-existing-verified` until owner/estimator photos and field measurements arrive.
+- Reference screenshots are not stored in the repo; sketches contain original geometry only.

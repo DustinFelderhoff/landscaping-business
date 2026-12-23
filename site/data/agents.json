@@ -6,7 +6,7 @@
   "counts": {
     "agents": 61,
     "artifacts": 100,
-    "pages": 193
+    "pages": 198
   },
   "agents": [
     {
@@ -1419,6 +1419,16 @@
     "work/jobs/live-230-s-beverly-st/03-constraints.json",
     "work/jobs/live-230-s-beverly-st/WALKTHROUGH.md",
     "work/jobs/live-230-s-beverly-st/logs/run-log.jsonl",
+    "work/jobs/live-230-s-beverly-st/sketch/OPTIONS.md",
+    "work/jobs/live-230-s-beverly-st/sketch/existing.json",
+    "work/jobs/live-230-s-beverly-st/sketch/existing.svg",
+    "work/jobs/live-230-s-beverly-st/sketch/option-a.json",
+    "work/jobs/live-230-s-beverly-st/sketch/option-a.svg",
+    "work/jobs/live-230-s-beverly-st/sketch/option-b.json",
+    "work/jobs/live-230-s-beverly-st/sketch/option-b.svg",
+    "work/jobs/live-230-s-beverly-st/sketch/option-c.json",
+    "work/jobs/live-230-s-beverly-st/sketch/option-c.svg",
+    "work/jobs/live-230-s-beverly-st/sketch/sketch.json",
     "logs/README.md",
     "logs/deploy-report.json",
     "logs/errors.jsonl",

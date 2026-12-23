@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "produced_by": "sketch-options",
+  "generated": "2026-12-22",
+  "job": "live-230-s-beverly-st",
+  "property": "230 S Beverly St, Casper, WY 82601",
+  "status": "concept-sketch-only",
+  "note": "Schematic pencil sketches for discussion. Based on tax-map parcel + OSM house footprint + approximate relative placement from owner-supplied reference views for this test. Not a survey; not verified; not priced.",
+  "assumptions": [
+    "Lot 157.4 x 50 ft from the tax-map parcel (not a survey).",
+    "House footprint from OSM (39 x 30 ft, unverified) placed against the north lot line as in OSM.",
+    "Garage (~20 x 16 ft), driveway (~45 x 14 ft), front door/step, and four large tree canopies with their positions are approximate relative placements from the test reference views and must be field verified.",
+    "Tree species, trunk diameters, grades, ownership, and root protection zones are [CONFIRM].",
+    "Plant list is conceptual (Casper-hardy catalog plants from knowledge/plants.csv); verify sun/water with the planting designer.",
+    "No quantities or prices are computed here; concepts are not priced."
+  ],
+  "sketches": [
+    {
+      "id": "existing",
+      "label": "Existing conditions (schematic)",
+      "file": "sketch/existing.svg",
+      "note": "House, garage, driveway, step, four tree canopies, lawn. Everything approximate except the tax-map lot."
+    },
+    {
+      "id": "option-a",
+      "label": "Option A — Front-yard refresh",
+      "file": "sketch/option-a.svg",
+      "note": "Keep all trees and hardscape; new curved flagstone walk to the front door, low-water foundation beds, mulch rings under the front trees."
+    },
+    {
+      "id": "option-b",
+      "label": "Option B — Front refresh + back patio",
+      "file": "sketch/option-b.svg",
+      "note": "Option A plus a 20 x 20 ft shaded flagstone patio behind the house with planting beds on two sides."
+    },
+    {
+      "id": "option-c",
+      "label": "Option C — Shade retreat (full)",
+      "file": "sketch/option-c.svg",
+      "note": "Option B refined with a 12 x 12 cedar pergola on the patio, boulders, more planting beds, path lights along the front walk, and uplights at the big trees."
+    }
+  ]
+}

@@ -11,9 +11,11 @@ completed_artifacts:
   - agents/ (61 agent specs + instructions, 8 squads), framework/ (schema, 100 artifacts, squads, principles)
   - scripts/fetch-public-site.mjs (live public-data fetcher; 7 datasets, Overpass mirror fallback, Google hosts rejected)
   - work/jobs/live-230-s-beverly-st/ (LIVE public-data walkthrough of 230 S Beverly St, Casper WY 82601: 11 stages, 6 gate-pass / 5 blocked at as-is gate; preliminary as-is SVG + NAIP image + WALKTHROUGH.md; owner personal fields omitted)
+  - work/jobs/live-230-s-beverly-st/sketch/ (schematic existing pencil sketch + Option A front refresh, Option B back patio, Option C shade retreat with pergola; sketch.json + OPTIONS.md; approximate relative layout, not a survey, not priced)
   - scripts/walk-property.mjs (fetches live public data for one address, builds only the artifacts public data supports, runs gates, writes run log)
+  - scripts/sketch-options.mjs (concept sketch generator for the live job; adaptive pencil-render mode + garage/concrete-slab sketch types)
   - harness/ (opencode, claude-code, generic)
-  - site/ (193 pages, generated, including 16 walkthrough pages under site/walkthrough/), logs/verdicts.jsonl, logs/evals/report.json, logs/evals/web-qa.json, logs/deploy-report.json
+  - site/ (198 pages, generated, including 21 walkthrough pages under site/walkthrough/), logs/verdicts.jsonl, logs/evals/report.json, logs/evals/web-qa.json, logs/deploy-report.json
 last_updated: 2026-12-22T18:00:00Z
 decisions:
   - "2026-12-22 owner: build in this repo; host HTML from git (GitHub Pages); do not push without owner say-so"
@@ -24,6 +26,8 @@ decisions:
   - "2026-12-22 builder (v2): existing elements default to retain; removals need grade/evidence/approval; optional removals priced as alternates outside tiers; Google Maps/Street View excluded as pipeline inputs; v2 not pushed pending owner say-so"
   - "2026-12-22 owner: pick a residential suburban house near the company address for a live public-data walkthrough and publish an HTML page for each output"
   - "2026-12-22 builder: live walkthrough property = 230 S Beverly St, Casper WY 82601 (residential, ~0.8 mi SE of 308 N McKinley; parcel 33791011500500; 157.4 x 50 ft, 7,870 sq ft; OSM house 1,175.6 sq ft); 6/11 stages gate-pass, blocked at existing-verified; no owner personal fields, no Google data"
+  - "2026-12-22 owner: move forward as a test; provide a pencil sketch of the existing and some options (reference views not stored in the repo)"
+  - "2026-12-22 builder: schematic sketches built (existing + Option A/B/C) with garage, driveway, step, door, and T1-T4 tree positions labeled approximate; lot = tax-map parcel, house = OSM footprint; concepts not priced; as-is gate remains blocked"
 ---
 
 # Pipeline State

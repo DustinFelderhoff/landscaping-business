@@ -21,7 +21,7 @@ The SilverScapes demo job is **synthetic**. Material prices are **online referen
 | Artifacts | 100 | `framework/artifacts.json` (14 external inputs) |
 | Demo job stages | 44 | `work/jobs/demo-casper-001/` (43 pass, 1 skipped) |
 | Automated gates | 111 | `scripts/lib/gates.mjs`; 1 judged gate has no automation |
-| Portal pages | 193 | generated into `site/` (includes 16 live-walkthrough pages under `walkthrough/`) |
+| Portal pages | 198 | generated into `site/` (includes 21 live-walkthrough pages under `walkthrough/`, incl. 4 sketch pages) |
 | Harness targets | 3 | `harness/opencode`, `harness/claude-code`, `harness/generic` |
 | Greenline agents | 6 | `.opencode/agents/*.md` |
 | Skills | 5 | `.opencode/skills/*/SKILL.md` |
@@ -73,6 +73,7 @@ A stage is complete only when its artifact exists and its gate passes. `work/job
 | `scripts/run-demo.mjs` | regenerates the synthetic job end to end (44 stages) | none |
 | `scripts/fetch-public-site.mjs` | live public-data fetch (Census, WY parcels, 3DEP, SSURGO, FEMA, OSM with mirror fallback, NAIP); rejects non-catalog hosts | none (HTTP only when run) |
 | `scripts/walk-property.mjs` | live public-data walkthrough for one address: builds only what public data supports, renders preliminary as-is SVG, runs gates, writes run log (not part of build-all) | none (HTTP only when run) |
+| `scripts/sketch-options.mjs` | schematic existing sketch + concept options for the live walkthrough property; adaptive pencil-render mode, garage/concrete-slab sketch types (not part of build-all) | none |
 | `scripts/lib/price-plan.mjs` | takeoff from plan geometry; deterministic pricing incl. demolition and alternates | none |
 | `scripts/lib/pencil-render.mjs` | plan to colored-pencil SVG (proposed and as-is modes) | none |
 | `scripts/lib/gates.mjs`, `scripts/gate.mjs` | per-gate checks, per-agent or `--all` | none |
@@ -90,6 +91,7 @@ A stage is complete only when its artifact exists and its gate passes. `work/job
 - **No A/B trial has run.** Three are planned in `logs/evals/report.json`.
 - **v2 not yet pushed.** Commit `2c22bbb` is deployed on GitHub Pages (v1); the existing-conditions v2 changes plus the live walkthrough are committed only after owner say-so. `logs/deploy-report.json` shows `published: false` for the current build.
 - **Live walkthrough job is public-data only** (`work/jobs/live-230-s-beverly-st/`): real property (230 S Beverly St, Casper WY 82601), owner personal fields omitted. It is blocked at the as-is gate (no client contact, no photos, no site visit); trees, hardscape, doors/access widths, appetite, demolition decisions, design, and pricing are not built yet.
+- **Concept sketches are schematic, not verified or priced** (`work/jobs/live-230-s-beverly-st/sketch/`): lot = tax-map parcel, house = OSM footprint; garage, driveway, front door/step, and T1-T4 tree positions are approximate relative placements from the test reference views. Reference screenshots are not stored in the repo. Every dimension and tree fact remains `[CONFIRM]`.
 - **Public data fetcher depends on public servers.** `scripts/fetch-public-site.mjs` was tested live on 2026-12-22 (geocode, parcel, elevation, flood zone, soil map unit, NAIP image OK; Overpass returned HTTP 502 on the last test and is recorded as an error, never invented). County 3-6 in orthoimagery/lidar access and license are unconfirmed `[CONFIRM]`.
 - **Client photos are synthetic placeholders in the demo**; photo view P07 (utilities/hose bibs) is missing and stays an open `[CONFIRM]`. Existing-object edges sourced from photos or NAIP are dashed and above the 0.5 ft firm-quote tolerance.
 - **Demolition rates, concrete thickness, and reinforcement are assumptions** (`knowledge/demolition.json` status `assumed`); every removal carries `[CONFIRM: thickness]` until the edge is inspected.

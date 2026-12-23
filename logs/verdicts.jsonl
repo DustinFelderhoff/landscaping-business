@@ -69,8 +69,8 @@
 {"ts":"2026-12-22T16:00:00.000Z","agent":"plant-catalog-agent","artifact":"plants","gate":"GATE-PLT-1","result":"pass","detail":"25 plants","squad":"knowledge","model_class":"fast","cost_usd":0}
 {"ts":"2026-12-22T16:00:00.000Z","agent":"planting-designer","artifact":"planting","gate":"GATE-PLN-1","result":"pass","detail":"beds have sun class and water zone","squad":"design","model_class":"heavy","cost_usd":0}
 {"ts":"2026-12-22T16:00:00.000Z","agent":"planting-designer","artifact":"planting","gate":"GATE-PLN-2","result":"pass","detail":"bed widths >= 3 ft (target 4)","squad":"design","model_class":"heavy","cost_usd":0}
-{"ts":"2026-12-22T16:00:00.000Z","agent":"portal-composer-agent","artifact":"portal-ia","gate":"GATE-IAR-1","result":"pass","detail":"193 pages within 3 clicks","squad":"web","model_class":"medium","cost_usd":0}
-{"ts":"2026-12-22T16:00:00.000Z","agent":"portal-composer-agent","artifact":"portal-ia","gate":"GATE-PUB-1","result":"pass","detail":"255 published paths exist","squad":"web","model_class":"medium","cost_usd":0}
+{"ts":"2026-12-22T16:00:00.000Z","agent":"portal-composer-agent","artifact":"portal-ia","gate":"GATE-IAR-1","result":"pass","detail":"198 pages within 3 clicks","squad":"web","model_class":"medium","cost_usd":0}
+{"ts":"2026-12-22T16:00:00.000Z","agent":"portal-composer-agent","artifact":"portal-ia","gate":"GATE-PUB-1","result":"pass","detail":"265 published paths exist","squad":"web","model_class":"medium","cost_usd":0}
 {"ts":"2026-12-22T16:00:00.000Z","agent":"portal-composer-agent","artifact":"portal-ia","gate":"GATE-PGC-1","result":"pass","detail":"internal links resolve","squad":"web","model_class":"medium","cost_usd":0}
 {"ts":"2026-12-22T16:00:00.000Z","agent":"presentation-agent","artifact":"client-sheet","gate":"GATE-PRS-1","result":"pass","detail":"sheet totals equal estimate.json","squad":"render","model_class":"medium","cost_usd":0}
 {"ts":"2026-12-22T16:00:00.000Z","agent":"presentation-agent","artifact":"client-sheet","gate":"GATE-PRS-2","result":"pass","detail":"sheet marked draft until approval","squad":"render","model_class":"medium","cost_usd":0}
